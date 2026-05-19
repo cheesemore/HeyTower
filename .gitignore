@@ -1,0 +1,48 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+# 一键打包产物（scripts/一键打包.py 会写入）
+release/
+# RustFS / S3 密钥（见 scripts/credentials.example.json）
+scripts/credentials.json
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Local API keys (gptimage toolkit)
+gptimage/secrets_openai.txt
+# 勿将密钥提交到仓库根目录
+secrets_openai.txt
+gptimage/out_enemies_square/
+gptimage/out_enemies_circle/
+gptimage/新建文件夹/
+
+# Python
+__pycache__/
+*.pyc
+
+# WoW 立绘批量：方图 + 圆图写入临时目录（含 wow-mobs-circle / wow-bosses-circle），再拷到 public/assets
+temp/wow-portraits-staging/
+temp/gear-icons-staging/
+
+# 从 pixijs-game 拷来的参考 UI（整仓预览）；仅保留 README 进版本库
+temp/pixijs-game/**
+!temp/pixijs-game/README.md

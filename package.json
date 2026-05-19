@@ -1,0 +1,41 @@
+{
+  "name": "heybro",
+  "private": true,
+  "version": "0.1.1",
+  "type": "module",
+  "scripts": {
+    "dev": "npm run build:asset-manifest && vite",
+    "build:asset-manifest": "node scripts/build-asset-manifest.mjs",
+    "dev:pixijs-ui-ref": "npm --prefix temp/pixijs-game run dev",
+    "build": "npm run build:character-prompts && npm run build:asset-manifest && tsc && vite build",
+    "build:character-prompts": "node scripts/build-character-manifest.mjs",
+    "gen:wow-book": "node scripts/generate-wow-book-tables.mjs",
+    "gen:gear-items": "node scripts/generate-gear-items.mjs",
+    "gen:dungeon-drops": "node scripts/generate-dungeon-gear-drops.mjs",
+    "gear:placeholders": "node scripts/write-gear-icon-placeholders.mjs",
+    "gear:icons:gui": "python tools/饥荒风格装备图标生成.py",
+    "gen:wow-famine-md": "python tools/generate_wow_famine_prompt_md.py",
+    "enemy:art": "node scripts/enemy-art-pipeline.mjs",
+    "enemy:art:grunt": "node scripts/enemy-art-pipeline.mjs --id grunt",
+    "enemy:art:all": "node scripts/enemy-art-pipeline.mjs --all",
+    "enemy:import-png": "node scripts/process-imported-enemy-png.mjs",
+    "enemy:placeholder-grunt": "node scripts/write-placeholder-grunt.mjs",
+    "enemy:placeholders:all": "node scripts/write-all-enemy-placeholders.mjs",
+    "enemy:portraits:batch": "python gptimage/batch_enemy_portraits.py",
+    "enemy:portraits:publish": "python gptimage/publish_enemy_portraits_to_game.py",
+    "preview": "vite preview",
+    "assets:backup-compress-resize": "node scripts/asset-backup-compress-resize.mjs",
+    "一键打包": "python scripts/一键打包.py"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.59.1",
+    "pngquant-bin": "^9.0.0",
+    "sharp": "^0.34.5",
+    "typescript": "~6.0.2",
+    "vite": "^8.0.10"
+  },
+  "dependencies": {
+    "@capacitor/core": "^8.3.4",
+    "pixi.js": "^8.18.1"
+  }
+}

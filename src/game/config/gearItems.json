@@ -1,0 +1,6201 @@
+{
+  "schemaVersion": 2,
+  "generator": "scripts/generate-gear-items.mjs",
+  "purpose": "副本装备表：每件装备有稳定 gearId；每座副本固定 14 条。dungeons[] 为副本级等级区间与品质概率；items[] 冗余相同字段便于查表。规则源见 gearGenerationRules.json。",
+  "editConvention": "【自动生成】dungeons / items 的等级与品质字段由 gearGenerationRules + registry 生成；dungeons[].topGearSetGs、combatPowerIndex 由脚本按 GS 公式写入；nodeProgressMax 默认 6.5（关内节点进度曲线上限）。【可手填】items[].nameCn / nameEn（默认来自 tools/classic-vanilla-dungeon-equipment.json；npm run gen:gear-items 会保留已写入名称）；dungeons[] 整条设 manual:true 可锁定该副本规则不被覆盖。【可手填】dungeons[].drops 等扩展字段（重跑时保留 manual 副本）。",
+  "relatedTables": {
+    "wowBookRegistry": "副本列表与 dungeonId",
+    "gearGenerationRules": "等级步进与品质分档概率",
+    "gearSlotPartNames": "部位名 partNameCn",
+    "gearSlots": "部位 kind / slotNo"
+  },
+  "qualityLabelsCn": {
+    "common": "普通",
+    "uncommon": "精良",
+    "rare": "稀有",
+    "epic": "史诗",
+    "legendary": "传说"
+  },
+  "levelRangeRule": {
+    "firstDungeonMin": 1,
+    "firstDungeonMax": 5,
+    "levelStepPerDungeon": 3,
+    "note": "第 n 座副本（dungeonOrdinal）：levelMin = firstDungeonMin + (n-1)×step；levelMax = firstDungeonMax + (n-1)×step。例：怒焰裂谷 1-5，死亡矿井 4-8。"
+  },
+  "slotCount": 14,
+  "dungeonCount": 18,
+  "itemCount": 252,
+  "dungeons": [
+    {
+      "dungeonId": "ragefire_chasm",
+      "dungeonOrdinal": 1,
+      "nameCn": "怒焰裂谷",
+      "levelMin": 1,
+      "levelMax": 5,
+      "qualityTierId": "commonOnly",
+      "qualities": [
+        "common"
+      ],
+      "qualityWeightsPercent": {
+        "common": 100
+      },
+      "strengthIncrement": 1.02,
+      "nodeProgressMax": 6.5,
+      "manual": true,
+      "topGearSetGs": 2240,
+      "combatPowerIndex": 111.2
+    },
+    {
+      "dungeonId": "deadmines",
+      "dungeonOrdinal": 2,
+      "nameCn": "死亡矿井",
+      "levelMin": 4,
+      "levelMax": 8,
+      "qualityTierId": "maxBelow10",
+      "qualities": [
+        "common",
+        "uncommon"
+      ],
+      "qualityWeightsPercent": {
+        "common": 70,
+        "uncommon": 30
+      },
+      "strengthIncrement": 1.02,
+      "nodeProgressMax": 6.5,
+      "topGearSetGs": 3296,
+      "combatPowerIndex": 136.48
+    },
+    {
+      "dungeonId": "wailing_caverns",
+      "dungeonOrdinal": 3,
+      "nameCn": "哀嚎洞穴",
+      "levelMin": 7,
+      "levelMax": 11,
+      "qualityTierId": "maxBelow20",
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare"
+      ],
+      "qualityWeightsPercent": {
+        "common": 40,
+        "uncommon": 35,
+        "rare": 25
+      },
+      "strengthIncrement": 1.02,
+      "nodeProgressMax": 6.5,
+      "topGearSetGs": 5056,
+      "combatPowerIndex": 145.28
+    },
+    {
+      "dungeonId": "shadowfang_keep",
+      "dungeonOrdinal": 4,
+      "nameCn": "影牙城堡",
+      "levelMin": 10,
+      "levelMax": 14,
+      "qualityTierId": "maxBelow20",
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare"
+      ],
+      "qualityWeightsPercent": {
+        "common": 40,
+        "uncommon": 35,
+        "rare": 25
+      },
+      "strengthIncrement": 1.02,
+      "nodeProgressMax": 6.5,
+      "topGearSetGs": 6192,
+      "combatPowerIndex": 150.96
+    },
+    {
+      "dungeonId": "blackfathom_deeps",
+      "dungeonOrdinal": 5,
+      "nameCn": "黑暗深渊",
+      "levelMin": 13,
+      "levelMax": 17,
+      "qualityTierId": "maxBelow20",
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare"
+      ],
+      "qualityWeightsPercent": {
+        "common": 40,
+        "uncommon": 35,
+        "rare": 25
+      },
+      "strengthIncrement": 1.02,
+      "nodeProgressMax": 6.5,
+      "topGearSetGs": 7584,
+      "combatPowerIndex": 157.92
+    },
+    {
+      "dungeonId": "gnomeregan",
+      "dungeonOrdinal": 6,
+      "nameCn": "诺莫瑞根",
+      "levelMin": 16,
+      "levelMax": 20,
+      "qualityTierId": "maxBelow40",
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "strengthIncrement": 1.02,
+      "nodeProgressMax": 8,
+      "topGearSetGs": 11760,
+      "combatPowerIndex": 178.8
+    },
+    {
+      "dungeonId": "razorfen_kraul",
+      "dungeonOrdinal": 7,
+      "nameCn": "剃刀沼泽",
+      "levelMin": 19,
+      "levelMax": 23,
+      "qualityTierId": "maxBelow40",
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "strengthIncrement": 1.02,
+      "nodeProgressMax": 8,
+      "topGearSetGs": 14416,
+      "combatPowerIndex": 192.08
+    },
+    {
+      "dungeonId": "scarlet_monastery",
+      "dungeonOrdinal": 8,
+      "nameCn": "血色修道院",
+      "levelMin": 22,
+      "levelMax": 26,
+      "qualityTierId": "maxBelow40",
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "strengthIncrement": 1.02,
+      "nodeProgressMax": 8,
+      "topGearSetGs": 17648,
+      "combatPowerIndex": 208.24
+    },
+    {
+      "dungeonId": "razorfen_downs",
+      "dungeonOrdinal": 9,
+      "nameCn": "剃刀高地",
+      "levelMin": 25,
+      "levelMax": 29,
+      "qualityTierId": "maxBelow40",
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "strengthIncrement": 1.02,
+      "nodeProgressMax": 8,
+      "topGearSetGs": 21632,
+      "combatPowerIndex": 228.16
+    },
+    {
+      "dungeonId": "uldaman",
+      "dungeonOrdinal": 10,
+      "nameCn": "奥达曼",
+      "levelMin": 28,
+      "levelMax": 32,
+      "qualityTierId": "maxBelow40",
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "strengthIncrement": 1.02,
+      "nodeProgressMax": 8,
+      "topGearSetGs": 26496,
+      "combatPowerIndex": 252.48
+    },
+    {
+      "dungeonId": "zul_farrak",
+      "dungeonOrdinal": 11,
+      "nameCn": "祖尔法拉克",
+      "levelMin": 31,
+      "levelMax": 35,
+      "qualityTierId": "maxBelow40",
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "strengthIncrement": 1.02,
+      "nodeProgressMax": 8,
+      "topGearSetGs": 32464,
+      "combatPowerIndex": 282.32
+    },
+    {
+      "dungeonId": "maraudon",
+      "dungeonOrdinal": 12,
+      "nameCn": "玛拉顿",
+      "levelMin": 34,
+      "levelMax": 38,
+      "qualityTierId": "maxBelow40",
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "strengthIncrement": 1.02,
+      "nodeProgressMax": 8,
+      "topGearSetGs": 39760,
+      "combatPowerIndex": 318.8
+    },
+    {
+      "dungeonId": "sunken_temple",
+      "dungeonOrdinal": 13,
+      "nameCn": "沉没的神庙",
+      "levelMin": 37,
+      "levelMax": 41,
+      "qualityTierId": "max40AndAbove",
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "qualityWeightsPercent": {
+        "common": 15,
+        "uncommon": 20,
+        "rare": 35,
+        "epic": 25,
+        "legendary": 5
+      },
+      "strengthIncrement": 1.02,
+      "nodeProgressMax": 9.6,
+      "topGearSetGs": 64096,
+      "combatPowerIndex": 440.48
+    },
+    {
+      "dungeonId": "blackrock_depths",
+      "dungeonOrdinal": 14,
+      "nameCn": "黑石深渊",
+      "levelMin": 40,
+      "levelMax": 44,
+      "qualityTierId": "max40AndAbove",
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "qualityWeightsPercent": {
+        "common": 15,
+        "uncommon": 20,
+        "rare": 35,
+        "epic": 25,
+        "legendary": 5
+      },
+      "strengthIncrement": 1.02,
+      "nodeProgressMax": 9.6,
+      "topGearSetGs": 78512,
+      "combatPowerIndex": 512.56
+    },
+    {
+      "dungeonId": "dire_maul",
+      "dungeonOrdinal": 15,
+      "nameCn": "厄运之槌",
+      "levelMin": 43,
+      "levelMax": 47,
+      "qualityTierId": "max40AndAbove",
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "qualityWeightsPercent": {
+        "common": 15,
+        "uncommon": 20,
+        "rare": 35,
+        "epic": 25,
+        "legendary": 5
+      },
+      "strengthIncrement": 1.02,
+      "nodeProgressMax": 9.6,
+      "topGearSetGs": 96176,
+      "combatPowerIndex": 600.88
+    },
+    {
+      "dungeonId": "stratholme",
+      "dungeonOrdinal": 16,
+      "nameCn": "斯坦索姆",
+      "levelMin": 46,
+      "levelMax": 50,
+      "qualityTierId": "max40AndAbove",
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "qualityWeightsPercent": {
+        "common": 15,
+        "uncommon": 20,
+        "rare": 35,
+        "epic": 25,
+        "legendary": 5
+      },
+      "strengthIncrement": 1.02,
+      "nodeProgressMax": 9.6,
+      "topGearSetGs": 117824,
+      "combatPowerIndex": 709.12
+    },
+    {
+      "dungeonId": "scholomance",
+      "dungeonOrdinal": 17,
+      "nameCn": "通灵学院",
+      "levelMin": 49,
+      "levelMax": 53,
+      "qualityTierId": "max40AndAbove",
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "qualityWeightsPercent": {
+        "common": 15,
+        "uncommon": 20,
+        "rare": 35,
+        "epic": 25,
+        "legendary": 5
+      },
+      "strengthIncrement": 1.02,
+      "nodeProgressMax": 9.6,
+      "topGearSetGs": 144352,
+      "combatPowerIndex": 841.76
+    },
+    {
+      "dungeonId": "lower_blackrock_spire",
+      "dungeonOrdinal": 18,
+      "nameCn": "黑石塔下层",
+      "levelMin": 52,
+      "levelMax": 56,
+      "qualityTierId": "max40AndAbove",
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "qualityWeightsPercent": {
+        "common": 15,
+        "uncommon": 20,
+        "rare": 35,
+        "epic": 25,
+        "legendary": 5
+      },
+      "strengthIncrement": 1.02,
+      "nodeProgressMax": 9.6,
+      "topGearSetGs": 176832,
+      "combatPowerIndex": 1004.16
+    }
+  ],
+  "items": [
+    {
+      "gearId": "ragefire_chasm.head",
+      "dungeonId": "ragefire_chasm",
+      "dungeonOrdinal": 1,
+      "slotKind": "head",
+      "slotNo": 1,
+      "nameCn": "灼热穴居人头盔",
+      "levelMin": 1,
+      "levelMax": 5,
+      "qualities": [
+        "common"
+      ],
+      "qualityWeightsPercent": {
+        "common": 100
+      },
+      "nameEn": "Molten Trogg Helm"
+    },
+    {
+      "gearId": "ragefire_chasm.neck",
+      "dungeonId": "ragefire_chasm",
+      "dungeonOrdinal": 1,
+      "slotKind": "neck",
+      "slotNo": 2,
+      "nameCn": "燃刃邪徽",
+      "levelMin": 1,
+      "levelMax": 5,
+      "qualities": [
+        "common"
+      ],
+      "qualityWeightsPercent": {
+        "common": 100
+      },
+      "nameEn": "Searing Blade Pendant"
+    },
+    {
+      "gearId": "ragefire_chasm.shoulder",
+      "dungeonId": "ragefire_chasm",
+      "dungeonOrdinal": 1,
+      "slotKind": "shoulder",
+      "slotNo": 3,
+      "nameCn": "熔岩护肩",
+      "levelMin": 1,
+      "levelMax": 5,
+      "qualities": [
+        "common"
+      ],
+      "qualityWeightsPercent": {
+        "common": 100
+      },
+      "nameEn": "Lava-Forged Pauldrons"
+    },
+    {
+      "gearId": "ragefire_chasm.chest",
+      "dungeonId": "ragefire_chasm",
+      "dungeonOrdinal": 1,
+      "slotKind": "chest",
+      "slotNo": 4,
+      "nameCn": "邪能长袍",
+      "levelMin": 1,
+      "levelMax": 5,
+      "qualities": [
+        "common"
+      ],
+      "qualityWeightsPercent": {
+        "common": 100
+      },
+      "nameEn": "Robe of Evocation"
+    },
+    {
+      "gearId": "ragefire_chasm.waist",
+      "dungeonId": "ragefire_chasm",
+      "dungeonOrdinal": 1,
+      "slotKind": "waist",
+      "slotNo": 5,
+      "nameCn": "燃刃腰带",
+      "levelMin": 1,
+      "levelMax": 5,
+      "qualities": [
+        "common"
+      ],
+      "qualityWeightsPercent": {
+        "common": 100
+      },
+      "nameEn": "Searing Blade Cinch"
+    },
+    {
+      "gearId": "ragefire_chasm.legs",
+      "dungeonId": "ragefire_chasm",
+      "dungeonOrdinal": 1,
+      "slotKind": "legs",
+      "slotNo": 6,
+      "nameCn": "黑曜石护腿",
+      "levelMin": 1,
+      "levelMax": 5,
+      "qualities": [
+        "common"
+      ],
+      "qualityWeightsPercent": {
+        "common": 100
+      },
+      "nameEn": "Obsidian Legguards"
+    },
+    {
+      "gearId": "ragefire_chasm.feet",
+      "dungeonId": "ragefire_chasm",
+      "dungeonOrdinal": 1,
+      "slotKind": "feet",
+      "slotNo": 7,
+      "nameCn": "熔岩行者之靴",
+      "levelMin": 1,
+      "levelMax": 5,
+      "qualities": [
+        "common"
+      ],
+      "qualityWeightsPercent": {
+        "common": 100
+      },
+      "nameEn": "Lava Walker Boots"
+    },
+    {
+      "gearId": "ragefire_chasm.wrist",
+      "dungeonId": "ragefire_chasm",
+      "dungeonOrdinal": 1,
+      "slotKind": "wrist",
+      "slotNo": 8,
+      "nameCn": "穴居人护腕",
+      "levelMin": 1,
+      "levelMax": 5,
+      "qualities": [
+        "common"
+      ],
+      "qualityWeightsPercent": {
+        "common": 100
+      },
+      "nameEn": "Cavedweller Bracers"
+    },
+    {
+      "gearId": "ragefire_chasm.hands",
+      "dungeonId": "ragefire_chasm",
+      "dungeonOrdinal": 1,
+      "slotKind": "hands",
+      "slotNo": 9,
+      "nameCn": "燃烧执行者手套",
+      "levelMin": 1,
+      "levelMax": 5,
+      "qualities": [
+        "common"
+      ],
+      "qualityWeightsPercent": {
+        "common": 100
+      },
+      "nameEn": "Searing Enforcer Gauntlets"
+    },
+    {
+      "gearId": "ragefire_chasm.finger",
+      "dungeonId": "ragefire_chasm",
+      "dungeonOrdinal": 1,
+      "slotKind": "finger",
+      "slotNo": 10,
+      "nameCn": "邪火指环",
+      "levelMin": 1,
+      "levelMax": 5,
+      "qualities": [
+        "common"
+      ],
+      "qualityWeightsPercent": {
+        "common": 100
+      },
+      "nameEn": "Felfire Ring"
+    },
+    {
+      "gearId": "ragefire_chasm.trinket",
+      "dungeonId": "ragefire_chasm",
+      "dungeonOrdinal": 1,
+      "slotKind": "trinket",
+      "slotNo": 11,
+      "nameCn": "饥饿者之心",
+      "levelMin": 1,
+      "levelMax": 5,
+      "qualities": [
+        "common"
+      ],
+      "qualityWeightsPercent": {
+        "common": 100
+      },
+      "nameEn": "Heart of the Hungerer"
+    },
+    {
+      "gearId": "ragefire_chasm.back",
+      "dungeonId": "ragefire_chasm",
+      "dungeonOrdinal": 1,
+      "slotKind": "back",
+      "slotNo": 12,
+      "nameCn": "地下披风",
+      "levelMin": 1,
+      "levelMax": 5,
+      "qualities": [
+        "common"
+      ],
+      "qualityWeightsPercent": {
+        "common": 100
+      },
+      "nameEn": "Subterranean Cape"
+    },
+    {
+      "gearId": "ragefire_chasm.mainHand",
+      "dungeonId": "ragefire_chasm",
+      "dungeonOrdinal": 1,
+      "slotKind": "mainHand",
+      "slotNo": 13,
+      "nameCn": "诅咒魔刃",
+      "levelMin": 1,
+      "levelMax": 5,
+      "qualities": [
+        "common"
+      ],
+      "qualityWeightsPercent": {
+        "common": 100
+      },
+      "nameEn": "Cursed Felblade"
+    },
+    {
+      "gearId": "ragefire_chasm.offHand",
+      "dungeonId": "ragefire_chasm",
+      "dungeonOrdinal": 1,
+      "slotKind": "offHand",
+      "slotNo": 14,
+      "nameCn": "暗影议程之书",
+      "levelMin": 1,
+      "levelMax": 5,
+      "qualities": [
+        "common"
+      ],
+      "qualityWeightsPercent": {
+        "common": 100
+      },
+      "nameEn": "Tome of Shadow Council"
+    },
+    {
+      "gearId": "deadmines.head",
+      "dungeonId": "deadmines",
+      "dungeonOrdinal": 2,
+      "slotKind": "head",
+      "slotNo": 1,
+      "nameCn": "迪菲亚矿工帽",
+      "levelMin": 4,
+      "levelMax": 8,
+      "qualities": [
+        "common",
+        "uncommon"
+      ],
+      "qualityWeightsPercent": {
+        "common": 70,
+        "uncommon": 30
+      },
+      "nameEn": "Defias Miner's Cap"
+    },
+    {
+      "gearId": "deadmines.neck",
+      "dungeonId": "deadmines",
+      "dungeonOrdinal": 2,
+      "slotKind": "neck",
+      "slotNo": 2,
+      "nameCn": "迪菲亚徽章",
+      "levelMin": 4,
+      "levelMax": 8,
+      "qualities": [
+        "common",
+        "uncommon"
+      ],
+      "qualityWeightsPercent": {
+        "common": 70,
+        "uncommon": 30
+      },
+      "nameEn": "Defias Brotherhood Badge"
+    },
+    {
+      "gearId": "deadmines.shoulder",
+      "dungeonId": "deadmines",
+      "dungeonOrdinal": 2,
+      "slotKind": "shoulder",
+      "slotNo": 3,
+      "nameCn": "黑铁肩甲",
+      "levelMin": 4,
+      "levelMax": 8,
+      "qualities": [
+        "common",
+        "uncommon"
+      ],
+      "qualityWeightsPercent": {
+        "common": 70,
+        "uncommon": 30
+      },
+      "nameEn": "Blackened Defias Pauldrons"
+    },
+    {
+      "gearId": "deadmines.chest",
+      "dungeonId": "deadmines",
+      "dungeonOrdinal": 2,
+      "slotKind": "chest",
+      "slotNo": 4,
+      "nameCn": "黑化迪菲亚胸甲",
+      "levelMin": 4,
+      "levelMax": 8,
+      "qualities": [
+        "common",
+        "uncommon"
+      ],
+      "qualityWeightsPercent": {
+        "common": 70,
+        "uncommon": 30
+      },
+      "nameEn": "Blackened Defias Armor"
+    },
+    {
+      "gearId": "deadmines.waist",
+      "dungeonId": "deadmines",
+      "dungeonOrdinal": 2,
+      "slotKind": "waist",
+      "slotNo": 5,
+      "nameCn": "黑化迪菲亚腰带",
+      "levelMin": 4,
+      "levelMax": 8,
+      "qualities": [
+        "common",
+        "uncommon"
+      ],
+      "qualityWeightsPercent": {
+        "common": 70,
+        "uncommon": 30
+      },
+      "nameEn": "Blackened Defias Belt"
+    },
+    {
+      "gearId": "deadmines.legs",
+      "dungeonId": "deadmines",
+      "dungeonOrdinal": 2,
+      "slotKind": "legs",
+      "slotNo": 6,
+      "nameCn": "黑化迪菲亚护腿",
+      "levelMin": 4,
+      "levelMax": 8,
+      "qualities": [
+        "common",
+        "uncommon"
+      ],
+      "qualityWeightsPercent": {
+        "common": 70,
+        "uncommon": 30
+      },
+      "nameEn": "Blackened Defias Leggings"
+    },
+    {
+      "gearId": "deadmines.feet",
+      "dungeonId": "deadmines",
+      "dungeonOrdinal": 2,
+      "slotKind": "feet",
+      "slotNo": 7,
+      "nameCn": "黑化迪菲亚长靴",
+      "levelMin": 4,
+      "levelMax": 8,
+      "qualities": [
+        "common",
+        "uncommon"
+      ],
+      "qualityWeightsPercent": {
+        "common": 70,
+        "uncommon": 30
+      },
+      "nameEn": "Blackened Defias Boots"
+    },
+    {
+      "gearId": "deadmines.wrist",
+      "dungeonId": "deadmines",
+      "dungeonOrdinal": 2,
+      "slotKind": "wrist",
+      "slotNo": 8,
+      "nameCn": "金匠护腕",
+      "levelMin": 4,
+      "levelMax": 8,
+      "qualities": [
+        "common",
+        "uncommon"
+      ],
+      "qualityWeightsPercent": {
+        "common": 70,
+        "uncommon": 30
+      },
+      "nameEn": "Gold-flecked Gloves"
+    },
+    {
+      "gearId": "deadmines.hands",
+      "dungeonId": "deadmines",
+      "dungeonOrdinal": 2,
+      "slotKind": "hands",
+      "slotNo": 9,
+      "nameCn": "黑化迪菲亚手套",
+      "levelMin": 4,
+      "levelMax": 8,
+      "qualities": [
+        "common",
+        "uncommon"
+      ],
+      "qualityWeightsPercent": {
+        "common": 70,
+        "uncommon": 30
+      },
+      "nameEn": "Blackened Defias Gloves"
+    },
+    {
+      "gearId": "deadmines.finger",
+      "dungeonId": "deadmines",
+      "dungeonOrdinal": 2,
+      "slotKind": "finger",
+      "slotNo": 10,
+      "nameCn": "华丽的宝石戒指",
+      "levelMin": 4,
+      "levelMax": 8,
+      "qualities": [
+        "common",
+        "uncommon"
+      ],
+      "qualityWeightsPercent": {
+        "common": 70,
+        "uncommon": 30
+      },
+      "nameEn": "Lavishly Jeweled Ring"
+    },
+    {
+      "gearId": "deadmines.trinket",
+      "dungeonId": "deadmines",
+      "dungeonOrdinal": 2,
+      "slotKind": "trinket",
+      "slotNo": 11,
+      "nameCn": "船长之哨",
+      "levelMin": 4,
+      "levelMax": 8,
+      "qualities": [
+        "common",
+        "uncommon"
+      ],
+      "qualityWeightsPercent": {
+        "common": 70,
+        "uncommon": 30
+      },
+      "nameEn": "Captain's Whistle"
+    },
+    {
+      "gearId": "deadmines.back",
+      "dungeonId": "deadmines",
+      "dungeonOrdinal": 2,
+      "slotKind": "back",
+      "slotNo": 12,
+      "nameCn": "兄弟会披风",
+      "levelMin": 4,
+      "levelMax": 8,
+      "qualities": [
+        "common",
+        "uncommon"
+      ],
+      "qualityWeightsPercent": {
+        "common": 70,
+        "uncommon": 30
+      },
+      "nameEn": "Cape of the Brotherhood"
+    },
+    {
+      "gearId": "deadmines.mainHand",
+      "dungeonId": "deadmines",
+      "dungeonOrdinal": 2,
+      "slotKind": "mainHand",
+      "slotNo": 13,
+      "nameCn": "残忍倒钩",
+      "levelMin": 4,
+      "levelMax": 8,
+      "qualities": [
+        "common",
+        "uncommon"
+      ],
+      "qualityWeightsPercent": {
+        "common": 70,
+        "uncommon": 30
+      },
+      "nameEn": "Cruel Barb"
+    },
+    {
+      "gearId": "deadmines.offHand",
+      "dungeonId": "deadmines",
+      "dungeonOrdinal": 2,
+      "slotKind": "offHand",
+      "slotNo": 14,
+      "nameCn": "厨师的搅棒",
+      "levelMin": 4,
+      "levelMax": 8,
+      "qualities": [
+        "common",
+        "uncommon"
+      ],
+      "qualityWeightsPercent": {
+        "common": 70,
+        "uncommon": 30
+      },
+      "nameEn": "Cookie's Stirring Rod"
+    },
+    {
+      "gearId": "wailing_caverns.head",
+      "dungeonId": "wailing_caverns",
+      "dungeonOrdinal": 3,
+      "slotKind": "head",
+      "slotNo": 1,
+      "nameCn": "鳞片兜帽",
+      "levelMin": 7,
+      "levelMax": 11,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare"
+      ],
+      "qualityWeightsPercent": {
+        "common": 40,
+        "uncommon": 35,
+        "rare": 25
+      },
+      "nameEn": "Serpent Scale Hood"
+    },
+    {
+      "gearId": "wailing_caverns.neck",
+      "dungeonId": "wailing_caverns",
+      "dungeonOrdinal": 3,
+      "slotKind": "neck",
+      "slotNo": 2,
+      "nameCn": "蛇牙项链",
+      "levelMin": 7,
+      "levelMax": 11,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare"
+      ],
+      "qualityWeightsPercent": {
+        "common": 40,
+        "uncommon": 35,
+        "rare": 25
+      },
+      "nameEn": "Fang of the Cobrahn"
+    },
+    {
+      "gearId": "wailing_caverns.shoulder",
+      "dungeonId": "wailing_caverns",
+      "dungeonOrdinal": 3,
+      "slotKind": "shoulder",
+      "slotNo": 3,
+      "nameCn": "堕夜德鲁伊披风",
+      "levelMin": 7,
+      "levelMax": 11,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare"
+      ],
+      "qualityWeightsPercent": {
+        "common": 40,
+        "uncommon": 35,
+        "rare": 25
+      },
+      "nameEn": "Druid of the Fang Mantle"
+    },
+    {
+      "gearId": "wailing_caverns.chest",
+      "dungeonId": "wailing_caverns",
+      "dungeonOrdinal": 3,
+      "slotKind": "chest",
+      "slotNo": 4,
+      "nameCn": "鳞片长袍",
+      "levelMin": 7,
+      "levelMax": 11,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare"
+      ],
+      "qualityWeightsPercent": {
+        "common": 40,
+        "uncommon": 35,
+        "rare": 25
+      },
+      "nameEn": "Scale of the Naga"
+    },
+    {
+      "gearId": "wailing_caverns.waist",
+      "dungeonId": "wailing_caverns",
+      "dungeonOrdinal": 3,
+      "slotKind": "waist",
+      "slotNo": 5,
+      "nameCn": "毒牙腰带",
+      "levelMin": 7,
+      "levelMax": 11,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare"
+      ],
+      "qualityWeightsPercent": {
+        "common": 40,
+        "uncommon": 35,
+        "rare": 25
+      },
+      "nameEn": "Venomfang Belt"
+    },
+    {
+      "gearId": "wailing_caverns.legs",
+      "dungeonId": "wailing_caverns",
+      "dungeonOrdinal": 3,
+      "slotKind": "legs",
+      "slotNo": 6,
+      "nameCn": "荆棘护腿",
+      "levelMin": 7,
+      "levelMax": 11,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare"
+      ],
+      "qualityWeightsPercent": {
+        "common": 40,
+        "uncommon": 35,
+        "rare": 25
+      },
+      "nameEn": "Brambleweed Leggings"
+    },
+    {
+      "gearId": "wailing_caverns.feet",
+      "dungeonId": "wailing_caverns",
+      "dungeonOrdinal": 3,
+      "slotKind": "feet",
+      "slotNo": 7,
+      "nameCn": "毒蛇之靴",
+      "levelMin": 7,
+      "levelMax": 11,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare"
+      ],
+      "qualityWeightsPercent": {
+        "common": 40,
+        "uncommon": 35,
+        "rare": 25
+      },
+      "nameEn": "Cobrahn's Boots"
+    },
+    {
+      "gearId": "wailing_caverns.wrist",
+      "dungeonId": "wailing_caverns",
+      "dungeonOrdinal": 3,
+      "slotKind": "wrist",
+      "slotNo": 8,
+      "nameCn": "堕夜护腕",
+      "levelMin": 7,
+      "levelMax": 11,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare"
+      ],
+      "qualityWeightsPercent": {
+        "common": 40,
+        "uncommon": 35,
+        "rare": 25
+      },
+      "nameEn": "Druid of the Fang Bracers"
+    },
+    {
+      "gearId": "wailing_caverns.hands",
+      "dungeonId": "wailing_caverns",
+      "dungeonOrdinal": 3,
+      "slotKind": "hands",
+      "slotNo": 9,
+      "nameCn": "自然守护者手套",
+      "levelMin": 7,
+      "levelMax": 11,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare"
+      ],
+      "qualityWeightsPercent": {
+        "common": 40,
+        "uncommon": 35,
+        "rare": 25
+      },
+      "nameEn": "Nature's Guardian Gloves"
+    },
+    {
+      "gearId": "wailing_caverns.finger",
+      "dungeonId": "wailing_caverns",
+      "dungeonOrdinal": 3,
+      "slotKind": "finger",
+      "slotNo": 10,
+      "nameCn": "蛇眼指环",
+      "levelMin": 7,
+      "levelMax": 11,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare"
+      ],
+      "qualityWeightsPercent": {
+        "common": 40,
+        "uncommon": 35,
+        "rare": 25
+      },
+      "nameEn": "Serpent's Eye Ring"
+    },
+    {
+      "gearId": "wailing_caverns.trinket",
+      "dungeonId": "wailing_caverns",
+      "dungeonOrdinal": 3,
+      "slotKind": "trinket",
+      "slotNo": 11,
+      "nameCn": "吞噬者之卵",
+      "levelMin": 7,
+      "levelMax": 11,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare"
+      ],
+      "qualityWeightsPercent": {
+        "common": 40,
+        "uncommon": 35,
+        "rare": 25
+      },
+      "nameEn": "Egg of the Devourer"
+    },
+    {
+      "gearId": "wailing_caverns.back",
+      "dungeonId": "wailing_caverns",
+      "dungeonOrdinal": 3,
+      "slotKind": "back",
+      "slotNo": 12,
+      "nameCn": "毒雾披风",
+      "levelMin": 7,
+      "levelMax": 11,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare"
+      ],
+      "qualityWeightsPercent": {
+        "common": 40,
+        "uncommon": 35,
+        "rare": 25
+      },
+      "nameEn": "Miasmic Shroud"
+    },
+    {
+      "gearId": "wailing_caverns.mainHand",
+      "dungeonId": "wailing_caverns",
+      "dungeonOrdinal": 3,
+      "slotKind": "mainHand",
+      "slotNo": 13,
+      "nameCn": "波汉之牙",
+      "levelMin": 7,
+      "levelMax": 11,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare"
+      ],
+      "qualityWeightsPercent": {
+        "common": 40,
+        "uncommon": 35,
+        "rare": 25
+      },
+      "nameEn": "Boahn's Fang"
+    },
+    {
+      "gearId": "wailing_caverns.offHand",
+      "dungeonId": "wailing_caverns",
+      "dungeonOrdinal": 3,
+      "slotKind": "offHand",
+      "slotNo": 14,
+      "nameCn": "德鲁伊法典",
+      "levelMin": 7,
+      "levelMax": 11,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare"
+      ],
+      "qualityWeightsPercent": {
+        "common": 40,
+        "uncommon": 35,
+        "rare": 25
+      },
+      "nameEn": "Druidic Tome of Growth"
+    },
+    {
+      "gearId": "shadowfang_keep.head",
+      "dungeonId": "shadowfang_keep",
+      "dungeonOrdinal": 4,
+      "slotKind": "head",
+      "slotNo": 1,
+      "nameCn": "暗影狼人头骨面具",
+      "levelMin": 10,
+      "levelMax": 14,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare"
+      ],
+      "qualityWeightsPercent": {
+        "common": 40,
+        "uncommon": 35,
+        "rare": 25
+      },
+      "nameEn": "Shadowfang Worgen Skull"
+    },
+    {
+      "gearId": "shadowfang_keep.neck",
+      "dungeonId": "shadowfang_keep",
+      "dungeonOrdinal": 4,
+      "slotKind": "neck",
+      "slotNo": 2,
+      "nameCn": "阿鲁高之眼",
+      "levelMin": 10,
+      "levelMax": 14,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare"
+      ],
+      "qualityWeightsPercent": {
+        "common": 40,
+        "uncommon": 35,
+        "rare": 25
+      },
+      "nameEn": "Eye of Archmage Arugal"
+    },
+    {
+      "gearId": "shadowfang_keep.shoulder",
+      "dungeonId": "shadowfang_keep",
+      "dungeonOrdinal": 4,
+      "slotKind": "shoulder",
+      "slotNo": 3,
+      "nameCn": "银色森林肩甲",
+      "levelMin": 10,
+      "levelMax": 14,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare"
+      ],
+      "qualityWeightsPercent": {
+        "common": 40,
+        "uncommon": 35,
+        "rare": 25
+      },
+      "nameEn": "Silverpine Pauldrons"
+    },
+    {
+      "gearId": "shadowfang_keep.chest",
+      "dungeonId": "shadowfang_keep",
+      "dungeonOrdinal": 4,
+      "slotKind": "chest",
+      "slotNo": 4,
+      "nameCn": "暗影十字军胸甲",
+      "levelMin": 10,
+      "levelMax": 14,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare"
+      ],
+      "qualityWeightsPercent": {
+        "common": 40,
+        "uncommon": 35,
+        "rare": 25
+      },
+      "nameEn": "Shadowfang Vestments"
+    },
+    {
+      "gearId": "shadowfang_keep.waist",
+      "dungeonId": "shadowfang_keep",
+      "dungeonOrdinal": 4,
+      "slotKind": "waist",
+      "slotNo": 5,
+      "nameCn": "亡魂束带",
+      "levelMin": 10,
+      "levelMax": 14,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare"
+      ],
+      "qualityWeightsPercent": {
+        "common": 40,
+        "uncommon": 35,
+        "rare": 25
+      },
+      "nameEn": "Banshee's Sash"
+    },
+    {
+      "gearId": "shadowfang_keep.legs",
+      "dungeonId": "shadowfang_keep",
+      "dungeonOrdinal": 4,
+      "slotKind": "legs",
+      "slotNo": 6,
+      "nameCn": "骷髅骑士护腿",
+      "levelMin": 10,
+      "levelMax": 14,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare"
+      ],
+      "qualityWeightsPercent": {
+        "common": 40,
+        "uncommon": 35,
+        "rare": 25
+      },
+      "nameEn": "Skeletal Knight Greaves"
+    },
+    {
+      "gearId": "shadowfang_keep.feet",
+      "dungeonId": "shadowfang_keep",
+      "dungeonOrdinal": 4,
+      "slotKind": "feet",
+      "slotNo": 7,
+      "nameCn": "墓穴行者长靴",
+      "levelMin": 10,
+      "levelMax": 14,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare"
+      ],
+      "qualityWeightsPercent": {
+        "common": 40,
+        "uncommon": 35,
+        "rare": 25
+      },
+      "nameEn": "Cryptwalker Boots"
+    },
+    {
+      "gearId": "shadowfang_keep.wrist",
+      "dungeonId": "shadowfang_keep",
+      "dungeonOrdinal": 4,
+      "slotKind": "wrist",
+      "slotNo": 8,
+      "nameCn": "暗影萨满护腕",
+      "levelMin": 10,
+      "levelMax": 14,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare"
+      ],
+      "qualityWeightsPercent": {
+        "common": 40,
+        "uncommon": 35,
+        "rare": 25
+      },
+      "nameEn": "Shadow Shaman Wristguards"
+    },
+    {
+      "gearId": "shadowfang_keep.hands",
+      "dungeonId": "shadowfang_keep",
+      "dungeonOrdinal": 4,
+      "slotKind": "hands",
+      "slotNo": 9,
+      "nameCn": "狼人撕裂者手套",
+      "levelMin": 10,
+      "levelMax": 14,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare"
+      ],
+      "qualityWeightsPercent": {
+        "common": 40,
+        "uncommon": 35,
+        "rare": 25
+      },
+      "nameEn": "Worgen Ripper Gloves"
+    },
+    {
+      "gearId": "shadowfang_keep.finger",
+      "dungeonId": "shadowfang_keep",
+      "dungeonOrdinal": 4,
+      "slotKind": "finger",
+      "slotNo": 10,
+      "nameCn": "灵魂虹吸戒指",
+      "levelMin": 10,
+      "levelMax": 14,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare"
+      ],
+      "qualityWeightsPercent": {
+        "common": 40,
+        "uncommon": 35,
+        "rare": 25
+      },
+      "nameEn": "Soulrender's Band"
+    },
+    {
+      "gearId": "shadowfang_keep.trinket",
+      "dungeonId": "shadowfang_keep",
+      "dungeonOrdinal": 4,
+      "slotKind": "trinket",
+      "slotNo": 11,
+      "nameCn": "狼人之心",
+      "levelMin": 10,
+      "levelMax": 14,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare"
+      ],
+      "qualityWeightsPercent": {
+        "common": 40,
+        "uncommon": 35,
+        "rare": 25
+      },
+      "nameEn": "Worgen Heart"
+    },
+    {
+      "gearId": "shadowfang_keep.back",
+      "dungeonId": "shadowfang_keep",
+      "dungeonOrdinal": 4,
+      "slotKind": "back",
+      "slotNo": 12,
+      "nameCn": "暗影之影披风",
+      "levelMin": 10,
+      "levelMax": 14,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare"
+      ],
+      "qualityWeightsPercent": {
+        "common": 40,
+        "uncommon": 35,
+        "rare": 25
+      },
+      "nameEn": "Shroud of the Shadow"
+    },
+    {
+      "gearId": "shadowfang_keep.mainHand",
+      "dungeonId": "shadowfang_keep",
+      "dungeonOrdinal": 4,
+      "slotKind": "mainHand",
+      "slotNo": 13,
+      "nameCn": "吞噬者之爪",
+      "levelMin": 10,
+      "levelMax": 14,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare"
+      ],
+      "qualityWeightsPercent": {
+        "common": 40,
+        "uncommon": 35,
+        "rare": 25
+      },
+      "nameEn": "Fenrus's Claw"
+    },
+    {
+      "gearId": "shadowfang_keep.offHand",
+      "dungeonId": "shadowfang_keep",
+      "dungeonOrdinal": 4,
+      "slotKind": "offHand",
+      "slotNo": 14,
+      "nameCn": "阿鲁高的魔典",
+      "levelMin": 10,
+      "levelMax": 14,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare"
+      ],
+      "qualityWeightsPercent": {
+        "common": 40,
+        "uncommon": 35,
+        "rare": 25
+      },
+      "nameEn": "Arugal's Grimoire"
+    },
+    {
+      "gearId": "blackfathom_deeps.head",
+      "dungeonId": "blackfathom_deeps",
+      "dungeonOrdinal": 5,
+      "slotKind": "head",
+      "slotNo": 1,
+      "nameCn": "娜迦海头盔",
+      "levelMin": 13,
+      "levelMax": 17,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare"
+      ],
+      "qualityWeightsPercent": {
+        "common": 40,
+        "uncommon": 35,
+        "rare": 25
+      },
+      "nameEn": "Naga Seawater Helm"
+    },
+    {
+      "gearId": "blackfathom_deeps.neck",
+      "dungeonId": "blackfathom_deeps",
+      "dungeonOrdinal": 5,
+      "slotKind": "neck",
+      "slotNo": 2,
+      "nameCn": "深渊珍珠项链",
+      "levelMin": 13,
+      "levelMax": 17,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare"
+      ],
+      "qualityWeightsPercent": {
+        "common": 40,
+        "uncommon": 35,
+        "rare": 25
+      },
+      "nameEn": "Pearl of the Deep"
+    },
+    {
+      "gearId": "blackfathom_deeps.shoulder",
+      "dungeonId": "blackfathom_deeps",
+      "dungeonOrdinal": 5,
+      "slotKind": "shoulder",
+      "slotNo": 3,
+      "nameCn": "娜迦护肩",
+      "levelMin": 13,
+      "levelMax": 17,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare"
+      ],
+      "qualityWeightsPercent": {
+        "common": 40,
+        "uncommon": 35,
+        "rare": 25
+      },
+      "nameEn": "Naga Council Mantle"
+    },
+    {
+      "gearId": "blackfathom_deeps.chest",
+      "dungeonId": "blackfathom_deeps",
+      "dungeonOrdinal": 5,
+      "slotKind": "chest",
+      "slotNo": 4,
+      "nameCn": "深海水鳞胸甲",
+      "levelMin": 13,
+      "levelMax": 17,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare"
+      ],
+      "qualityWeightsPercent": {
+        "common": 40,
+        "uncommon": 35,
+        "rare": 25
+      },
+      "nameEn": "Deepwater Scale Cuirass"
+    },
+    {
+      "gearId": "blackfathom_deeps.waist",
+      "dungeonId": "blackfathom_deeps",
+      "dungeonOrdinal": 5,
+      "slotKind": "waist",
+      "slotNo": 5,
+      "nameCn": "潮汐腰带",
+      "levelMin": 13,
+      "levelMax": 17,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare"
+      ],
+      "qualityWeightsPercent": {
+        "common": 40,
+        "uncommon": 35,
+        "rare": 25
+      },
+      "nameEn": "Tidecaller's Belt"
+    },
+    {
+      "gearId": "blackfathom_deeps.legs",
+      "dungeonId": "blackfathom_deeps",
+      "dungeonOrdinal": 5,
+      "slotKind": "legs",
+      "slotNo": 6,
+      "nameCn": "深渊行者护腿",
+      "levelMin": 13,
+      "levelMax": 17,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare"
+      ],
+      "qualityWeightsPercent": {
+        "common": 40,
+        "uncommon": 35,
+        "rare": 25
+      },
+      "nameEn": "Deepwalker Trousers"
+    },
+    {
+      "gearId": "blackfathom_deeps.feet",
+      "dungeonId": "blackfathom_deeps",
+      "dungeonOrdinal": 5,
+      "slotKind": "feet",
+      "slotNo": 7,
+      "nameCn": "海底漫游者之靴",
+      "levelMin": 13,
+      "levelMax": 17,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare"
+      ],
+      "qualityWeightsPercent": {
+        "common": 40,
+        "uncommon": 35,
+        "rare": 25
+      },
+      "nameEn": "Abyssal Moccasins"
+    },
+    {
+      "gearId": "blackfathom_deeps.wrist",
+      "dungeonId": "blackfathom_deeps",
+      "dungeonOrdinal": 5,
+      "slotKind": "wrist",
+      "slotNo": 8,
+      "nameCn": "娜迦侍女护腕",
+      "levelMin": 13,
+      "levelMax": 17,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare"
+      ],
+      "qualityWeightsPercent": {
+        "common": 40,
+        "uncommon": 35,
+        "rare": 25
+      },
+      "nameEn": "Naga Keeper Bracers"
+    },
+    {
+      "gearId": "blackfathom_deeps.hands",
+      "dungeonId": "blackfathom_deeps",
+      "dungeonOrdinal": 5,
+      "slotKind": "hands",
+      "slotNo": 9,
+      "nameCn": "潮汐使者手套",
+      "levelMin": 13,
+      "levelMax": 17,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare"
+      ],
+      "qualityWeightsPercent": {
+        "common": 40,
+        "uncommon": 35,
+        "rare": 25
+      },
+      "nameEn": "Tidebringer Gauntlets"
+    },
+    {
+      "gearId": "blackfathom_deeps.finger",
+      "dungeonId": "blackfathom_deeps",
+      "dungeonOrdinal": 5,
+      "slotKind": "finger",
+      "slotNo": 10,
+      "nameCn": "暮光领主的戒指",
+      "levelMin": 13,
+      "levelMax": 17,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare"
+      ],
+      "qualityWeightsPercent": {
+        "common": 40,
+        "uncommon": 35,
+        "rare": 25
+      },
+      "nameEn": "Twilight Lord's Band"
+    },
+    {
+      "gearId": "blackfathom_deeps.trinket",
+      "dungeonId": "blackfathom_deeps",
+      "dungeonOrdinal": 5,
+      "slotKind": "trinket",
+      "slotNo": 11,
+      "nameCn": "暮光之赐",
+      "levelMin": 13,
+      "levelMax": 17,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare"
+      ],
+      "qualityWeightsPercent": {
+        "common": 40,
+        "uncommon": 35,
+        "rare": 25
+      },
+      "nameEn": "Gift of the Twilight"
+    },
+    {
+      "gearId": "blackfathom_deeps.back",
+      "dungeonId": "blackfathom_deeps",
+      "dungeonOrdinal": 5,
+      "slotKind": "back",
+      "slotNo": 12,
+      "nameCn": "深渊披风",
+      "levelMin": 13,
+      "levelMax": 17,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare"
+      ],
+      "qualityWeightsPercent": {
+        "common": 40,
+        "uncommon": 35,
+        "rare": 25
+      },
+      "nameEn": "Cloak of the Depths"
+    },
+    {
+      "gearId": "blackfathom_deeps.mainHand",
+      "dungeonId": "blackfathom_deeps",
+      "dungeonOrdinal": 5,
+      "slotKind": "mainHand",
+      "slotNo": 13,
+      "nameCn": "深渊吞噬者之爪",
+      "levelMin": 13,
+      "levelMax": 17,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare"
+      ],
+      "qualityWeightsPercent": {
+        "common": 40,
+        "uncommon": 35,
+        "rare": 25
+      },
+      "nameEn": "Aku'mai's Talon"
+    },
+    {
+      "gearId": "blackfathom_deeps.offHand",
+      "dungeonId": "blackfathom_deeps",
+      "dungeonOrdinal": 5,
+      "slotKind": "offHand",
+      "slotNo": 14,
+      "nameCn": "娜迦三叉戟之珠",
+      "levelMin": 13,
+      "levelMax": 17,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare"
+      ],
+      "qualityWeightsPercent": {
+        "common": 40,
+        "uncommon": 35,
+        "rare": 25
+      },
+      "nameEn": "Trident Pearl of the Naga"
+    },
+    {
+      "gearId": "gnomeregan.head",
+      "dungeonId": "gnomeregan",
+      "dungeonOrdinal": 6,
+      "slotKind": "head",
+      "slotNo": 1,
+      "nameCn": "辐射防护头盔",
+      "levelMin": 16,
+      "levelMax": 20,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Irradiated Goggles"
+    },
+    {
+      "gearId": "gnomeregan.neck",
+      "dungeonId": "gnomeregan",
+      "dungeonOrdinal": 6,
+      "slotKind": "neck",
+      "slotNo": 2,
+      "nameCn": "齿轮动力核心项链",
+      "levelMin": 16,
+      "levelMax": 20,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Gnoggn's Gear Necklace"
+    },
+    {
+      "gearId": "gnomeregan.shoulder",
+      "dungeonId": "gnomeregan",
+      "dungeonOrdinal": 6,
+      "slotKind": "shoulder",
+      "slotNo": 3,
+      "nameCn": "机械护肩",
+      "levelMin": 16,
+      "levelMax": 20,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Mechanized Pauldrons"
+    },
+    {
+      "gearId": "gnomeregan.chest",
+      "dungeonId": "gnomeregan",
+      "dungeonOrdinal": 6,
+      "slotKind": "chest",
+      "slotNo": 4,
+      "nameCn": "黄铜蒸汽胸甲",
+      "levelMin": 16,
+      "levelMax": 20,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Brass Steam Cuirass"
+    },
+    {
+      "gearId": "gnomeregan.waist",
+      "dungeonId": "gnomeregan",
+      "dungeonOrdinal": 6,
+      "slotKind": "waist",
+      "slotNo": 5,
+      "nameCn": "工程师工具腰带",
+      "levelMin": 16,
+      "levelMax": 20,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Engineer's Tool Belt"
+    },
+    {
+      "gearId": "gnomeregan.legs",
+      "dungeonId": "gnomeregan",
+      "dungeonOrdinal": 6,
+      "slotKind": "legs",
+      "slotNo": 6,
+      "nameCn": "机械外骨骼护腿",
+      "levelMin": 16,
+      "levelMax": 20,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Exoskeletal Greaves"
+    },
+    {
+      "gearId": "gnomeregan.feet",
+      "dungeonId": "gnomeregan",
+      "dungeonOrdinal": 6,
+      "slotKind": "feet",
+      "slotNo": 7,
+      "nameCn": "沉重工靴",
+      "levelMin": 16,
+      "levelMax": 20,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Heavy Treads"
+    },
+    {
+      "gearId": "gnomeregan.wrist",
+      "dungeonId": "gnomeregan",
+      "dungeonOrdinal": 6,
+      "slotKind": "wrist",
+      "slotNo": 8,
+      "nameCn": "焊工护腕",
+      "levelMin": 16,
+      "levelMax": 20,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Welder's Wristguards"
+    },
+    {
+      "gearId": "gnomeregan.hands",
+      "dungeonId": "gnomeregan",
+      "dungeonOrdinal": 6,
+      "slotKind": "hands",
+      "slotNo": 9,
+      "nameCn": "精密操作手套",
+      "levelMin": 16,
+      "levelMax": 20,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Precision Grip Gloves"
+    },
+    {
+      "gearId": "gnomeregan.finger",
+      "dungeonId": "gnomeregan",
+      "dungeonOrdinal": 6,
+      "slotKind": "finger",
+      "slotNo": 10,
+      "nameCn": "能量环",
+      "levelMin": 16,
+      "levelMax": 20,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Voltaic Ring"
+    },
+    {
+      "gearId": "gnomeregan.trinket",
+      "dungeonId": "gnomeregan",
+      "dungeonOrdinal": 6,
+      "slotKind": "trinket",
+      "slotNo": 11,
+      "nameCn": "瑟玛普莱格的炸弹",
+      "levelMin": 16,
+      "levelMax": 20,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Thermaplugg's Bomb"
+    },
+    {
+      "gearId": "gnomeregan.back",
+      "dungeonId": "gnomeregan",
+      "dungeonOrdinal": 6,
+      "slotKind": "back",
+      "slotNo": 12,
+      "nameCn": "辐射防护披风",
+      "levelMin": 16,
+      "levelMax": 20,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Radiation Cloak"
+    },
+    {
+      "gearId": "gnomeregan.mainHand",
+      "dungeonId": "gnomeregan",
+      "dungeonOrdinal": 6,
+      "slotKind": "mainHand",
+      "slotNo": 13,
+      "nameCn": "电击者之拳",
+      "levelMin": 16,
+      "levelMax": 20,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Electrocutioner's Fist"
+    },
+    {
+      "gearId": "gnomeregan.offHand",
+      "dungeonId": "gnomeregan",
+      "dungeonOrdinal": 6,
+      "slotKind": "offHand",
+      "slotNo": 14,
+      "nameCn": "爆炸装置控制器",
+      "levelMin": 16,
+      "levelMax": 20,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Detonation Controller"
+    },
+    {
+      "gearId": "razorfen_kraul.head",
+      "dungeonId": "razorfen_kraul",
+      "dungeonOrdinal": 7,
+      "slotKind": "head",
+      "slotNo": 1,
+      "nameCn": "野猪人头骨盔",
+      "levelMin": 19,
+      "levelMax": 23,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Quillboar Skull Helm"
+    },
+    {
+      "gearId": "razorfen_kraul.neck",
+      "dungeonId": "razorfen_kraul",
+      "dungeonOrdinal": 7,
+      "slotKind": "neck",
+      "slotNo": 2,
+      "nameCn": "血牙项链",
+      "levelMin": 19,
+      "levelMax": 23,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Blood-Tusk Necklace"
+    },
+    {
+      "gearId": "razorfen_kraul.shoulder",
+      "dungeonId": "razorfen_kraul",
+      "dungeonOrdinal": 7,
+      "slotKind": "shoulder",
+      "slotNo": 3,
+      "nameCn": "骨棘护肩",
+      "levelMin": 19,
+      "levelMax": 23,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Bone Spike Mantle"
+    },
+    {
+      "gearId": "razorfen_kraul.chest",
+      "dungeonId": "razorfen_kraul",
+      "dungeonOrdinal": 7,
+      "slotKind": "chest",
+      "slotNo": 4,
+      "nameCn": "哈卡祭司胸甲",
+      "levelMin": 19,
+      "levelMax": 23,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Hakkari Priest Tunic"
+    },
+    {
+      "gearId": "razorfen_kraul.waist",
+      "dungeonId": "razorfen_kraul",
+      "dungeonOrdinal": 7,
+      "slotKind": "waist",
+      "slotNo": 5,
+      "nameCn": "荒野猎人腰带",
+      "levelMin": 19,
+      "levelMax": 23,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Beastmaster Belt"
+    },
+    {
+      "gearId": "razorfen_kraul.legs",
+      "dungeonId": "razorfen_kraul",
+      "dungeonOrdinal": 7,
+      "slotKind": "legs",
+      "slotNo": 6,
+      "nameCn": "野猪人护腿",
+      "levelMin": 19,
+      "levelMax": 23,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Quillboar Stalklegs"
+    },
+    {
+      "gearId": "razorfen_kraul.feet",
+      "dungeonId": "razorfen_kraul",
+      "dungeonOrdinal": 7,
+      "slotKind": "feet",
+      "slotNo": 7,
+      "nameCn": "泥沼行者长靴",
+      "levelMin": 19,
+      "levelMax": 23,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Bogwalker Boots"
+    },
+    {
+      "gearId": "razorfen_kraul.wrist",
+      "dungeonId": "razorfen_kraul",
+      "dungeonOrdinal": 7,
+      "slotKind": "wrist",
+      "slotNo": 8,
+      "nameCn": "萨满护腕",
+      "levelMin": 19,
+      "levelMax": 23,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Shamanic Wristguards"
+    },
+    {
+      "gearId": "razorfen_kraul.hands",
+      "dungeonId": "razorfen_kraul",
+      "dungeonOrdinal": 7,
+      "slotKind": "hands",
+      "slotNo": 9,
+      "nameCn": "爪击手套",
+      "levelMin": 19,
+      "levelMax": 23,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Talonthresher Gloves"
+    },
+    {
+      "gearId": "razorfen_kraul.finger",
+      "dungeonId": "razorfen_kraul",
+      "dungeonOrdinal": 7,
+      "slotKind": "finger",
+      "slotNo": 10,
+      "nameCn": "先祖之环",
+      "levelMin": 19,
+      "levelMax": 23,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Ancestral Ring"
+    },
+    {
+      "gearId": "razorfen_kraul.trinket",
+      "dungeonId": "razorfen_kraul",
+      "dungeonOrdinal": 7,
+      "slotKind": "trinket",
+      "slotNo": 11,
+      "nameCn": "哈卡之魂碎片",
+      "levelMin": 19,
+      "levelMax": 23,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Shard of Hakkar's Soul"
+    },
+    {
+      "gearId": "razorfen_kraul.back",
+      "dungeonId": "razorfen_kraul",
+      "dungeonOrdinal": 7,
+      "slotKind": "back",
+      "slotNo": 12,
+      "nameCn": "暗影猎手披风",
+      "levelMin": 19,
+      "levelMax": 23,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Shadowhunter's Cape"
+    },
+    {
+      "gearId": "razorfen_kraul.mainHand",
+      "dungeonId": "razorfen_kraul",
+      "dungeonOrdinal": 7,
+      "slotKind": "mainHand",
+      "slotNo": 13,
+      "nameCn": "灵魂收割者",
+      "levelMin": 19,
+      "levelMax": 23,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Soulreaper Spear"
+    },
+    {
+      "gearId": "razorfen_kraul.offHand",
+      "dungeonId": "razorfen_kraul",
+      "dungeonOrdinal": 7,
+      "slotKind": "offHand",
+      "slotNo": 14,
+      "nameCn": "巫毒头颅",
+      "levelMin": 19,
+      "levelMax": 23,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Voodoo Head"
+    },
+    {
+      "gearId": "scarlet_monastery.head",
+      "dungeonId": "scarlet_monastery",
+      "dungeonOrdinal": 8,
+      "slotKind": "head",
+      "slotNo": 1,
+      "nameCn": "血色十字军头盔",
+      "levelMin": 22,
+      "levelMax": 26,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Crusader's Helm"
+    },
+    {
+      "gearId": "scarlet_monastery.neck",
+      "dungeonId": "scarlet_monastery",
+      "dungeonOrdinal": 8,
+      "slotKind": "neck",
+      "slotNo": 2,
+      "nameCn": "圣光十字项链",
+      "levelMin": 22,
+      "levelMax": 26,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Holy Light Cross"
+    },
+    {
+      "gearId": "scarlet_monastery.shoulder",
+      "dungeonId": "scarlet_monastery",
+      "dungeonOrdinal": 8,
+      "slotKind": "shoulder",
+      "slotNo": 3,
+      "nameCn": "审判者护肩",
+      "levelMin": 22,
+      "levelMax": 26,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Zealot's Mantle"
+    },
+    {
+      "gearId": "scarlet_monastery.chest",
+      "dungeonId": "scarlet_monastery",
+      "dungeonOrdinal": 8,
+      "slotKind": "chest",
+      "slotNo": 4,
+      "nameCn": "血色十字军战袍",
+      "levelMin": 22,
+      "levelMax": 26,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Scarlet Crusade Tabard"
+    },
+    {
+      "gearId": "scarlet_monastery.waist",
+      "dungeonId": "scarlet_monastery",
+      "dungeonOrdinal": 8,
+      "slotKind": "waist",
+      "slotNo": 5,
+      "nameCn": "忏悔者束带",
+      "levelMin": 22,
+      "levelMax": 26,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Penitent's Cinch"
+    },
+    {
+      "gearId": "scarlet_monastery.legs",
+      "dungeonId": "scarlet_monastery",
+      "dungeonOrdinal": 8,
+      "slotKind": "legs",
+      "slotNo": 6,
+      "nameCn": "血色狂热者护腿",
+      "levelMin": 22,
+      "levelMax": 26,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Fanatic's Leggings"
+    },
+    {
+      "gearId": "scarlet_monastery.feet",
+      "dungeonId": "scarlet_monastery",
+      "dungeonOrdinal": 8,
+      "slotKind": "feet",
+      "slotNo": 7,
+      "nameCn": "圣战军靴",
+      "levelMin": 22,
+      "levelMax": 26,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Crusader's Greaves"
+    },
+    {
+      "gearId": "scarlet_monastery.wrist",
+      "dungeonId": "scarlet_monastery",
+      "dungeonOrdinal": 8,
+      "slotKind": "wrist",
+      "slotNo": 8,
+      "nameCn": "血色护卫护腕",
+      "levelMin": 22,
+      "levelMax": 26,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Monastery Guard Vambraces"
+    },
+    {
+      "gearId": "scarlet_monastery.hands",
+      "dungeonId": "scarlet_monastery",
+      "dungeonOrdinal": 8,
+      "slotKind": "hands",
+      "slotNo": 9,
+      "nameCn": "驱邪者手套",
+      "levelMin": 22,
+      "levelMax": 26,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Exorcist's Gauntlets"
+    },
+    {
+      "gearId": "scarlet_monastery.finger",
+      "dungeonId": "scarlet_monastery",
+      "dungeonOrdinal": 8,
+      "slotKind": "finger",
+      "slotNo": 10,
+      "nameCn": "信仰之戒",
+      "levelMin": 22,
+      "levelMax": 26,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Band of Devotion"
+    },
+    {
+      "gearId": "scarlet_monastery.trinket",
+      "dungeonId": "scarlet_monastery",
+      "dungeonOrdinal": 8,
+      "slotKind": "trinket",
+      "slotNo": 11,
+      "nameCn": "血色狂热者徽章",
+      "levelMin": 22,
+      "levelMax": 26,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Crimson Fanatic Badge"
+    },
+    {
+      "gearId": "scarlet_monastery.back",
+      "dungeonId": "scarlet_monastery",
+      "dungeonOrdinal": 8,
+      "slotKind": "back",
+      "slotNo": 12,
+      "nameCn": "圣火披风",
+      "levelMin": 22,
+      "levelMax": 26,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Sanctified Flame Cloak"
+    },
+    {
+      "gearId": "scarlet_monastery.mainHand",
+      "dungeonId": "scarlet_monastery",
+      "dungeonOrdinal": 8,
+      "slotKind": "mainHand",
+      "slotNo": 13,
+      "nameCn": "制裁之锤",
+      "levelMin": 22,
+      "levelMax": 26,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Hammer of Righteousness"
+    },
+    {
+      "gearId": "scarlet_monastery.offHand",
+      "dungeonId": "scarlet_monastery",
+      "dungeonOrdinal": 8,
+      "slotKind": "offHand",
+      "slotNo": 14,
+      "nameCn": "灵魂收割者法杖",
+      "levelMin": 22,
+      "levelMax": 26,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Soulrender's Focus"
+    },
+    {
+      "gearId": "razorfen_downs.head",
+      "dungeonId": "razorfen_downs",
+      "dungeonOrdinal": 9,
+      "slotKind": "head",
+      "slotNo": 1,
+      "nameCn": "冰霜巫医面具",
+      "levelMin": 25,
+      "levelMax": 29,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Frost Witch Doctor Mask"
+    },
+    {
+      "gearId": "razorfen_downs.neck",
+      "dungeonId": "razorfen_downs",
+      "dungeonOrdinal": 9,
+      "slotKind": "neck",
+      "slotNo": 2,
+      "nameCn": "寒冰之心",
+      "levelMin": 25,
+      "levelMax": 29,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Heart of Frost"
+    },
+    {
+      "gearId": "razorfen_downs.shoulder",
+      "dungeonId": "razorfen_downs",
+      "dungeonOrdinal": 9,
+      "slotKind": "shoulder",
+      "slotNo": 3,
+      "nameCn": "幽灵野猪人披风",
+      "levelMin": 25,
+      "levelMax": 29,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Ghostly Quillboar Mantle"
+    },
+    {
+      "gearId": "razorfen_downs.chest",
+      "dungeonId": "razorfen_downs",
+      "dungeonOrdinal": 9,
+      "slotKind": "chest",
+      "slotNo": 4,
+      "nameCn": "火焰之眼胸甲",
+      "levelMin": 25,
+      "levelMax": 29,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Fire Eye Cuirass"
+    },
+    {
+      "gearId": "razorfen_downs.waist",
+      "dungeonId": "razorfen_downs",
+      "dungeonOrdinal": 9,
+      "slotKind": "waist",
+      "slotNo": 5,
+      "nameCn": "死者之语腰带",
+      "levelMin": 25,
+      "levelMax": 29,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Death Speaker's Sash"
+    },
+    {
+      "gearId": "razorfen_downs.legs",
+      "dungeonId": "razorfen_downs",
+      "dungeonOrdinal": 9,
+      "slotKind": "legs",
+      "slotNo": 6,
+      "nameCn": "蘑菇怪护腿",
+      "levelMin": 25,
+      "levelMax": 29,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Mushlump Sporelegg Leggings"
+    },
+    {
+      "gearId": "razorfen_downs.feet",
+      "dungeonId": "razorfen_downs",
+      "dungeonOrdinal": 9,
+      "slotKind": "feet",
+      "slotNo": 7,
+      "nameCn": "冰霜蝙蝠之靴",
+      "levelMin": 25,
+      "levelMax": 29,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Frostbat Boots"
+    },
+    {
+      "gearId": "razorfen_downs.wrist",
+      "dungeonId": "razorfen_downs",
+      "dungeonOrdinal": 9,
+      "slotKind": "wrist",
+      "slotNo": 8,
+      "nameCn": "幽灵护腕",
+      "levelMin": 25,
+      "levelMax": 29,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Phantom Wristguards"
+    },
+    {
+      "gearId": "razorfen_downs.hands",
+      "dungeonId": "razorfen_downs",
+      "dungeonOrdinal": 9,
+      "slotKind": "hands",
+      "slotNo": 9,
+      "nameCn": "冰冷触手套",
+      "levelMin": 25,
+      "levelMax": 29,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Icy Touch Gloves"
+    },
+    {
+      "gearId": "razorfen_downs.finger",
+      "dungeonId": "razorfen_downs",
+      "dungeonOrdinal": 9,
+      "slotKind": "finger",
+      "slotNo": 10,
+      "nameCn": "冰霜之环",
+      "levelMin": 25,
+      "levelMax": 29,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Ring of Absolute Zero"
+    },
+    {
+      "gearId": "razorfen_downs.trinket",
+      "dungeonId": "razorfen_downs",
+      "dungeonOrdinal": 9,
+      "slotKind": "trinket",
+      "slotNo": 11,
+      "nameCn": "寒冷使者的碎片",
+      "levelMin": 25,
+      "levelMax": 29,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Fragment of the Coldbringer"
+    },
+    {
+      "gearId": "razorfen_downs.back",
+      "dungeonId": "razorfen_downs",
+      "dungeonOrdinal": 9,
+      "slotKind": "back",
+      "slotNo": 12,
+      "nameCn": "死者披风",
+      "levelMin": 25,
+      "levelMax": 29,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Shroud of the Departed"
+    },
+    {
+      "gearId": "razorfen_downs.mainHand",
+      "dungeonId": "razorfen_downs",
+      "dungeonOrdinal": 9,
+      "slotKind": "mainHand",
+      "slotNo": 13,
+      "nameCn": "冰霜之矛",
+      "levelMin": 25,
+      "levelMax": 29,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Spear of the Coldbringer"
+    },
+    {
+      "gearId": "razorfen_downs.offHand",
+      "dungeonId": "razorfen_downs",
+      "dungeonOrdinal": 9,
+      "slotKind": "offHand",
+      "slotNo": 14,
+      "nameCn": "冰霜宝珠",
+      "levelMin": 25,
+      "levelMax": 29,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Orb of Frost Storm"
+    },
+    {
+      "gearId": "uldaman.head",
+      "dungeonId": "uldaman",
+      "dungeonOrdinal": 10,
+      "slotKind": "head",
+      "slotNo": 1,
+      "nameCn": "远古石灵头盔",
+      "levelMin": 28,
+      "levelMax": 32,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Archaedas' Stone Helm"
+    },
+    {
+      "gearId": "uldaman.neck",
+      "dungeonId": "uldaman",
+      "dungeonOrdinal": 10,
+      "slotKind": "neck",
+      "slotNo": 2,
+      "nameCn": "泰坦印记",
+      "levelMin": 28,
+      "levelMax": 32,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Titan's Mark"
+    },
+    {
+      "gearId": "uldaman.shoulder",
+      "dungeonId": "uldaman",
+      "dungeonOrdinal": 10,
+      "slotKind": "shoulder",
+      "slotNo": 3,
+      "nameCn": "黑曜石哨兵肩甲",
+      "levelMin": 28,
+      "levelMax": 32,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Obsidian Sentinel Pauldrons"
+    },
+    {
+      "gearId": "uldaman.chest",
+      "dungeonId": "uldaman",
+      "dungeonOrdinal": 10,
+      "slotKind": "chest",
+      "slotNo": 4,
+      "nameCn": "土灵板甲胸",
+      "levelMin": 28,
+      "levelMax": 32,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Earthen Plate Cuirass"
+    },
+    {
+      "gearId": "uldaman.waist",
+      "dungeonId": "uldaman",
+      "dungeonOrdinal": 10,
+      "slotKind": "waist",
+      "slotNo": 5,
+      "nameCn": "岩石锻造腰带",
+      "levelMin": 28,
+      "levelMax": 32,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Stoneforged Belt"
+    },
+    {
+      "gearId": "uldaman.legs",
+      "dungeonId": "uldaman",
+      "dungeonOrdinal": 10,
+      "slotKind": "legs",
+      "slotNo": 6,
+      "nameCn": "熔岩行者护腿",
+      "levelMin": 28,
+      "levelMax": 32,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Lava Walker Greaves"
+    },
+    {
+      "gearId": "uldaman.feet",
+      "dungeonId": "uldaman",
+      "dungeonOrdinal": 10,
+      "slotKind": "feet",
+      "slotNo": 7,
+      "nameCn": "泰坦巨像之靴",
+      "levelMin": 28,
+      "levelMax": 32,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Titan Colossus Treads"
+    },
+    {
+      "gearId": "uldaman.wrist",
+      "dungeonId": "uldaman",
+      "dungeonOrdinal": 10,
+      "slotKind": "wrist",
+      "slotNo": 8,
+      "nameCn": "岩石巨人护腕",
+      "levelMin": 28,
+      "levelMax": 32,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Rock Giant Vambraces"
+    },
+    {
+      "gearId": "uldaman.hands",
+      "dungeonId": "uldaman",
+      "dungeonOrdinal": 10,
+      "slotKind": "hands",
+      "slotNo": 9,
+      "nameCn": "石拳手套",
+      "levelMin": 28,
+      "levelMax": 32,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Stonefist Gauntlets"
+    },
+    {
+      "gearId": "uldaman.finger",
+      "dungeonId": "uldaman",
+      "dungeonOrdinal": 10,
+      "slotKind": "finger",
+      "slotNo": 10,
+      "nameCn": "守护者之戒",
+      "levelMin": 28,
+      "levelMax": 32,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Keeper's Band"
+    },
+    {
+      "gearId": "uldaman.trinket",
+      "dungeonId": "uldaman",
+      "dungeonOrdinal": 10,
+      "slotKind": "trinket",
+      "slotNo": 11,
+      "nameCn": "远古碎片",
+      "levelMin": 28,
+      "levelMax": 32,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Shard of Ancient Power"
+    },
+    {
+      "gearId": "uldaman.back",
+      "dungeonId": "uldaman",
+      "dungeonOrdinal": 10,
+      "slotKind": "back",
+      "slotNo": 12,
+      "nameCn": "古代披风",
+      "levelMin": 28,
+      "levelMax": 32,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Ancient's Shroud"
+    },
+    {
+      "gearId": "uldaman.mainHand",
+      "dungeonId": "uldaman",
+      "dungeonOrdinal": 10,
+      "slotKind": "mainHand",
+      "slotNo": 13,
+      "nameCn": "火焰锤",
+      "levelMin": 28,
+      "levelMax": 32,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Galgann's Firehammer"
+    },
+    {
+      "gearId": "uldaman.offHand",
+      "dungeonId": "uldaman",
+      "dungeonOrdinal": 10,
+      "slotKind": "offHand",
+      "slotNo": 14,
+      "nameCn": "泰坦之心",
+      "levelMin": 28,
+      "levelMax": 32,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Heart of the Titans"
+    },
+    {
+      "gearId": "zul_farrak.head",
+      "dungeonId": "zul_farrak",
+      "dungeonOrdinal": 11,
+      "slotKind": "head",
+      "slotNo": 1,
+      "nameCn": "安图苏尔之王冠",
+      "levelMin": 31,
+      "levelMax": 35,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Antu'sul's Crown"
+    },
+    {
+      "gearId": "zul_farrak.neck",
+      "dungeonId": "zul_farrak",
+      "dungeonOrdinal": 11,
+      "slotKind": "neck",
+      "slotNo": 2,
+      "nameCn": "沙怒之牙项链",
+      "levelMin": 31,
+      "levelMax": 35,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Sandfury Fang Necklace"
+    },
+    {
+      "gearId": "zul_farrak.shoulder",
+      "dungeonId": "zul_farrak",
+      "dungeonOrdinal": 11,
+      "slotKind": "shoulder",
+      "slotNo": 3,
+      "nameCn": "水术师护肩",
+      "levelMin": 31,
+      "levelMax": 35,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Hydromancer's Mantle"
+    },
+    {
+      "gearId": "zul_farrak.chest",
+      "dungeonId": "zul_farrak",
+      "dungeonOrdinal": 11,
+      "slotKind": "chest",
+      "slotNo": 4,
+      "nameCn": "祖尔祭司长袍",
+      "levelMin": 31,
+      "levelMax": 35,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Zul'Priest Robes"
+    },
+    {
+      "gearId": "zul_farrak.waist",
+      "dungeonId": "zul_farrak",
+      "dungeonOrdinal": 11,
+      "slotKind": "waist",
+      "slotNo": 5,
+      "nameCn": "巫医祖姆拉之带",
+      "levelMin": 31,
+      "levelMax": 35,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Zum'rah's Sash"
+    },
+    {
+      "gearId": "zul_farrak.legs",
+      "dungeonId": "zul_farrak",
+      "dungeonOrdinal": 11,
+      "slotKind": "legs",
+      "slotNo": 6,
+      "nameCn": "迅猛龙皮护腿",
+      "levelMin": 31,
+      "levelMax": 35,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Raptorhide Leggings"
+    },
+    {
+      "gearId": "zul_farrak.feet",
+      "dungeonId": "zul_farrak",
+      "dungeonOrdinal": 11,
+      "slotKind": "feet",
+      "slotNo": 7,
+      "nameCn": "沙丘漫游者靴",
+      "levelMin": 31,
+      "levelMax": 35,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Dune Strider Boots"
+    },
+    {
+      "gearId": "zul_farrak.wrist",
+      "dungeonId": "zul_farrak",
+      "dungeonOrdinal": 11,
+      "slotKind": "wrist",
+      "slotNo": 8,
+      "nameCn": "祖尔追随者护腕",
+      "levelMin": 31,
+      "levelMax": 35,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Zul'Moram Wristguards"
+    },
+    {
+      "gearId": "zul_farrak.hands",
+      "dungeonId": "zul_farrak",
+      "dungeonOrdinal": 11,
+      "slotKind": "hands",
+      "slotNo": 9,
+      "nameCn": "利爪手套",
+      "levelMin": 31,
+      "levelMax": 35,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Savage Claw Gloves"
+    },
+    {
+      "gearId": "zul_farrak.finger",
+      "dungeonId": "zul_farrak",
+      "dungeonOrdinal": 11,
+      "slotKind": "finger",
+      "slotNo": 10,
+      "nameCn": "邪契之环",
+      "levelMin": 31,
+      "levelMax": 35,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Blood Pact Ring"
+    },
+    {
+      "gearId": "zul_farrak.trinket",
+      "dungeonId": "zul_farrak",
+      "dungeonOrdinal": 11,
+      "slotKind": "trinket",
+      "slotNo": 11,
+      "nameCn": "哈卡面具碎片",
+      "levelMin": 31,
+      "levelMax": 35,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Hakkari Mask Fragment"
+    },
+    {
+      "gearId": "zul_farrak.back",
+      "dungeonId": "zul_farrak",
+      "dungeonOrdinal": 11,
+      "slotKind": "back",
+      "slotNo": 12,
+      "nameCn": "沙怒首领披风",
+      "levelMin": 31,
+      "levelMax": 35,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Sandfury Chieftain's Cape"
+    },
+    {
+      "gearId": "zul_farrak.mainHand",
+      "dungeonId": "zul_farrak",
+      "dungeonOrdinal": 11,
+      "slotKind": "mainHand",
+      "slotNo": 13,
+      "nameCn": "沙怒战斧",
+      "levelMin": 31,
+      "levelMax": 35,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Sandfury War Axe"
+    },
+    {
+      "gearId": "zul_farrak.offHand",
+      "dungeonId": "zul_farrak",
+      "dungeonOrdinal": 11,
+      "slotKind": "offHand",
+      "slotNo": 14,
+      "nameCn": "巫毒头颅",
+      "levelMin": 31,
+      "levelMax": 35,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Voodoo Skull"
+    },
+    {
+      "gearId": "maraudon.head",
+      "dungeonId": "maraudon",
+      "dungeonOrdinal": 12,
+      "slotKind": "head",
+      "slotNo": 1,
+      "nameCn": "半人马王子头盔",
+      "levelMin": 34,
+      "levelMax": 38,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Centaur Prince Helm"
+    },
+    {
+      "gearId": "maraudon.neck",
+      "dungeonId": "maraudon",
+      "dungeonOrdinal": 12,
+      "slotKind": "neck",
+      "slotNo": 2,
+      "nameCn": "腐化之心项链",
+      "levelMin": 34,
+      "levelMax": 38,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Corrupted Heart Amulet"
+    },
+    {
+      "gearId": "maraudon.shoulder",
+      "dungeonId": "maraudon",
+      "dungeonOrdinal": 12,
+      "slotKind": "shoulder",
+      "slotNo": 3,
+      "nameCn": "藤蔓缠绕护肩",
+      "levelMin": 34,
+      "levelMax": 38,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Thornwrack Mantle"
+    },
+    {
+      "gearId": "maraudon.chest",
+      "dungeonId": "maraudon",
+      "dungeonOrdinal": 12,
+      "slotKind": "chest",
+      "slotNo": 4,
+      "nameCn": "瑟莱德丝公主胸甲",
+      "levelMin": 34,
+      "levelMax": 38,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Princess Theradras Cuirass"
+    },
+    {
+      "gearId": "maraudon.waist",
+      "dungeonId": "maraudon",
+      "dungeonOrdinal": 12,
+      "slotKind": "waist",
+      "slotNo": 5,
+      "nameCn": "兰斯利德之带",
+      "levelMin": 34,
+      "levelMax": 38,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Landslide Girdle"
+    },
+    {
+      "gearId": "maraudon.legs",
+      "dungeonId": "maraudon",
+      "dungeonOrdinal": 12,
+      "slotKind": "legs",
+      "slotNo": 6,
+      "nameCn": "诺克希恩腐蚀护腿",
+      "levelMin": 34,
+      "levelMax": 38,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Noxxion's Corrosive Leggings"
+    },
+    {
+      "gearId": "maraudon.feet",
+      "dungeonId": "maraudon",
+      "dungeonOrdinal": 12,
+      "slotKind": "feet",
+      "slotNo": 7,
+      "nameCn": "扎尔之子之靴",
+      "levelMin": 34,
+      "levelMax": 38,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Zaetar's Progeny Treads"
+    },
+    {
+      "gearId": "maraudon.wrist",
+      "dungeonId": "maraudon",
+      "dungeonOrdinal": 12,
+      "slotKind": "wrist",
+      "slotNo": 8,
+      "nameCn": "水晶收割者护腕",
+      "levelMin": 34,
+      "levelMax": 38,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Crystal Harvester Bracers"
+    },
+    {
+      "gearId": "maraudon.hands",
+      "dungeonId": "maraudon",
+      "dungeonOrdinal": 12,
+      "slotKind": "hands",
+      "slotNo": 9,
+      "nameCn": "锐刺鞭笞者手套",
+      "levelMin": 34,
+      "levelMax": 38,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Razorlash Gauntlets"
+    },
+    {
+      "gearId": "maraudon.finger",
+      "dungeonId": "maraudon",
+      "dungeonOrdinal": 12,
+      "slotKind": "finger",
+      "slotNo": 10,
+      "nameCn": "塞瑟斯的诅咒之戒",
+      "levelMin": 34,
+      "levelMax": 38,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Curse of Sethephim Ring"
+    },
+    {
+      "gearId": "maraudon.trinket",
+      "dungeonId": "maraudon",
+      "dungeonOrdinal": 12,
+      "slotKind": "trinket",
+      "slotNo": 11,
+      "nameCn": "扎尔的眼泪",
+      "levelMin": 34,
+      "levelMax": 38,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Tear of the Earthmother"
+    },
+    {
+      "gearId": "maraudon.back",
+      "dungeonId": "maraudon",
+      "dungeonOrdinal": 12,
+      "slotKind": "back",
+      "slotNo": 12,
+      "nameCn": "林地幽魂披风",
+      "levelMin": 34,
+      "levelMax": 38,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Woodland Spirit Shroud"
+    },
+    {
+      "gearId": "maraudon.mainHand",
+      "dungeonId": "maraudon",
+      "dungeonOrdinal": 12,
+      "slotKind": "mainHand",
+      "slotNo": 13,
+      "nameCn": "岩石地震使者",
+      "levelMin": 34,
+      "levelMax": 38,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Earthshaker Boulder"
+    },
+    {
+      "gearId": "maraudon.offHand",
+      "dungeonId": "maraudon",
+      "dungeonOrdinal": 12,
+      "slotKind": "offHand",
+      "slotNo": 14,
+      "nameCn": "被诅咒的塔罗牌",
+      "levelMin": 34,
+      "levelMax": 38,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic"
+      ],
+      "qualityWeightsPercent": {
+        "common": 30,
+        "uncommon": 30,
+        "rare": 25,
+        "epic": 15
+      },
+      "nameEn": "Cursed Tarot Deck"
+    },
+    {
+      "gearId": "sunken_temple.head",
+      "dungeonId": "sunken_temple",
+      "dungeonOrdinal": 13,
+      "slotKind": "head",
+      "slotNo": 1,
+      "nameCn": "梦境守护者头盔",
+      "levelMin": 37,
+      "levelMax": 41,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "qualityWeightsPercent": {
+        "common": 15,
+        "uncommon": 20,
+        "rare": 35,
+        "epic": 25,
+        "legendary": 5
+      },
+      "nameEn": "Dream Watcher Helm"
+    },
+    {
+      "gearId": "sunken_temple.neck",
+      "dungeonId": "sunken_temple",
+      "dungeonOrdinal": 13,
+      "slotKind": "neck",
+      "slotNo": 2,
+      "nameCn": "翡翠龙鳞项链",
+      "levelMin": 37,
+      "levelMax": 41,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "qualityWeightsPercent": {
+        "common": 15,
+        "uncommon": 20,
+        "rare": 35,
+        "epic": 25,
+        "legendary": 5
+      },
+      "nameEn": "Emerald Dragon Scale Pendant"
+    },
+    {
+      "gearId": "sunken_temple.shoulder",
+      "dungeonId": "sunken_temple",
+      "dungeonOrdinal": 13,
+      "slotKind": "shoulder",
+      "slotNo": 3,
+      "nameCn": "预言者披风",
+      "levelMin": 37,
+      "levelMax": 41,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "qualityWeightsPercent": {
+        "common": 15,
+        "uncommon": 20,
+        "rare": 35,
+        "epic": 25,
+        "legendary": 5
+      },
+      "nameEn": "Prophet's Mantle"
+    },
+    {
+      "gearId": "sunken_temple.chest",
+      "dungeonId": "sunken_temple",
+      "dungeonOrdinal": 13,
+      "slotKind": "chest",
+      "slotNo": 4,
+      "nameCn": "绿龙梦魇胸甲",
+      "levelMin": 37,
+      "levelMax": 41,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "qualityWeightsPercent": {
+        "common": 15,
+        "uncommon": 20,
+        "rare": 35,
+        "epic": 25,
+        "legendary": 5
+      },
+      "nameEn": "Green Dragon Nightmare Chest"
+    },
+    {
+      "gearId": "sunken_temple.waist",
+      "dungeonId": "sunken_temple",
+      "dungeonOrdinal": 13,
+      "slotKind": "waist",
+      "slotNo": 5,
+      "nameCn": "神谕者束带",
+      "levelMin": 37,
+      "levelMax": 41,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "qualityWeightsPercent": {
+        "common": 15,
+        "uncommon": 20,
+        "rare": 35,
+        "epic": 25,
+        "legendary": 5
+      },
+      "nameEn": "Oracle's Sash"
+    },
+    {
+      "gearId": "sunken_temple.legs",
+      "dungeonId": "sunken_temple",
+      "dungeonOrdinal": 13,
+      "slotKind": "legs",
+      "slotNo": 6,
+      "nameCn": "梦境行者护腿",
+      "levelMin": 37,
+      "levelMax": 41,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "qualityWeightsPercent": {
+        "common": 15,
+        "uncommon": 20,
+        "rare": 35,
+        "epic": 25,
+        "legendary": 5
+      },
+      "nameEn": "Dreamwalker Leggings"
+    },
+    {
+      "gearId": "sunken_temple.feet",
+      "dungeonId": "sunken_temple",
+      "dungeonOrdinal": 13,
+      "slotKind": "feet",
+      "slotNo": 7,
+      "nameCn": "星尘漫游者之靴",
+      "levelMin": 37,
+      "levelMax": 41,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "qualityWeightsPercent": {
+        "common": 15,
+        "uncommon": 20,
+        "rare": 35,
+        "epic": 25,
+        "legendary": 5
+      },
+      "nameEn": "Stardust Walker Boots"
+    },
+    {
+      "gearId": "sunken_temple.wrist",
+      "dungeonId": "sunken_temple",
+      "dungeonOrdinal": 13,
+      "slotKind": "wrist",
+      "slotNo": 8,
+      "nameCn": "阿塔哈卡护腕",
+      "levelMin": 37,
+      "levelMax": 41,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "qualityWeightsPercent": {
+        "common": 15,
+        "uncommon": 20,
+        "rare": 35,
+        "epic": 25,
+        "legendary": 5
+      },
+      "nameEn": "Atal'ai Bracers"
+    },
+    {
+      "gearId": "sunken_temple.hands",
+      "dungeonId": "sunken_temple",
+      "dungeonOrdinal": 13,
+      "slotKind": "hands",
+      "slotNo": 9,
+      "nameCn": "梦境织造手套",
+      "levelMin": 37,
+      "levelMax": 41,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "qualityWeightsPercent": {
+        "common": 15,
+        "uncommon": 20,
+        "rare": 35,
+        "epic": 25,
+        "legendary": 5
+      },
+      "nameEn": "Dreamweaver Gloves"
+    },
+    {
+      "gearId": "sunken_temple.finger",
+      "dungeonId": "sunken_temple",
+      "dungeonOrdinal": 13,
+      "slotKind": "finger",
+      "slotNo": 10,
+      "nameCn": "永恒噩梦之戒",
+      "levelMin": 37,
+      "levelMax": 41,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "qualityWeightsPercent": {
+        "common": 15,
+        "uncommon": 20,
+        "rare": 35,
+        "epic": 25,
+        "legendary": 5
+      },
+      "nameEn": "Ring of Eternal Nightmare"
+    },
+    {
+      "gearId": "sunken_temple.trinket",
+      "dungeonId": "sunken_temple",
+      "dungeonOrdinal": 13,
+      "slotKind": "trinket",
+      "slotNo": 11,
+      "nameCn": "梦境精华碎片",
+      "levelMin": 37,
+      "levelMax": 41,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "qualityWeightsPercent": {
+        "common": 15,
+        "uncommon": 20,
+        "rare": 35,
+        "epic": 25,
+        "legendary": 5
+      },
+      "nameEn": "Dream Essence Shard"
+    },
+    {
+      "gearId": "sunken_temple.back",
+      "dungeonId": "sunken_temple",
+      "dungeonOrdinal": 13,
+      "slotKind": "back",
+      "slotNo": 12,
+      "nameCn": "绿龙之翼披风",
+      "levelMin": 37,
+      "levelMax": 41,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "qualityWeightsPercent": {
+        "common": 15,
+        "uncommon": 20,
+        "rare": 35,
+        "epic": 25,
+        "legendary": 5
+      },
+      "nameEn": "Green Dragon Wing Cloak"
+    },
+    {
+      "gearId": "sunken_temple.mainHand",
+      "dungeonId": "sunken_temple",
+      "dungeonOrdinal": 13,
+      "slotKind": "mainHand",
+      "slotNo": 13,
+      "nameCn": "哈卡之魂之杖",
+      "levelMin": 37,
+      "levelMax": 41,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "qualityWeightsPercent": {
+        "common": 15,
+        "uncommon": 20,
+        "rare": 35,
+        "epic": 25,
+        "legendary": 5
+      },
+      "nameEn": "Staff of Hakkar's Soul"
+    },
+    {
+      "gearId": "sunken_temple.offHand",
+      "dungeonId": "sunken_temple",
+      "dungeonOrdinal": 13,
+      "slotKind": "offHand",
+      "slotNo": 14,
+      "nameCn": "绿龙之心",
+      "levelMin": 37,
+      "levelMax": 41,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "qualityWeightsPercent": {
+        "common": 15,
+        "uncommon": 20,
+        "rare": 35,
+        "epic": 25,
+        "legendary": 5
+      },
+      "nameEn": "Heart of the Green Dragon"
+    },
+    {
+      "gearId": "blackrock_depths.head",
+      "dungeonId": "blackrock_depths",
+      "dungeonOrdinal": 14,
+      "slotKind": "head",
+      "slotNo": 1,
+      "nameCn": "熔火征服者头盔",
+      "levelMin": 40,
+      "levelMax": 44,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "qualityWeightsPercent": {
+        "common": 15,
+        "uncommon": 20,
+        "rare": 35,
+        "epic": 25,
+        "legendary": 5
+      },
+      "nameEn": "Molten Core Visage"
+    },
+    {
+      "gearId": "blackrock_depths.neck",
+      "dungeonId": "blackrock_depths",
+      "dungeonOrdinal": 14,
+      "slotKind": "neck",
+      "slotNo": 2,
+      "nameCn": "帝王宝石",
+      "levelMin": 40,
+      "levelMax": 44,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "qualityWeightsPercent": {
+        "common": 15,
+        "uncommon": 20,
+        "rare": 35,
+        "epic": 25,
+        "legendary": 5
+      },
+      "nameEn": "Imperial Amethyst"
+    },
+    {
+      "gearId": "blackrock_depths.shoulder",
+      "dungeonId": "blackrock_depths",
+      "dungeonOrdinal": 14,
+      "slotKind": "shoulder",
+      "slotNo": 3,
+      "nameCn": "乌钢肩甲",
+      "levelMin": 40,
+      "levelMax": 44,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "qualityWeightsPercent": {
+        "common": 15,
+        "uncommon": 20,
+        "rare": 35,
+        "epic": 25,
+        "legendary": 5
+      },
+      "nameEn": "Dark Iron Pauldrons"
+    },
+    {
+      "gearId": "blackrock_depths.chest",
+      "dungeonId": "blackrock_depths",
+      "dungeonOrdinal": 14,
+      "slotKind": "chest",
+      "slotNo": 4,
+      "nameCn": "盛饰护甲",
+      "levelMin": 40,
+      "levelMax": 44,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "qualityWeightsPercent": {
+        "common": 15,
+        "uncommon": 20,
+        "rare": 35,
+        "epic": 25,
+        "legendary": 5
+      },
+      "nameEn": "Gilded Necropolis Plate"
+    },
+    {
+      "gearId": "blackrock_depths.waist",
+      "dungeonId": "blackrock_depths",
+      "dungeonOrdinal": 14,
+      "slotKind": "waist",
+      "slotNo": 5,
+      "nameCn": "熔火腰带",
+      "levelMin": 40,
+      "levelMax": 44,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "qualityWeightsPercent": {
+        "common": 15,
+        "uncommon": 20,
+        "rare": 35,
+        "epic": 25,
+        "legendary": 5
+      },
+      "nameEn": "Molten Girdle"
+    },
+    {
+      "gearId": "blackrock_depths.legs",
+      "dungeonId": "blackrock_depths",
+      "dungeonOrdinal": 14,
+      "slotKind": "legs",
+      "slotNo": 6,
+      "nameCn": "龙鳞护腿",
+      "levelMin": 40,
+      "levelMax": 44,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "qualityWeightsPercent": {
+        "common": 15,
+        "uncommon": 20,
+        "rare": 35,
+        "epic": 25,
+        "legendary": 5
+      },
+      "nameEn": "Dragonclan Legguards"
+    },
+    {
+      "gearId": "blackrock_depths.feet",
+      "dungeonId": "blackrock_depths",
+      "dungeonOrdinal": 14,
+      "slotKind": "feet",
+      "slotNo": 7,
+      "nameCn": "永恒守护者长靴",
+      "levelMin": 40,
+      "levelMax": 44,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "qualityWeightsPercent": {
+        "common": 15,
+        "uncommon": 20,
+        "rare": 35,
+        "epic": 25,
+        "legendary": 5
+      },
+      "nameEn": "Eternal Warden's Treads"
+    },
+    {
+      "gearId": "blackrock_depths.wrist",
+      "dungeonId": "blackrock_depths",
+      "dungeonOrdinal": 14,
+      "slotKind": "wrist",
+      "slotNo": 8,
+      "nameCn": "火成岩护腕",
+      "levelMin": 40,
+      "levelMax": 44,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "qualityWeightsPercent": {
+        "common": 15,
+        "uncommon": 20,
+        "rare": 35,
+        "epic": 25,
+        "legendary": 5
+      },
+      "nameEn": "Pyroclastic Vambraces"
+    },
+    {
+      "gearId": "blackrock_depths.hands",
+      "dungeonId": "blackrock_depths",
+      "dungeonOrdinal": 14,
+      "slotKind": "hands",
+      "slotNo": 9,
+      "nameCn": "傀儡领主手套",
+      "levelMin": 40,
+      "levelMax": 44,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "qualityWeightsPercent": {
+        "common": 15,
+        "uncommon": 20,
+        "rare": 35,
+        "epic": 25,
+        "legendary": 5
+      },
+      "nameEn": "Golem Lord's Gauntlets"
+    },
+    {
+      "gearId": "blackrock_depths.finger",
+      "dungeonId": "blackrock_depths",
+      "dungeonOrdinal": 14,
+      "slotKind": "finger",
+      "slotNo": 10,
+      "nameCn": "索瑞森大帝之戒",
+      "levelMin": 40,
+      "levelMax": 44,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "qualityWeightsPercent": {
+        "common": 15,
+        "uncommon": 20,
+        "rare": 35,
+        "epic": 25,
+        "legendary": 5
+      },
+      "nameEn": "Ring of Thaurissan"
+    },
+    {
+      "gearId": "blackrock_depths.trinket",
+      "dungeonId": "blackrock_depths",
+      "dungeonOrdinal": 14,
+      "slotKind": "trinket",
+      "slotNo": 11,
+      "nameCn": "熔火之心",
+      "levelMin": 40,
+      "levelMax": 44,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "qualityWeightsPercent": {
+        "common": 15,
+        "uncommon": 20,
+        "rare": 35,
+        "epic": 25,
+        "legendary": 5
+      },
+      "nameEn": "Heart of Molten Fire"
+    },
+    {
+      "gearId": "blackrock_depths.back",
+      "dungeonId": "blackrock_depths",
+      "dungeonOrdinal": 14,
+      "slotKind": "back",
+      "slotNo": 12,
+      "nameCn": "皇帝的新斗篷",
+      "levelMin": 40,
+      "levelMax": 44,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "qualityWeightsPercent": {
+        "common": 15,
+        "uncommon": 20,
+        "rare": 35,
+        "epic": 25,
+        "legendary": 5
+      },
+      "nameEn": "Emperor's New Cloak"
+    },
+    {
+      "gearId": "blackrock_depths.mainHand",
+      "dungeonId": "blackrock_depths",
+      "dungeonOrdinal": 14,
+      "slotKind": "mainHand",
+      "slotNo": 13,
+      "nameCn": "恐怖复仇者",
+      "levelMin": 40,
+      "levelMax": 44,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "qualityWeightsPercent": {
+        "common": 15,
+        "uncommon": 20,
+        "rare": 35,
+        "epic": 25,
+        "legendary": 5
+      },
+      "nameEn": "Dreadforge"
+    },
+    {
+      "gearId": "blackrock_depths.offHand",
+      "dungeonId": "blackrock_depths",
+      "dungeonOrdinal": 14,
+      "slotKind": "offHand",
+      "slotNo": 14,
+      "nameCn": "正义之手",
+      "levelMin": 40,
+      "levelMax": 44,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "qualityWeightsPercent": {
+        "common": 15,
+        "uncommon": 20,
+        "rare": 35,
+        "epic": 25,
+        "legendary": 5
+      },
+      "nameEn": "Hand of Justice"
+    },
+    {
+      "gearId": "dire_maul.head",
+      "dungeonId": "dire_maul",
+      "dungeonOrdinal": 15,
+      "slotKind": "head",
+      "slotNo": 1,
+      "nameCn": "戈尔多克之王冠",
+      "levelMin": 43,
+      "levelMax": 47,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "qualityWeightsPercent": {
+        "common": 15,
+        "uncommon": 20,
+        "rare": 35,
+        "epic": 25,
+        "legendary": 5
+      },
+      "nameEn": "Gordok King's Crown"
+    },
+    {
+      "gearId": "dire_maul.neck",
+      "dungeonId": "dire_maul",
+      "dungeonOrdinal": 15,
+      "slotKind": "neck",
+      "slotNo": 2,
+      "nameCn": "扭木之心",
+      "levelMin": 43,
+      "levelMax": 47,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "qualityWeightsPercent": {
+        "common": 15,
+        "uncommon": 20,
+        "rare": 35,
+        "epic": 25,
+        "legendary": 5
+      },
+      "nameEn": "Heart of the Warpwood"
+    },
+    {
+      "gearId": "dire_maul.shoulder",
+      "dungeonId": "dire_maul",
+      "dungeonOrdinal": 15,
+      "slotKind": "shoulder",
+      "slotNo": 3,
+      "nameCn": "荒野萨特肩甲",
+      "levelMin": 43,
+      "levelMax": 47,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "qualityWeightsPercent": {
+        "common": 15,
+        "uncommon": 20,
+        "rare": 35,
+        "epic": 25,
+        "legendary": 5
+      },
+      "nameEn": "Wild Satyr Pauldrons"
+    },
+    {
+      "gearId": "dire_maul.chest",
+      "dungeonId": "dire_maul",
+      "dungeonOrdinal": 15,
+      "slotKind": "chest",
+      "slotNo": 4,
+      "nameCn": "相位猎手胸甲",
+      "levelMin": 43,
+      "levelMax": 47,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "qualityWeightsPercent": {
+        "common": 15,
+        "uncommon": 20,
+        "rare": 35,
+        "epic": 25,
+        "legendary": 5
+      },
+      "nameEn": "Phase Hunter Cuirass"
+    },
+    {
+      "gearId": "dire_maul.waist",
+      "dungeonId": "dire_maul",
+      "dungeonOrdinal": 15,
+      "slotKind": "waist",
+      "slotNo": 5,
+      "nameCn": "扭木纠缠者之带",
+      "levelMin": 43,
+      "levelMax": 47,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "qualityWeightsPercent": {
+        "common": 15,
+        "uncommon": 20,
+        "rare": 35,
+        "epic": 25,
+        "legendary": 5
+      },
+      "nameEn": "Warpwood Tangle Belt"
+    },
+    {
+      "gearId": "dire_maul.legs",
+      "dungeonId": "dire_maul",
+      "dungeonOrdinal": 15,
+      "slotKind": "legs",
+      "slotNo": 6,
+      "nameCn": "食人魔征服者护腿",
+      "levelMin": 43,
+      "levelMax": 47,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "qualityWeightsPercent": {
+        "common": 15,
+        "uncommon": 20,
+        "rare": 35,
+        "epic": 25,
+        "legendary": 5
+      },
+      "nameEn": "Ogre Warlord Leggings"
+    },
+    {
+      "gearId": "dire_maul.feet",
+      "dungeonId": "dire_maul",
+      "dungeonOrdinal": 15,
+      "slotKind": "feet",
+      "slotNo": 7,
+      "nameCn": "相位漫游者之靴",
+      "levelMin": 43,
+      "levelMax": 47,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "qualityWeightsPercent": {
+        "common": 15,
+        "uncommon": 20,
+        "rare": 35,
+        "epic": 25,
+        "legendary": 5
+      },
+      "nameEn": "Phase Walker Boots"
+    },
+    {
+      "gearId": "dire_maul.wrist",
+      "dungeonId": "dire_maul",
+      "dungeonOrdinal": 15,
+      "slotKind": "wrist",
+      "slotNo": 8,
+      "nameCn": "小鬼使者护腕",
+      "levelMin": 43,
+      "levelMax": 47,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "qualityWeightsPercent": {
+        "common": 15,
+        "uncommon": 20,
+        "rare": 35,
+        "epic": 25,
+        "legendary": 5
+      },
+      "nameEn": "Imp Whisperer Bracers"
+    },
+    {
+      "gearId": "dire_maul.hands",
+      "dungeonId": "dire_maul",
+      "dungeonOrdinal": 15,
+      "slotKind": "hands",
+      "slotNo": 9,
+      "nameCn": "海杜斯的水泡手套",
+      "levelMin": 43,
+      "levelMax": 47,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "qualityWeightsPercent": {
+        "common": 15,
+        "uncommon": 20,
+        "rare": 35,
+        "epic": 25,
+        "legendary": 5
+      },
+      "nameEn": "Hydrospawn Gel Gloves"
+    },
+    {
+      "gearId": "dire_maul.finger",
+      "dungeonId": "dire_maul",
+      "dungeonOrdinal": 15,
+      "slotKind": "finger",
+      "slotNo": 10,
+      "nameCn": "扭曲知识之戒",
+      "levelMin": 43,
+      "levelMax": 47,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "qualityWeightsPercent": {
+        "common": 15,
+        "uncommon": 20,
+        "rare": 35,
+        "epic": 25,
+        "legendary": 5
+      },
+      "nameEn": "Ring of Twisted Knowledge"
+    },
+    {
+      "gearId": "dire_maul.trinket",
+      "dungeonId": "dire_maul",
+      "dungeonOrdinal": 15,
+      "slotKind": "trinket",
+      "slotNo": 11,
+      "nameCn": "扭木种子",
+      "levelMin": 43,
+      "levelMax": 47,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "qualityWeightsPercent": {
+        "common": 15,
+        "uncommon": 20,
+        "rare": 35,
+        "epic": 25,
+        "legendary": 5
+      },
+      "nameEn": "Warpwood Acorn"
+    },
+    {
+      "gearId": "dire_maul.back",
+      "dungeonId": "dire_maul",
+      "dungeonOrdinal": 15,
+      "slotKind": "back",
+      "slotNo": 12,
+      "nameCn": "腐林披风",
+      "levelMin": 43,
+      "levelMax": 47,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "qualityWeightsPercent": {
+        "common": 15,
+        "uncommon": 20,
+        "rare": 35,
+        "epic": 25,
+        "legendary": 5
+      },
+      "nameEn": "Felwood Corruption Cloak"
+    },
+    {
+      "gearId": "dire_maul.mainHand",
+      "dungeonId": "dire_maul",
+      "dungeonOrdinal": 15,
+      "slotKind": "mainHand",
+      "slotNo": 13,
+      "nameCn": "戈尔多克战斧",
+      "levelMin": 43,
+      "levelMax": 47,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "qualityWeightsPercent": {
+        "common": 15,
+        "uncommon": 20,
+        "rare": 35,
+        "epic": 25,
+        "legendary": 5
+      },
+      "nameEn": "Gordok Battleaxe"
+    },
+    {
+      "gearId": "dire_maul.offHand",
+      "dungeonId": "dire_maul",
+      "dungeonOrdinal": 15,
+      "slotKind": "offHand",
+      "slotNo": 14,
+      "nameCn": "扭曲变形者法杖",
+      "levelMin": 43,
+      "levelMax": 47,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "qualityWeightsPercent": {
+        "common": 15,
+        "uncommon": 20,
+        "rare": 35,
+        "epic": 25,
+        "legendary": 5
+      },
+      "nameEn": "Wildshaper's Tome"
+    },
+    {
+      "gearId": "stratholme.head",
+      "dungeonId": "stratholme",
+      "dungeonOrdinal": 16,
+      "slotKind": "head",
+      "slotNo": 1,
+      "nameCn": "刽子手头盔",
+      "levelMin": 46,
+      "levelMax": 50,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "qualityWeightsPercent": {
+        "common": 15,
+        "uncommon": 20,
+        "rare": 35,
+        "epic": 25,
+        "legendary": 5
+      },
+      "nameEn": "Executioner's Helm"
+    },
+    {
+      "gearId": "stratholme.neck",
+      "dungeonId": "stratholme",
+      "dungeonOrdinal": 16,
+      "slotKind": "neck",
+      "slotNo": 2,
+      "nameCn": "瑞文戴尔封印之戒",
+      "levelMin": 46,
+      "levelMax": 50,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "qualityWeightsPercent": {
+        "common": 15,
+        "uncommon": 20,
+        "rare": 35,
+        "epic": 25,
+        "legendary": 5
+      },
+      "nameEn": "Signet of Rivendare"
+    },
+    {
+      "gearId": "stratholme.shoulder",
+      "dungeonId": "stratholme",
+      "dungeonOrdinal": 16,
+      "slotKind": "shoulder",
+      "slotNo": 3,
+      "nameCn": "图萨丁衬肩",
+      "levelMin": 46,
+      "levelMax": 50,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "qualityWeightsPercent": {
+        "common": 15,
+        "uncommon": 20,
+        "rare": 35,
+        "epic": 25,
+        "legendary": 5
+      },
+      "nameEn": "Thuzadin Shoulderguards"
+    },
+    {
+      "gearId": "stratholme.chest",
+      "dungeonId": "stratholme",
+      "dungeonOrdinal": 16,
+      "slotKind": "chest",
+      "slotNo": 4,
+      "nameCn": "尊贵法袍",
+      "levelMin": 46,
+      "levelMax": 50,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "qualityWeightsPercent": {
+        "common": 15,
+        "uncommon": 20,
+        "rare": 35,
+        "epic": 25,
+        "legendary": 5
+      },
+      "nameEn": "Robe of the Exalted"
+    },
+    {
+      "gearId": "stratholme.waist",
+      "dungeonId": "stratholme",
+      "dungeonOrdinal": 16,
+      "slotKind": "waist",
+      "slotNo": 5,
+      "nameCn": "瘟疫携带者腰带",
+      "levelMin": 46,
+      "levelMax": 50,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "qualityWeightsPercent": {
+        "common": 15,
+        "uncommon": 20,
+        "rare": 35,
+        "epic": 25,
+        "legendary": 5
+      },
+      "nameEn": "Plague Carrier Belt"
+    },
+    {
+      "gearId": "stratholme.legs",
+      "dungeonId": "stratholme",
+      "dungeonOrdinal": 16,
+      "slotKind": "legs",
+      "slotNo": 6,
+      "nameCn": "勇气腿铠",
+      "levelMin": 46,
+      "levelMax": 50,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "qualityWeightsPercent": {
+        "common": 15,
+        "uncommon": 20,
+        "rare": 35,
+        "epic": 25,
+        "legendary": 5
+      },
+      "nameEn": "Valor Legplates"
+    },
+    {
+      "gearId": "stratholme.feet",
+      "dungeonId": "stratholme",
+      "dungeonOrdinal": 16,
+      "slotKind": "feet",
+      "slotNo": 7,
+      "nameCn": "黑爵士长靴",
+      "levelMin": 46,
+      "levelMax": 50,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "qualityWeightsPercent": {
+        "common": 15,
+        "uncommon": 20,
+        "rare": 35,
+        "epic": 25,
+        "legendary": 5
+      },
+      "nameEn": "Black Baron Boots"
+    },
+    {
+      "gearId": "stratholme.wrist",
+      "dungeonId": "stratholme",
+      "dungeonOrdinal": 16,
+      "slotKind": "wrist",
+      "slotNo": 8,
+      "nameCn": "石雕像护腕",
+      "levelMin": 46,
+      "levelMax": 50,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "qualityWeightsPercent": {
+        "common": 15,
+        "uncommon": 20,
+        "rare": 35,
+        "epic": 25,
+        "legendary": 5
+      },
+      "nameEn": "Stone Crypt Bracers"
+    },
+    {
+      "gearId": "stratholme.hands",
+      "dungeonId": "stratholme",
+      "dungeonOrdinal": 16,
+      "slotKind": "hands",
+      "slotNo": 9,
+      "nameCn": "灵巧护手",
+      "levelMin": 46,
+      "levelMax": 50,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "qualityWeightsPercent": {
+        "common": 15,
+        "uncommon": 20,
+        "rare": 35,
+        "epic": 25,
+        "legendary": 5
+      },
+      "nameEn": "Gauntlets of Dexterity"
+    },
+    {
+      "gearId": "stratholme.finger",
+      "dungeonId": "stratholme",
+      "dungeonOrdinal": 16,
+      "slotKind": "finger",
+      "slotNo": 10,
+      "nameCn": "巴瑟拉斯之戒",
+      "levelMin": 46,
+      "levelMax": 50,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "qualityWeightsPercent": {
+        "common": 15,
+        "uncommon": 20,
+        "rare": 35,
+        "epic": 25,
+        "legendary": 5
+      },
+      "nameEn": "Baron's Signet"
+    },
+    {
+      "gearId": "stratholme.trinket",
+      "dungeonId": "stratholme",
+      "dungeonOrdinal": 16,
+      "slotKind": "trinket",
+      "slotNo": 11,
+      "nameCn": "天灾石",
+      "levelMin": 46,
+      "levelMax": 50,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "qualityWeightsPercent": {
+        "common": 15,
+        "uncommon": 20,
+        "rare": 35,
+        "epic": 25,
+        "legendary": 5
+      },
+      "nameEn": "Scourgestone"
+    },
+    {
+      "gearId": "stratholme.back",
+      "dungeonId": "stratholme",
+      "dungeonOrdinal": 16,
+      "slotKind": "back",
+      "slotNo": 12,
+      "nameCn": "黑爵士的斗篷",
+      "levelMin": 46,
+      "levelMax": 50,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "qualityWeightsPercent": {
+        "common": 15,
+        "uncommon": 20,
+        "rare": 35,
+        "epic": 25,
+        "legendary": 5
+      },
+      "nameEn": "Cape of the Black Baron"
+    },
+    {
+      "gearId": "stratholme.mainHand",
+      "dungeonId": "stratholme",
+      "dungeonOrdinal": 16,
+      "slotKind": "mainHand",
+      "slotNo": 13,
+      "nameCn": "瑞文戴尔之剑",
+      "levelMin": 46,
+      "levelMax": 50,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "qualityWeightsPercent": {
+        "common": 15,
+        "uncommon": 20,
+        "rare": 35,
+        "epic": 25,
+        "legendary": 5
+      },
+      "nameEn": "Blade of the Black Guard"
+    },
+    {
+      "gearId": "stratholme.offHand",
+      "dungeonId": "stratholme",
+      "dungeonOrdinal": 16,
+      "slotKind": "offHand",
+      "slotNo": 14,
+      "nameCn": "黑暗诅咒之杖",
+      "levelMin": 46,
+      "levelMax": 50,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "qualityWeightsPercent": {
+        "common": 15,
+        "uncommon": 20,
+        "rare": 35,
+        "epic": 25,
+        "legendary": 5
+      },
+      "nameEn": "Skull of Chaos"
+    },
+    {
+      "gearId": "scholomance.head",
+      "dungeonId": "scholomance",
+      "dungeonOrdinal": 17,
+      "slotKind": "head",
+      "slotNo": 1,
+      "nameCn": "骷髅堆王冠",
+      "levelMin": 49,
+      "levelMax": 53,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "qualityWeightsPercent": {
+        "common": 15,
+        "uncommon": 20,
+        "rare": 35,
+        "epic": 25,
+        "legendary": 5
+      },
+      "nameEn": "Bone Heap Crown"
+    },
+    {
+      "gearId": "scholomance.neck",
+      "dungeonId": "scholomance",
+      "dungeonOrdinal": 17,
+      "slotKind": "neck",
+      "slotNo": 2,
+      "nameCn": "亡灵导师项链",
+      "levelMin": 49,
+      "levelMax": 53,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "qualityWeightsPercent": {
+        "common": 15,
+        "uncommon": 20,
+        "rare": 35,
+        "epic": 25,
+        "legendary": 5
+      },
+      "nameEn": "Necrolyte's Chain"
+    },
+    {
+      "gearId": "scholomance.shoulder",
+      "dungeonId": "scholomance",
+      "dungeonOrdinal": 17,
+      "slotKind": "shoulder",
+      "slotNo": 3,
+      "nameCn": "葬礼披风",
+      "levelMin": 49,
+      "levelMax": 53,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "qualityWeightsPercent": {
+        "common": 15,
+        "uncommon": 20,
+        "rare": 35,
+        "epic": 25,
+        "legendary": 5
+      },
+      "nameEn": "Funeral Shroud Mantle"
+    },
+    {
+      "gearId": "scholomance.chest",
+      "dungeonId": "scholomance",
+      "dungeonOrdinal": 17,
+      "slotKind": "chest",
+      "slotNo": 4,
+      "nameCn": "亡灵法师长袍",
+      "levelMin": 49,
+      "levelMax": 53,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "qualityWeightsPercent": {
+        "common": 15,
+        "uncommon": 20,
+        "rare": 35,
+        "epic": 25,
+        "legendary": 5
+      },
+      "nameEn": "Necromancer's Robes"
+    },
+    {
+      "gearId": "scholomance.waist",
+      "dungeonId": "scholomance",
+      "dungeonOrdinal": 17,
+      "slotKind": "waist",
+      "slotNo": 5,
+      "nameCn": "骨匠腰带",
+      "levelMin": 49,
+      "levelMax": 53,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "qualityWeightsPercent": {
+        "common": 15,
+        "uncommon": 20,
+        "rare": 35,
+        "epic": 25,
+        "legendary": 5
+      },
+      "nameEn": "Bonecrafter's Sash"
+    },
+    {
+      "gearId": "scholomance.legs",
+      "dungeonId": "scholomance",
+      "dungeonOrdinal": 17,
+      "slotKind": "legs",
+      "slotNo": 6,
+      "nameCn": "食尸鬼皮护腿",
+      "levelMin": 49,
+      "levelMax": 53,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "qualityWeightsPercent": {
+        "common": 15,
+        "uncommon": 20,
+        "rare": 35,
+        "epic": 25,
+        "legendary": 5
+      },
+      "nameEn": "Ghoulskin Leggings"
+    },
+    {
+      "gearId": "scholomance.feet",
+      "dungeonId": "scholomance",
+      "dungeonOrdinal": 17,
+      "slotKind": "feet",
+      "slotNo": 7,
+      "nameCn": "亡灵学生长靴",
+      "levelMin": 49,
+      "levelMax": 53,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "qualityWeightsPercent": {
+        "common": 15,
+        "uncommon": 20,
+        "rare": 35,
+        "epic": 25,
+        "legendary": 5
+      },
+      "nameEn": "Necromance Student Boots"
+    },
+    {
+      "gearId": "scholomance.wrist",
+      "dungeonId": "scholomance",
+      "dungeonOrdinal": 17,
+      "slotKind": "wrist",
+      "slotNo": 8,
+      "nameCn": "骨环护腕",
+      "levelMin": 49,
+      "levelMax": 53,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "qualityWeightsPercent": {
+        "common": 15,
+        "uncommon": 20,
+        "rare": 35,
+        "epic": 25,
+        "legendary": 5
+      },
+      "nameEn": "Bone Ring Wristguards"
+    },
+    {
+      "gearId": "scholomance.hands",
+      "dungeonId": "scholomance",
+      "dungeonOrdinal": 17,
+      "slotKind": "hands",
+      "slotNo": 9,
+      "nameCn": "巫妖之握手套",
+      "levelMin": 49,
+      "levelMax": 53,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "qualityWeightsPercent": {
+        "common": 15,
+        "uncommon": 20,
+        "rare": 35,
+        "epic": 25,
+        "legendary": 5
+      },
+      "nameEn": "Lich's Grasp"
+    },
+    {
+      "gearId": "scholomance.finger",
+      "dungeonId": "scholomance",
+      "dungeonOrdinal": 17,
+      "slotKind": "finger",
+      "slotNo": 10,
+      "nameCn": "苍白月亮戒指",
+      "levelMin": 49,
+      "levelMax": 53,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "qualityWeightsPercent": {
+        "common": 15,
+        "uncommon": 20,
+        "rare": 35,
+        "epic": 25,
+        "legendary": 5
+      },
+      "nameEn": "Pale Moon Band"
+    },
+    {
+      "gearId": "scholomance.trinket",
+      "dungeonId": "scholomance",
+      "dungeonOrdinal": 17,
+      "slotKind": "trinket",
+      "slotNo": 11,
+      "nameCn": "骷髅之钥",
+      "levelMin": 49,
+      "levelMax": 53,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "qualityWeightsPercent": {
+        "common": 15,
+        "uncommon": 20,
+        "rare": 35,
+        "epic": 25,
+        "legendary": 5
+      },
+      "nameEn": "Skull of Forbidden Arts"
+    },
+    {
+      "gearId": "scholomance.back",
+      "dungeonId": "scholomance",
+      "dungeonOrdinal": 17,
+      "slotKind": "back",
+      "slotNo": 12,
+      "nameCn": "鬼雾披风",
+      "levelMin": 49,
+      "levelMax": 53,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "qualityWeightsPercent": {
+        "common": 15,
+        "uncommon": 20,
+        "rare": 35,
+        "epic": 25,
+        "legendary": 5
+      },
+      "nameEn": "Ghost Shroud"
+    },
+    {
+      "gearId": "scholomance.mainHand",
+      "dungeonId": "scholomance",
+      "dungeonOrdinal": 17,
+      "slotKind": "mainHand",
+      "slotNo": 13,
+      "nameCn": "薄暮之锤",
+      "levelMin": 49,
+      "levelMax": 53,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "qualityWeightsPercent": {
+        "common": 15,
+        "uncommon": 20,
+        "rare": 35,
+        "epic": 25,
+        "legendary": 5
+      },
+      "nameEn": "Dawn of the Dead Hammer"
+    },
+    {
+      "gearId": "scholomance.offHand",
+      "dungeonId": "scholomance",
+      "dungeonOrdinal": 17,
+      "slotKind": "offHand",
+      "slotNo": 14,
+      "nameCn": "院长的死亡之书",
+      "levelMin": 49,
+      "levelMax": 53,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "qualityWeightsPercent": {
+        "common": 15,
+        "uncommon": 20,
+        "rare": 35,
+        "epic": 25,
+        "legendary": 5
+      },
+      "nameEn": "Dean's Book of Death"
+    },
+    {
+      "gearId": "lower_blackrock_spire.head",
+      "dungeonId": "lower_blackrock_spire",
+      "dungeonOrdinal": 18,
+      "slotKind": "head",
+      "slotNo": 1,
+      "nameCn": "飞龙领主头盔",
+      "levelMin": 52,
+      "levelMax": 56,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "qualityWeightsPercent": {
+        "common": 15,
+        "uncommon": 20,
+        "rare": 35,
+        "epic": 25,
+        "legendary": 5
+      },
+      "nameEn": "Wyrmthalak's Drake Helm"
+    },
+    {
+      "gearId": "lower_blackrock_spire.neck",
+      "dungeonId": "lower_blackrock_spire",
+      "dungeonOrdinal": 18,
+      "slotKind": "neck",
+      "slotNo": 2,
+      "nameCn": "龙族征服者项链",
+      "levelMin": 52,
+      "levelMax": 56,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "qualityWeightsPercent": {
+        "common": 15,
+        "uncommon": 20,
+        "rare": 35,
+        "epic": 25,
+        "legendary": 5
+      },
+      "nameEn": "Drake Slayer's Chain"
+    },
+    {
+      "gearId": "lower_blackrock_spire.shoulder",
+      "dungeonId": "lower_blackrock_spire",
+      "dungeonOrdinal": 18,
+      "slotKind": "shoulder",
+      "slotNo": 3,
+      "nameCn": "黑石氏族护肩",
+      "levelMin": 52,
+      "levelMax": 56,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "qualityWeightsPercent": {
+        "common": 15,
+        "uncommon": 20,
+        "rare": 35,
+        "epic": 25,
+        "legendary": 5
+      },
+      "nameEn": "Blackrock Clan Pauldrons"
+    },
+    {
+      "gearId": "lower_blackrock_spire.chest",
+      "dungeonId": "lower_blackrock_spire",
+      "dungeonOrdinal": 18,
+      "slotKind": "chest",
+      "slotNo": 4,
+      "nameCn": "奥莫克将军胸甲",
+      "levelMin": 52,
+      "levelMax": 56,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "qualityWeightsPercent": {
+        "common": 15,
+        "uncommon": 20,
+        "rare": 35,
+        "epic": 25,
+        "legendary": 5
+      },
+      "nameEn": "Highlord's Battleplate"
+    },
+    {
+      "gearId": "lower_blackrock_spire.waist",
+      "dungeonId": "lower_blackrock_spire",
+      "dungeonOrdinal": 18,
+      "slotKind": "waist",
+      "slotNo": 5,
+      "nameCn": "龙人战术腰带",
+      "levelMin": 52,
+      "levelMax": 56,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "qualityWeightsPercent": {
+        "common": 15,
+        "uncommon": 20,
+        "rare": 35,
+        "epic": 25,
+        "legendary": 5
+      },
+      "nameEn": "Drakonid Tactics Belt"
+    },
+    {
+      "gearId": "lower_blackrock_spire.legs",
+      "dungeonId": "lower_blackrock_spire",
+      "dungeonOrdinal": 18,
+      "slotKind": "legs",
+      "slotNo": 6,
+      "nameCn": "黑石战士护腿",
+      "levelMin": 52,
+      "levelMax": 56,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "qualityWeightsPercent": {
+        "common": 15,
+        "uncommon": 20,
+        "rare": 35,
+        "epic": 25,
+        "legendary": 5
+      },
+      "nameEn": "Blackrock Grunt Greaves"
+    },
+    {
+      "gearId": "lower_blackrock_spire.feet",
+      "dungeonId": "lower_blackrock_spire",
+      "dungeonOrdinal": 18,
+      "slotKind": "feet",
+      "slotNo": 7,
+      "nameCn": "阴燃蛛母之靴",
+      "levelMin": 52,
+      "levelMax": 56,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "qualityWeightsPercent": {
+        "common": 15,
+        "uncommon": 20,
+        "rare": 35,
+        "epic": 25,
+        "legendary": 5
+      },
+      "nameEn": "Smolderweb Mother's Boots"
+    },
+    {
+      "gearId": "lower_blackrock_spire.wrist",
+      "dungeonId": "lower_blackrock_spire",
+      "dungeonOrdinal": 18,
+      "slotKind": "wrist",
+      "slotNo": 8,
+      "nameCn": "暗影猎手护腕",
+      "levelMin": 52,
+      "levelMax": 56,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "qualityWeightsPercent": {
+        "common": 15,
+        "uncommon": 20,
+        "rare": 35,
+        "epic": 25,
+        "legendary": 5
+      },
+      "nameEn": "Shadow Hunter Vambraces"
+    },
+    {
+      "gearId": "lower_blackrock_spire.hands",
+      "dungeonId": "lower_blackrock_spire",
+      "dungeonOrdinal": 18,
+      "slotKind": "hands",
+      "slotNo": 9,
+      "nameCn": "厄运嚎叫者手套",
+      "levelMin": 52,
+      "levelMax": 56,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "qualityWeightsPercent": {
+        "common": 15,
+        "uncommon": 20,
+        "rare": 35,
+        "epic": 25,
+        "legendary": 5
+      },
+      "nameEn": "Doomhowl Gauntlets"
+    },
+    {
+      "gearId": "lower_blackrock_spire.finger",
+      "dungeonId": "lower_blackrock_spire",
+      "dungeonOrdinal": 18,
+      "slotKind": "finger",
+      "slotNo": 10,
+      "nameCn": "龙息指环",
+      "levelMin": 52,
+      "levelMax": 56,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "qualityWeightsPercent": {
+        "common": 15,
+        "uncommon": 20,
+        "rare": 35,
+        "epic": 25,
+        "legendary": 5
+      },
+      "nameEn": "Dragonbreath Ring"
+    },
+    {
+      "gearId": "lower_blackrock_spire.trinket",
+      "dungeonId": "lower_blackrock_spire",
+      "dungeonOrdinal": 18,
+      "slotKind": "trinket",
+      "slotNo": 11,
+      "nameCn": "龙人之心",
+      "levelMin": 52,
+      "levelMax": 56,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "qualityWeightsPercent": {
+        "common": 15,
+        "uncommon": 20,
+        "rare": 35,
+        "epic": 25,
+        "legendary": 5
+      },
+      "nameEn": "Drake's Heart Core"
+    },
+    {
+      "gearId": "lower_blackrock_spire.back",
+      "dungeonId": "lower_blackrock_spire",
+      "dungeonOrdinal": 18,
+      "slotKind": "back",
+      "slotNo": 12,
+      "nameCn": "龙人主人披风",
+      "levelMin": 52,
+      "levelMax": 56,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "qualityWeightsPercent": {
+        "common": 15,
+        "uncommon": 20,
+        "rare": 35,
+        "epic": 25,
+        "legendary": 5
+      },
+      "nameEn": "Drake Keeper's Cape"
+    },
+    {
+      "gearId": "lower_blackrock_spire.mainHand",
+      "dungeonId": "lower_blackrock_spire",
+      "dungeonOrdinal": 18,
+      "slotKind": "mainHand",
+      "slotNo": 13,
+      "nameCn": "战王战斧",
+      "levelMin": 52,
+      "levelMax": 56,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "qualityWeightsPercent": {
+        "common": 15,
+        "uncommon": 20,
+        "rare": 35,
+        "epic": 25,
+        "legendary": 5
+      },
+      "nameEn": "War Master's Cleaver"
+    },
+    {
+      "gearId": "lower_blackrock_spire.offHand",
+      "dungeonId": "lower_blackrock_spire",
+      "dungeonOrdinal": 18,
+      "slotKind": "offHand",
+      "slotNo": 14,
+      "nameCn": "军需官盾牌",
+      "levelMin": 52,
+      "levelMax": 56,
+      "qualities": [
+        "common",
+        "uncommon",
+        "rare",
+        "epic",
+        "legendary"
+      ],
+      "qualityWeightsPercent": {
+        "common": 15,
+        "uncommon": 20,
+        "rare": 35,
+        "epic": 25,
+        "legendary": 5
+      },
+      "nameEn": "Quartermaster's Shield"
+    }
+  ]
+}

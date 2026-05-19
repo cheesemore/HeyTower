@@ -1,0 +1,916 @@
+{
+  "schemaVersion": 3,
+  "editConvention": "全局技能主数据。`id` 唯一；`limit` minion/boss/any；`powerTag` strong|medium|weak|negative（强/中/弱/负面，缺省 medium）供图鉴编辑器「属性重算」叠乘；`codeStatus` written/missing/pending_changes（待修改为手工标记）；`descriptionCn`/`logicEffectCn` 见各条。`params` **最多 5 项**（`skillsCatalog.ts` 启动校验，超出会抛错）；**仅关键战斗调参**（伤害系数、范围/半径设计值、冷却间隔、触发概率等），第 6 个及以后或表现类数值须写死在战斗代码常量里。落点偏移、受击火花、镜像攻速节奏、召唤散布角度、额外眩晕秒数等**技能实现特性**写在代码里。设计像素乘 LAYOUT_SCALE 用 `skillParamDesignPx`/`skillParamNumber`。单位 `skillIds` 挂载。书本关底首领配置型技能（如 skill_boss_*）的冷却与初动见该条 `params[0]`、`params[1]`，由 `BattleScreen` 调度。 launchSfx/hitSfx 为音效资源 id，空串表示暂无音效；",
+  "skills": [
+    {
+      "id": "skill_farseer_chain_lightning",
+      "nameCn": "闪电链",
+      "limit": "boss",
+      "codeStatus": "written",
+      "descriptionCn": "周期性释放闪电，在敌人间跳跃弹射，对低血量单位优先。",
+      "logicEffectCn": "首领周期施放（冷却见 BOSS_SKILL_COOLDOWN_SEC）。首跳选当前血量最低我方；后续跳选距上一命中点最近且未命中过的我方。伤害每跳：atk × firstHopAtkMul × decay^hop，hop 从 0 到 maxHops（含首段共 maxHops+1 段）。魔法伤害、bypassBlock。实现：castFarseerChainLightning。",
+      "params": [
+        8,
+        0.78,
+        3
+      ],
+      "launchSfx": "",
+      "hitSfx": ""
+    },
+    {
+      "id": "skill_farseer_summon_grunts",
+      "nameCn": "召唤兽人步兵",
+      "limit": "boss",
+      "codeStatus": "written",
+      "descriptionCn": "周期性在身旁召唤多名兽人步兵加入战斗。",
+      "logicEffectCn": "首领周期施放。params[0]=单次最多召唤数，params[1]=场上敌方总数上限；本次召唤 min(params[0], 空位)。实现：castFarseerSummonGrunts。",
+      "params": [
+        6,
+        34
+      ],
+      "launchSfx": "",
+      "hitSfx": ""
+    },
+    {
+      "id": "skill_tauren_shockwave",
+      "nameCn": "冲击波",
+      "limit": "boss",
+      "codeStatus": "written",
+      "descriptionCn": "朝我方方向发出直线冲击波，沿线伤害递减，不造成眩晕。",
+      "logicEffectCn": "首领周期施放。方向指向最近我方；走廊长度 params[0]、半宽 params[1]（设计像素，乘 LAYOUT_SCALE）；伤害系数 params[2]×atk×falloff。仅伤害、魔法标签。实现：castTaurenShockwave。",
+      "params": [
+        780,
+        70,
+        0.7125
+      ],
+      "launchSfx": "",
+      "hitSfx": ""
+    },
+    {
+      "id": "skill_tauren_stomp",
+      "nameCn": "踩地板",
+      "limit": "boss",
+      "codeStatus": "written",
+      "descriptionCn": "大范围践踏地面，造成伤害并长时间眩晕。",
+      "logicEffectCn": "首领周期施放。圆形半径 params[2]（设计像素）；伤害 atk×params[0]；眩晕 params[1] 秒。实现：castTaurenStomp。",
+      "params": [
+        0.105,
+        2.6,
+        680
+      ],
+      "launchSfx": "",
+      "hitSfx": ""
+    },
+    {
+      "id": "skill_blademaster_crit",
+      "nameCn": "致命一击",
+      "limit": "boss",
+      "codeStatus": "written",
+      "descriptionCn": "普通攻击有概率造成双倍伤害。",
+      "logicEffectCn": "在 beginDefaultAttack 中，敌方且挂载本技能时，以 critChance 概率将本次普攻伤害乘 critMul。实现：BattleScreen.beginDefaultAttack。",
+      "params": [
+        0.35,
+        2
+      ],
+      "launchSfx": "",
+      "hitSfx": ""
+    },
+    {
+      "id": "skill_blademaster_mirror",
+      "nameCn": "分身",
+      "limit": "boss",
+      "codeStatus": "written",
+      "descriptionCn": "召唤镜像协助作战（与剑刃风暴拆分后单独实现）。",
+      "logicEffectCn": "无独立周期 cast：镜像生成与行为由 skill_blademaster_bladestorm 同 tick 管线处理；本 id 仅占位/图鉴与挂载一致性，战斗侧勿单独调度。",
+      "launchSfx": "",
+      "hitSfx": ""
+    },
+    {
+      "id": "skill_blademaster_bladestorm",
+      "nameCn": "剑刃风暴",
+      "limit": "boss",
+      "codeStatus": "written",
+      "descriptionCn": "周期性对全场我方造成旋风伤害，并可能召唤剑圣镜像。",
+      "logicEffectCn": "首领周期施放。params[0]=全场 AOE 伤害系数；[1]=场上敌方数低于该值时可召镜像；[2][3]=镜像生命/攻击相对本体的比例。镜像出生位移、攻速手感等为代码实现。",
+      "params": [
+        0.275,
+        14,
+        0.09,
+        0.175
+      ],
+      "launchSfx": "",
+      "hitSfx": ""
+    },
+    {
+      "id": "skill_dread_warrior_assault",
+      "nameCn": "向前突击",
+      "limit": "minion",
+      "codeStatus": "written",
+      "descriptionCn": "靠近我方后排时发动一次范围突袭，造成伤害、击退与眩晕。",
+      "logicEffectCn": "单位存活且未用过 dreadAssaultUsed；若与任一我方距离≤radiusPx 则触发一次：范围伤害 atk×dmgMul、击退、stunSec 眩晕，然后标记已用。实现：BattleScreen.updateFrame。",
+      "params": [
+        108,
+        1.2,
+        5,
+        300
+      ],
+      "launchSfx": "",
+      "hitSfx": ""
+    },
+    {
+      "id": "skill_raider_leap",
+      "nameCn": "闪现突袭",
+      "limit": "minion",
+      "codeStatus": "written",
+      "descriptionCn": "周期性跃迁至远离自己的我方附近；落地后短时间内攻速提高、受到的伤害降低。",
+      "logicEffectCn": "tickEnemyBacklineLeap。params: [buffSec, leapCdBase, atkMultWhileBuff, dmgTakenMultWhileBuff]；落点纵向偏移等为代码内兵种演出。",
+      "params": [
+        5,
+        9,
+        2,
+        0.5
+      ],
+      "powerTag": "strong",
+      "launchSfx": "",
+      "hitSfx": ""
+    },
+    {
+      "id": "skill_beserker_leap",
+      "nameCn": "跳跃重击",
+      "limit": "minion",
+      "codeStatus": "written",
+      "descriptionCn": "周期性跃迁至远离自己的我方附近，扰乱阵型。",
+      "logicEffectCn": "tickEnemyBacklineLeap。params[0]=跃迁技能冷却基准（秒）；落点偏移等为代码。",
+      "params": [
+        10
+      ],
+      "powerTag": "medium",
+      "launchSfx": "",
+      "hitSfx": ""
+    },
+    {
+      "id": "skill_batrider_leap",
+      "nameCn": "钻地打击",
+      "limit": "minion",
+      "codeStatus": "written",
+      "descriptionCn": "从我方单位脚下钻出并且造成范围伤害。",
+      "logicEffectCn": "tickEnemyBacklineLeap：仍选最远的存活我方为锚点跃迁；落点与狼骑/狂战同管线（nyOff 见 LEAP_NYOFF_DESIGN_BATRIDER）。落地后对落点半径 params[1]（设计像素，乘 LAYOUT_SCALE）内的每名我方造成 params[2]%×自身 atk 的魔法伤害（与 cleave 相同距离判定：中心距≤半径+目标 hitRadius）。params[0]=跃迁冷却基准（秒）。",
+      "params": [
+        15,
+        50,
+        50
+      ],
+      "powerTag": "medium",
+      "launchSfx": "",
+      "hitSfx": ""
+    },
+    {
+      "id": "skill_ultralisk_mage_fragile",
+      "nameCn": "对法师脆弱",
+      "limit": "minion",
+      "codeStatus": "written",
+      "descriptionCn": "受到法师攻击时承受额外伤害。",
+      "logicEffectCn": "applyDamage：若受击者为敌方且攻击者为 ally mage，则伤害再乘 fragileMul。",
+      "params": [
+        2
+      ],
+      "launchSfx": "",
+      "hitSfx": ""
+    },
+    {
+      "id": "skill_abomination_cleave",
+      "nameCn": "挥砍溅射",
+      "limit": "minion",
+      "codeStatus": "written",
+      "descriptionCn": "近战攻击命中后，可能对目标附近其他单位造成溅射伤害。",
+      "logicEffectCn": "abominationCleaveFollowup：主目标周围半径 cleaveRadiusPx 内最多 extraTargets 个其他我方，各受 atk×cleaveAtkMul。",
+      "params": [
+        62,
+        2,
+        0.55
+      ],
+      "launchSfx": "",
+      "hitSfx": ""
+    },
+    {
+      "id": "skill_darkspear_slow_knockback",
+      "nameCn": "击退与减速",
+      "limit": "minion",
+      "codeStatus": "written",
+      "descriptionCn": "远程攻击有小概率击退目标并使其减速。",
+      "logicEffectCn": "maybeDarkspearKnockback：概率 procChance；击退距离 knockDistPx；stunSec 与 moveSlowSec（移速半速）。",
+      "params": [
+        0.1,
+        100,
+        1,
+        5
+      ],
+      "launchSfx": "",
+      "hitSfx": ""
+    },
+    {
+      "id": "skill_shaman_bloodlust",
+      "nameCn": "嗜血术",
+      "limit": "minion",
+      "codeStatus": "written",
+      "descriptionCn": "周期性为附近一名友方施加嗜血，大幅提升攻速。",
+      "logicEffectCn": "tickShamanBloodlustAll：每 skillInternalCdSec 尝试；半径内选最近其他敌方无嗜血则施加，否则可嗜血自己。applyBloodlustBuff：持续 buffSec，攻速间隔÷atkSpeedMul。",
+      "params": [
+        6,
+        228,
+        12,
+        1.5
+      ],
+      "launchSfx": "",
+      "hitSfx": ""
+    },
+    {
+      "id": "skill_catapult_burn_field",
+      "nameCn": "燃烧地面",
+      "limit": "minion",
+      "codeStatus": "written",
+      "descriptionCn": "远程攻击在落点留下燃烧区域，持续对范围内我方造成伤害。",
+      "logicEffectCn": "params: [burnRadiusDesign, tickDmgCoeff, tickIntervalSec]；灼烧区内受击火花概率等为代码演出。",
+      "params": [
+        88,
+        0.2,
+        0.32
+      ],
+      "launchSfx": "",
+      "hitSfx": "",
+      "powerTag": "strong"
+    },
+    {
+      "id": "skill_shadow_bot",
+      "nameCn": "暗影箭",
+      "limit": "minion",
+      "powerTag": "medium",
+      "codeStatus": "written",
+      "descriptionCn": "释放暗影箭造成高额单体伤害",
+      "logicEffectCn": "tickEnemyShadowBoltTry：params[0]=冷却秒；开场 cd=0。最近我方在 effectiveSkillRange 内且 cd 归零时发射弹道（enemy_shadow_bolt 紫拖尾），命中造成 round(atk×params[1]/100) 的魔法伤害；墨水状爆炸为落点多层紫环+火花。眩晕中不发射但 cd 仍走。",
+      "params": [
+        10,
+        300
+      ],
+      "launchSfx": "",
+      "hitSfx": ""
+    },
+    {
+      "id": "skill_normal_crit",
+      "nameCn": "致命一击",
+      "limit": "minion",
+      "powerTag": "medium",
+      "codeStatus": "written",
+      "descriptionCn": "普攻有20%几率造成2倍暴击",
+      "logicEffectCn": "beginDefaultAttack：敌方且挂载本技能时，以 params[0]/100 概率将本次普攻伤害乘 params[1]，飘字 kind=crit（与首领致命一击样式一致）。不与 skill_blademaster_crit 同单位叠加判定链：先判首领致命，否则再判本技能。",
+      "params": [
+        20,
+        2
+      ],
+      "launchSfx": "",
+      "hitSfx": ""
+    },
+    {
+      "id": "skill_evil_strenth",
+      "nameCn": "邪恶狂热",
+      "limit": "minion",
+      "powerTag": "medium",
+      "codeStatus": "written",
+      "descriptionCn": "为自己施加邪恶狂热，造成伤害提高50%，受到的伤害增加30%，持续6秒。(冷却10秒）",
+      "logicEffectCn": "tickEnemyEvilFrenzy：开场 cd=0。每帧 evilFrenzyCdRem、evilFrenzyBuffT 递减；cd 归零时刷新 buff=params[1] 秒、cd=params[0] 秒。Buff 期间 tint 偏红。applyDamage：攻击者为该敌方且 buff>0 时，对我方伤害×(1+params[2]/100)；该敌方为受击目标且 buff>0 时，我方对其伤害×(1+params[3]/100)。",
+      "params": [
+        10,
+        6,
+        50,
+        30
+      ],
+      "launchSfx": "",
+      "hitSfx": ""
+    },
+    {
+      "id": "skill_boom",
+      "nameCn": "自爆",
+      "limit": "minion",
+      "powerTag": "weak",
+      "codeStatus": "written",
+      "descriptionCn": "死亡时自爆",
+      "logicEffectCn": "applyDamage 非首领死亡分支：对范围内存活我方造成 round(atk×params[1]/100) 魔法伤害（bypassBlock）；半径=params[0] 设计像素×LAYOUT_SCALE，判定距≤半径+双方 hitRadius。procSkillBoomExplosion 火色多层环+火花；无飞出动画，tickDeathAnimations 首段移除 root。",
+      "params": [
+        50,
+        100
+      ],
+      "launchSfx": "",
+      "hitSfx": ""
+    },
+    {
+      "id": "skill_warrior_weak",
+      "nameCn": "对战士脆弱",
+      "limit": "minion",
+      "powerTag": "negative",
+      "codeStatus": "written",
+      "descriptionCn": "受到战士伤害提高50%",
+      "logicEffectCn": "applyDamage：受击者为敌方、攻击者为 ally 且 allyKind=warrior（含英雄）时，伤害再乘 (1+params[0]/100)。与其它脆弱乘区在 enemyClassWeaknessMult 叠乘。",
+      "params": [
+        50
+      ],
+      "launchSfx": "",
+      "hitSfx": ""
+    },
+    {
+      "id": "skill_mage_weak",
+      "nameCn": "对法师脆弱",
+      "limit": "minion",
+      "powerTag": "negative",
+      "codeStatus": "written",
+      "descriptionCn": "受到法师伤害提高50%",
+      "logicEffectCn": "applyDamage：受击者为敌方、攻击者为 ally 且 allyKind=mage（含英雄）时，伤害再乘 (1+params[0]/100)。enemyClassWeaknessMult。",
+      "params": [
+        50
+      ],
+      "launchSfx": "",
+      "hitSfx": ""
+    },
+    {
+      "id": "skill_archer_weak",
+      "nameCn": "对射手脆弱",
+      "limit": "minion",
+      "powerTag": "negative",
+      "codeStatus": "written",
+      "descriptionCn": "受到射手伤害提高50%",
+      "logicEffectCn": "applyDamage：受击者为敌方、攻击者为 ally 且 allyKind=archer（含英雄）时，伤害再乘 (1+params[0]/100)。enemyClassWeaknessMult。",
+      "params": [
+        50
+      ],
+      "launchSfx": "",
+      "hitSfx": ""
+    },
+    {
+      "id": "skill_knight_weak",
+      "nameCn": "对骑士脆弱",
+      "limit": "minion",
+      "powerTag": "negative",
+      "codeStatus": "written",
+      "descriptionCn": "受到骑士伤害提高50%",
+      "logicEffectCn": "applyDamage：受击者为敌方、攻击者为 ally 且 allyKind=knight（含英雄）时，伤害再乘 (1+params[0]/100)。enemyClassWeaknessMult。",
+      "params": [
+        50
+      ],
+      "launchSfx": "",
+      "hitSfx": ""
+    },
+    {
+      "id": "skill_boss_punch",
+      "nameCn": "蓄力轰击",
+      "limit": "boss",
+      "powerTag": "medium",
+      "codeStatus": "written",
+      "descriptionCn": "蓄力后造成强力一击，可打断。",
+      "logicEffectCn": "param[0]为冷却时间，param[1]为初始剩余冷却时间，技能发动时Boss蓄力此时Boss不会普攻和放其它技能，蓄力时会生成一个总张角约75度的扇形、半径为param[2]（未包含Boss本身半径，实际范围要加上Boss本身半径）的蓄力警示器，蓄力param[3]秒，蓄力时间内被打断那么技能立刻进入冷却（需要有晕眩效果才能打断，击退不行）。蓄力后瞬间造成param[4]%*Boss攻击力的伤害。至此技能释放完毕。 如果被打断技能算立刻释放完毕。 蓄力警示器中间需要有扫光效果。  蓄力后造成伤害时所有受到伤害的目标身上播放强烈被命中效果，并且屏幕配合一次性振动。 技能发动时会尽量选中更多目标。",
+      "params": [
+        6,
+        4,
+        200,
+        2,
+        200
+      ],
+      "launchSfx": "",
+      "hitSfx": ""
+    },
+    {
+      "id": "skill_rhahk_smash",
+      "nameCn": "猛击",
+      "limit": "boss",
+      "powerTag": "strong",
+      "codeStatus": "written",
+      "descriptionCn": "冷却 8 秒（开场 3 秒后可施放）。蓄力后对锁定区域猛击：主目标受到攻击力 540% 的伤害，范围内其他我方受到攻击力 180% 的伤害并被击退。蓄力期间不普攻；眩晕或主目标死亡会打断。",
+      "logicEffectCn": "params[0]=冷却，[1]=初冷却，[2]=蓄力秒，[3]=范围伤害系数%，[4]=范围半径设计像素。锁定最近我方为主目标；蓄力期间不普攻；眩晕或主目标死亡则打断。主目标伤害×3，其余目标正常系数并击退。",
+      "params": [
+        8,
+        3,
+        2,
+        180,
+        125
+      ],
+      "launchSfx": "",
+      "hitSfx": ""
+    },
+    {
+      "id": "skill_rhahk_cleave",
+      "nameCn": "顺劈斩",
+      "limit": "boss",
+      "powerTag": "medium",
+      "codeStatus": "written",
+      "descriptionCn": "近战普攻有 35% 概率触发：对主目标前方扇形内的其他我方各造成攻击力 85% 的伤害（主目标不重复受伤）。",
+      "logicEffectCn": "近战普攻命中后概率触发（35%）。面向主目标扇形内其他我方造成 atk×params[0]/100；params[1]=外缘半径设计像素，params[2]=张角度数。主目标不重复受伤。",
+      "params": [
+        85,
+        125,
+        90
+      ],
+      "launchSfx": "",
+      "hitSfx": ""
+    },
+    {
+      "id": "skill_rhahk_warcry",
+      "nameCn": "战吼",
+      "limit": "boss",
+      "powerTag": "strong",
+      "codeStatus": "written",
+      "descriptionCn": "冷却 12 秒（开场 5 秒后可施放）。立即回复最大生命值 10%，并永久叠加一层攻击强化（每层攻击力 +10%，层数无上限）。",
+      "logicEffectCn": "params[0]=冷却，[1]=初冷却，[2]=每层攻击+%（叠乘基数），[3]=立即回复最大生命%。每次释放治疗并 +1 攻击层，无层数上限。",
+      "params": [
+        12,
+        5,
+        10,
+        10
+      ],
+      "launchSfx": "",
+      "hitSfx": ""
+    },
+    {
+      "id": "skill_blade_storm",
+      "nameCn": "剑刃风暴",
+      "limit": "boss",
+      "powerTag": "strong",
+      "codeStatus": "written",
+      "descriptionCn": "冷却 20 秒（开场 10 秒后可施放）。引导期间可移动追敌，每秒对周围我方造成攻击力 100% 的伤害。仅眩晕等硬控可打断。",
+      "logicEffectCn": "params[0]=冷却，[1]=初冷却，[2]=引导秒，[3]=每秒伤害系数%（范围内每秒跳一次，atk×%/100），[4]=半径设计像素。引导前短预警；仅硬控打断。",
+      "params": [
+        20,
+        10,
+        8,
+        100,
+        100
+      ],
+      "launchSfx": "",
+      "hitSfx": ""
+    },
+    {
+      "id": "skill_blink_fan",
+      "nameCn": "闪现刀扇",
+      "limit": "boss",
+      "powerTag": "strong",
+      "codeStatus": "written",
+      "descriptionCn": "冷却 4 秒（开场 2 秒后可施放）。闪现至我方最密集处并推开周围单位，随后连续掷出飞刀（每柄最多命中 12 人，造成攻击力 15% 的伤害）。",
+      "logicEffectCn": "params[0]=冷却，[1]=初冷却，[2]=刀扇间隔秒，[3]=单次伤害系数%，[4]=每次最多命中人数。闪现后短时段内周期甩刀。",
+      "params": [
+        4,
+        2,
+        0.2,
+        15,
+        12
+      ],
+      "launchSfx": "",
+      "hitSfx": ""
+    },
+    {
+      "id": "skill_poison_strike",
+      "nameCn": "淬毒",
+      "limit": "any",
+      "powerTag": "negative",
+      "codeStatus": "written",
+      "descriptionCn": "被动：非持续伤害的攻击命中叠 1 层毒（最多 100 层，持续 10 秒，叠层刷新时长）。每秒跳伤 1 次，每层每秒造成攻击力 3% 的伤害。",
+      "logicEffectCn": "params[0]=每层每秒伤害为 atk×该值/100，[1]=持续秒（叠层刷新），[2]=最大层数。非 DoT 伤害叠 1 层；每秒跳伤一次，伤害=层数×系数。叠层不额外跳伤。",
+      "params": [
+        3,
+        10,
+        100
+      ],
+      "launchSfx": "",
+      "hitSfx": ""
+    },
+    {
+      "id": "skill_overload_explosion",
+      "nameCn": "过载爆炸",
+      "limit": "boss",
+      "powerTag": "strong",
+      "codeStatus": "written",
+      "descriptionCn": "冷却 20 秒（开场 5 秒后可施放）。获得最大生命值 10% 的护盾后原地引导，脚下显示红色爆炸范围警示；护盾存在时免疫控制。引导结束引发范围爆炸（攻击力 250%），命中我方眩晕 8 秒；护盾被击破则晕眩 3 秒并中断。",
+      "logicEffectCn": "params[0]=冷却，[1]=初冷却，[2]=引导秒，[3]=爆炸伤害系数%，[4]=爆炸半径设计像素。成功爆炸命中我方眩晕 8 秒写死在 BattleScreen（OVERLOAD_EXPLOSION_HIT_STUN_SEC）；护盾击破晕眩 3 秒同理。发动时获得最大生命10%护盾；引导期范围警示圈；护盾>0免疫硬控；护盾归零中断。",
+      "params": [
+        20,
+        5,
+        8,
+        250,
+        300
+      ],
+      "launchSfx": "",
+      "hitSfx": ""
+    },
+    {
+      "id": "skill_overload_laser",
+      "nameCn": "超载激光",
+      "limit": "boss",
+      "powerTag": "strong",
+      "codeStatus": "written",
+      "descriptionCn": "冷却 6 秒（开场 2 秒后可施放）。对当前生命值最低的我方发射激光，造成攻击力 200% 的伤害；若未击杀，下次再额外 +50%（可叠加，击杀后重置）。击杀目标则本次冷却减半。",
+      "logicEffectCn": "params[0]=冷却，[1]=初冷却，[2]=基础威力%（atk×%/100），[3]=未击杀时下次额外+%点（击杀后重置）。击杀则本次冷却后减半。",
+      "params": [
+        6,
+        2,
+        200,
+        50
+      ],
+      "launchSfx": "",
+      "hitSfx": ""
+    },
+    {
+      "id": "skill_mechano_pioneer",
+      "nameCn": "机械先驱",
+      "limit": "any",
+      "powerTag": "medium",
+      "codeStatus": "written",
+      "descriptionCn": "被动：生命值首次低于 15% 时，获得最大生命值 10% 的护盾，并立即可再次使用所有主动技能（每场战斗仅触发 1 次）。",
+      "logicEffectCn": "params[0]=生命比例阈值%，[1]=护盾为最大生命%。单场一次；刷新本单位已配置主动技能的冷却。",
+      "params": [
+        15,
+        10
+      ],
+      "launchSfx": "",
+      "hitSfx": ""
+    },
+    {
+      "id": "skill_bang_bang_bomb",
+      "nameCn": "砰砰炸弹",
+      "limit": "boss",
+      "powerTag": "medium",
+      "codeStatus": "written",
+      "descriptionCn": "被动：每第 5 次普攻改为射出炸弹；命中主目标后，对周围其他我方造成攻击力 50% 的伤害并击退。",
+      "logicEffectCn": "params[0]=普攻计数间隔，[1]=溅射半径设计像素，[2]=最小击退设计像素，[3]=最大击退设计像素。第 N 次普攻不结算普攻伤害，改发射炸弹；主目标承受 100% 攻击伤害，半径内其他我方 50% 并随机击退。",
+      "params": [
+        5,
+        50,
+        200,
+        400
+      ],
+      "launchSfx": "",
+      "hitSfx": ""
+    },
+    {
+      "id": "skill_jetpack_assault",
+      "nameCn": "喷气背包突击",
+      "limit": "boss",
+      "powerTag": "strong",
+      "codeStatus": "written",
+      "descriptionCn": "冷却 20 秒（开场 5 秒后可施放）。获得 8 秒喷气飞行（移速 3 倍），沿弧线无序机动；飞行中可普攻与其他技能，碰撞我方沿行进方向击退 150 像素；期间免疫控制打断。",
+      "logicEffectCn": "params[0]=冷却，[1]=初冷却，[2]=持续秒，[3]=移速倍数，[4]=碰撞击退设计像素。贝塞尔弧线寻点（新点距当前≥100 设计像素）；控制点垂线偏移 30–50 设计像素。",
+      "params": [
+        20,
+        5,
+        8,
+        3,
+        150
+      ],
+      "launchSfx": "",
+      "hitSfx": ""
+    },
+    {
+      "id": "skill_gyro_missile_defense",
+      "nameCn": "导弹防卫系统",
+      "limit": "boss",
+      "powerTag": "medium",
+      "codeStatus": "written",
+      "descriptionCn": "被动：受到远程攻击后锁定最近攻击者；每 0.2 秒向其发射一枚导弹（攻击力 100%），成功命中一次或目标死亡后清除锁定。晕眩时仍会发射。",
+      "logicEffectCn": "params[0]=发射间隔秒，[1]=伤害系数%。记录最近一次远程攻击者；抛物线导弹；命中或目标死亡清除记录。",
+      "params": [
+        0.2,
+        100
+      ],
+      "launchSfx": "",
+      "hitSfx": ""
+    },
+    {
+      "id": "skill_vanish_ambush",
+      "nameCn": "消失·伏击",
+      "limit": "boss",
+      "powerTag": "strong",
+      "codeStatus": "written",
+      "descriptionCn": "冷却 6 秒（开场 3 秒后可施放）。锁定当前血量最低我方：1.5 秒内不透明度降至 0 并维持 0.5 秒（期间无敌、原位不移动），随后瞬移至其背后发动伏击，造成 350% 攻击力伤害；远程目标必定暴击。命中时推开周围其他我方并结束无敌。",
+      "logicEffectCn": "params[0]=冷却，[1]=初冷却，[2]=伤害系数%。表外：淡出 1.5s→alpha0 维持 0.5s→伏击瞬移背后 100 设计像素；350% 攻；远程必暴；150 设计像素推开其他友方。",
+      "params": [
+        6,
+        3,
+        350
+      ],
+      "launchSfx": "",
+      "hitSfx": ""
+    },
+    {
+      "id": "skill_summon_mob_pool",
+      "nameCn": "召唤援军",
+      "limit": "boss",
+      "powerTag": "strong",
+      "codeStatus": "written",
+      "descriptionCn": "生命不高于 50% 时施放：在战场中部附近召唤 2 组、每组 3 只本章怪物池随机小怪，强度与关卡一致；施放后本场不再重复。",
+      "logicEffectCn": "Boss 配置型主动。params[0]=施放后冷却（默认 999），params[1]=开场初始冷却（0），params[2]=每组数量（3），params[3]=组数（2），params[4]=可施放生命上限%（50）。实现 castMobPoolSummon / spawnChapterMobSummonWave；与 skill_rfc3_ch3_summon_rite 共用召唤逻辑。",
+      "params": [
+        999,
+        0,
+        3,
+        2,
+        50
+      ],
+      "launchSfx": "",
+      "hitSfx": ""
+    },
+    {
+      "id": "skill_defias_heart",
+      "nameCn": "迪菲亚之心",
+      "limit": "boss",
+      "powerTag": "medium",
+      "codeStatus": "written",
+      "descriptionCn": "被动：场上任意单位死亡时，若本单位的主动技能仍在冷却中，则该技能剩余冷却立刻减少 1 秒（已就绪的技能不受影响）。",
+      "logicEffectCn": "监听全局死亡；仅对拥有者、仅对 isBossConfigured 主动技且 cd>0 时 -1s。",
+      "params": [],
+      "launchSfx": "",
+      "hitSfx": ""
+    },
+    {
+      "id": "skill_boss_rush",
+      "nameCn": "蓄力冲锋",
+      "limit": "boss",
+      "powerTag": "medium",
+      "codeStatus": "written",
+      "descriptionCn": "发起冲锋，沿途击退所有目标。",
+      "logicEffectCn": "param[0]为冷却时间，param[1]为初始剩余冷却时间，技能发动时Boss蓄力此时Boss不会普攻和放其它技能，蓄力时会生成一片长度为param[2]，宽度相当于自身直径的冲锋警示线区域。蓄力param[3]秒，蓄力时间内被打断那么技能立刻进入冷却（需要有晕眩效果才能打断，击退不行）。蓄力后冲锋向警示线终点，对沿途目标造成param[4]%*Boss攻击力的伤害并且将他们击飞，击飞角度为垂直冲锋路径，击飞距离等同于Boss半径，冲锋速度为500像素1秒。至此技能释放完毕。 如果被打断技能算立刻释放完毕。 冲锋过程中如果遇到打断会立刻终止，冲锋碰到场地边缘也会终止。  会尽量选择人多的方向冲锋。",
+      "params": [
+        10,
+        3,
+        600,
+        2,
+        200
+      ],
+      "launchSfx": "",
+      "hitSfx": ""
+    },
+    {
+      "id": "skill_hot_strike",
+      "nameCn": "灼热打击",
+      "limit": "boss",
+      "powerTag": "medium",
+      "codeStatus": "written",
+      "descriptionCn": "普攻（含远程弹道）命中时，在近战范围内额外溅射至多 params[0] 名我方；总伤害按 (1+params[0]) 倍普攻在命中单位间分摊，不足人数则由命中者分摊倍率。可暴击。",
+      "logicEffectCn": "BattleScreen.beginDefaultAttack：敌方且挂载本技能时，无论近战出手或远程弹道命中均走 applyBossHotStrikeMelee。以首领当前位置为圆心、近战射程+effectiveSkillRangeTo+margin 选至多 cap=1+params[0] 名我方（必含弹道主目标）；总伤 baseDmg×cap 均分。playBossHotStrikePresentation：首领周身火环 + 各目标收缩红环与火星。applyDamage 且 hotStrikeHeavy：受击闪白延长、额外火星与双环。params[0]=额外目标人数上限（整数）。",
+      "params": [
+        4
+      ],
+      "launchSfx": "",
+      "hitSfx": ""
+    },
+    {
+      "id": "skill_boss_crit",
+      "nameCn": "致命一击",
+      "limit": "boss",
+      "powerTag": "medium",
+      "codeStatus": "written",
+      "descriptionCn": "普攻有20%几率造成3倍暴击",
+      "logicEffectCn": "beginDefaultAttack：敌方且挂载本技能时，以 params[0]/100 概率将本次普攻伤害乘 params[1]，飘字 kind=crit（与首领致命一击样式一致）。不与 skill_blademaster_crit 同单位叠加判定链：先判首领致命，否则再判本技能。",
+      "params": [
+        20,
+        3
+      ],
+      "launchSfx": "",
+      "hitSfx": ""
+    },
+    {
+      "id": "skill_berserker",
+      "nameCn": "狂暴",
+      "limit": "boss",
+      "powerTag": "strong",
+      "codeStatus": "written",
+      "descriptionCn": "随当前生命比例即时进入阶段：当前生命 ≤ 最大生命 50% 时进入一阶段「狂暴」，≤ 20% 时进入二阶段「极度狂暴」；攻击力按阶段提升，头像与圆盘立绘泛红，周身火星；进阶段时飘字提示。",
+      "logicEffectCn": "BattleScreen：每帧 syncBossBerserkFromHp（且受击扣血后立即再同步）。以开战写入的 bossBerserkBaseAtk 为基数乘阶段倍率写回 atk。params[0]=一阶段线（当前生命占最大生命百分比 ≤ 则至少一阶段；高于 params[2] 且 ≤ params[0] 为一阶段）；params[1]=一阶段攻加成（%，atk×(1+params[1]/100)）；params[2]=二阶段线（≤ 则二阶段）；params[3]=二阶段攻加成（%）。阶段 1/2 飘字「狂暴」「极度狂暴」并播环与火星；body 与 tokenDisk 染色；二阶段火星更密。",
+      "params": [
+        50,
+        50,
+        20,
+        100
+      ],
+      "launchSfx": "",
+      "hitSfx": ""
+    },
+    {
+      "id": "skill_hero_mage_arcane_missiles",
+      "nameCn": "奥术飞弹",
+      "limit": "any",
+      "codeStatus": "written",
+      "descriptionCn": "引导约 3 秒内向目标连续发射魔法飞弹；每发攻击力×150% 伤害。引导结束后冷却 12 秒。法师羁绊可强化伤害、射速与对首领暴击。",
+      "logicEffectCn": "英雄 mage_01（艾拉瑞，蓝品质）与 mage_02（西里昂，紫品质，同技能）。BattleScreen.tickHeroMageArcaneMissiles：冷却在引导结束后置 12s；引导内不普攻；眩晕或目标死亡/失距则打断并进入冷却。法师羁绊≥6 系数 225%；≥10 发射间隔 0.3s；≥15 对首领该技能暴击率+50%、暴击伤害×1.5（与全局暴击叠乘）。弹道样式 ally_arcane_missile。",
+      "params": [
+        12,
+        3,
+        0.5,
+        1.5
+      ],
+      "powerTag": "strong",
+      "launchSfx": "",
+      "hitSfx": ""
+    },
+    {
+      "id": "skill_hero_priest_mass_shelter",
+      "nameCn": "群体庇护",
+      "limit": "any",
+      "codeStatus": "written",
+      "descriptionCn": "周期性为友方施加护盾（=攻击力×200%，上限同生命）；优先低生命且无护盾者。牧师羁绊可缩短冷却、低血追加治疗（终档羁绊下该治疗再翻倍）、或庇护全体。",
+      "logicEffectCn": "英雄 priest_01（塞拉菲，蓝品质）与 priest_02（莉奥拉，紫品质，同技能）。护盾为数值字段 shield≤maxHp；非 trueDamage 伤害先扣护盾再扣生命。BattleScreen.tryCastPriestMassShelter：冷却 params[0] 秒，牧师羁绊≥6 为 params[1] 秒；护盾量 = 攻击力×params[2]（默认 2 即 200%）；params[3]=低血线（当前生命/最大生命&lt;该值且羁绊≥10 时额外 applyHeal，治疗量=攻击力×2；牧师羁绊达终档≥15 时为×4）。目标数 min(存活牧师数, 友方数)，≥15 为全体。环形紫盾条 redrawHpRingWithShield。",
+      "params": [
+        48,
+        36,
+        2,
+        0.5
+      ],
+      "powerTag": "strong",
+      "launchSfx": "",
+      "hitSfx": ""
+    },
+    {
+      "id": "skill_hero_archer_snare_trap",
+      "nameCn": "诱捕陷阱",
+      "limit": "any",
+      "codeStatus": "written",
+      "descriptionCn": "战斗开始：你若在场，所有射手获得【诱捕陷阱】10 秒。期间首次受到物理攻击时触发，接下来 2 秒内受到的伤害变为 1 点。",
+      "logicEffectCn": "开场技（archer_01/02 存活）：射手获得 snareTrapBuff（armed 10s）。首次物理受击→active 2s（伤害=1）。羁绊6：active 3s。羁绊10：active 期间非首领攻击者眩晕 3s（每单位一次）。羁绊15：远程友军均获得 Buff。",
+      "params": [
+        10,
+        2,
+        3
+      ],
+      "powerTag": "strong",
+      "launchSfx": "",
+      "hitSfx": ""
+    },
+    {
+      "id": "skill_hero_knight_holy_sanction",
+      "nameCn": "神圣制裁",
+      "limit": "any",
+      "codeStatus": "written",
+      "descriptionCn": "18 秒冷却：对单体造成攻击力×200% 伤害并眩晕 10 秒（首领 1 秒），可打断首领蓄力与引导；冲锋中不施放。骑士羁绊可强化伤害、施放时自疗，或在首领蓄力/引导时削减冷却。",
+      "logicEffectCn": "英雄 knight_01（格温妮，蓝品质）与 knight_02（帕西瓦尔，紫品质，同技能）。BattleScreen.tickKnightHeroHolySanction：fight 态且非冲锋；系数 2 或羁绊≥6 为 4；眩晕非首领 10s、首领 1s；羁绊≥10 自疗 maxHp×10%；羁绊≥15 时在 startBossPunchWindup、startBossRushWindup、beginBossRushCharge 后若制裁 CD>0 则 -5s。特效 spawnHolySanctionStrike。首领已有 rush_charge 眩晕打断逻辑。",
+      "params": [
+        18,
+        2,
+        4,
+        10,
+        1
+      ],
+      "powerTag": "strong",
+      "launchSfx": "",
+      "hitSfx": ""
+    },
+    {
+      "id": "skill_rfc3_ch3_group_shadow_sword",
+      "nameCn": "群体暗影箭",
+      "limit": "boss",
+      "codeStatus": "written",
+      "descriptionCn": "冷却 4 秒（开场 3 秒后可施放）。对至多 12 名我方随机目标各射出一枚暗影箭，每枚造成攻击力 120% 的暗影伤害。",
+      "logicEffectCn": "params[0]=冷却秒，[1]=初冷却，[2]=最大目标数，[3]=每枚伤害为 atk×该值/100。部分战斗配置下选目标可无视射程；引导中不重复施放。",
+      "params": [
+        4,
+        3,
+        12,
+        120
+      ],
+      "powerTag": "strong",
+      "launchSfx": "",
+      "hitSfx": ""
+    },
+    {
+      "id": "skill_rfc3_ch3_summon_rite",
+      "nameCn": "召唤术",
+      "limit": "boss",
+      "codeStatus": "written",
+      "descriptionCn": "在战场中央附近召唤两组召唤物，每组 3 只，均为本章怪物池随机种类，强度与本场其它小怪一致。",
+      "logicEffectCn": "BattleScreen.tickRfc3Ch3BossExclusiveSkills：params[0]=冷却秒（默认 24），params[1]=开场初始冷却秒（默认 10），params[2]=每组数量（默认 3），params[3]=组数（默认 2）。mobIdsForBookChapter(bookChapterId) 抽 id，scaledEnemyHp/Atk 与 spawnEnemies 小怪一致。眩晕中不施放。",
+      "params": [
+        24,
+        10,
+        3,
+        3
+      ],
+      "powerTag": "strong",
+      "launchSfx": "",
+      "hitSfx": ""
+    },
+    {
+      "id": "skill_rfc3_ch3_corrosion",
+      "nameCn": "腐蚀术",
+      "limit": "boss",
+      "codeStatus": "written",
+      "descriptionCn": "仅装配于怒焰裂谷第三关首领：对一名尚未被腐蚀的我方施加腐蚀，每秒受到相当于首领攻击力 50% 的魔法伤害，持续 24 秒；目标身上呈绿色中毒色调。",
+      "logicEffectCn": "BattleScreen.tickRfc3Ch3BossExclusiveSkills：params[0]=冷却秒（默认 3），params[1]=开场初始冷却秒（默认 0 即开场可放），params[2]=每秒伤害为施放时首领 atk×该值/100（默认 50），params[3]=持续秒数（默认 24）。tickAllyRfc3CorrosionDot 结算 DoT；随机挑选无 rfc3CorrosionRemainSec 的存活我方。眩晕中不施放腐蚀术但 DoT 仍跳。",
+      "params": [
+        3,
+        0,
+        50,
+        24
+      ],
+      "powerTag": "strong",
+      "launchSfx": "",
+      "hitSfx": ""
+    },
+    {
+      "id": "skill_rfc4_ch4_mind_lash",
+      "nameCn": "群体精神鞭笞",
+      "limit": "boss",
+      "codeStatus": "written",
+      "descriptionCn": "生命值低于 75% 时可引导，对至多 24 名我方每秒造成攻击力 30% 的伤害，并将造成伤害的 200% 转化为治疗。引导结束后再进入 10 秒冷却；引导中受到眩晕会打断。",
+      "logicEffectCn": "params[0]=引导结束后冷却秒，[1]=引导秒，[2]=最大目标数，[3]=可施放生命比例%，[4]=每跳每目标伤害为 atk×该值/100。治疗为造成伤害×2；每秒跳伤；眩晕打断。",
+      "params": [
+        10,
+        10,
+        24,
+        75,
+        30
+      ],
+      "powerTag": "strong",
+      "launchSfx": "",
+      "hitSfx": ""
+    },
+    {
+      "id": "skill_rfc4_ch4_shadow_blink",
+      "nameCn": "暗影闪现",
+      "limit": "boss",
+      "codeStatus": "written",
+      "descriptionCn": "冷却 15 秒（开场 5 秒后可施放）。先眩晕周围我方 3 秒，再闪现至我方较稀疏的战场区域。",
+      "logicEffectCn": "params[0]=冷却秒，[1]=初冷却，[2]=眩晕秒。施放时以自身位置为中心眩晕范围内我方，再位移至战场象限内我方较少的一角。",
+      "params": [
+        15,
+        5,
+        3
+      ],
+      "powerTag": "strong",
+      "launchSfx": "",
+      "hitSfx": ""
+    },
+    {
+      "id": "skill_defias",
+      "nameCn": "迪菲亚成员补给",
+      "limit": "minion",
+      "powerTag": "weak",
+      "codeStatus": "written",
+      "descriptionCn": "生命值低于40%时，会边撤离战场边给自己打绷带，每秒恢复6%最大血量，持续10秒。每个迪菲亚成员只有一根绷带！",
+      "logicEffectCn": "生命值低于params[0]%时进行引导技能，每秒恢复params[1]%生命值，引导params[2]秒。引导期间单位会不自主的向最近的战场边缘移动，引导期间无法攻击。如果已经到达战场边缘就会停下来。引导被打断则技能解除。这个技能只会发动一次。",
+      "params": [
+        40,
+        6,
+        10
+      ]
+    },
+    {
+      "id": "skill_defias_fever",
+      "nameCn": "好好干活",
+      "limit": "minion",
+      "powerTag": "medium",
+      "codeStatus": "written",
+      "descriptionCn": "使得附近的单位造成伤害提升15%，如果目标是迪菲亚成员，效果翻倍。",
+      "logicEffectCn": "光环技能，提升周围所有单位params[0]的伤害，光环技能不能重叠，多个光环只生效1个。  对于有skill_defias这个技能的目标，提升params[1]伤害。",
+      "params": [
+        15,
+        30
+      ]
+    },
+    {
+      "id": "skill_stun",
+      "nameCn": "重击",
+      "limit": "minion",
+      "powerTag": "medium",
+      "codeStatus": "written",
+      "descriptionCn": "对一个目标造成200%伤害并且击晕它，持续3秒。",
+      "logicEffectCn": "每params[0]秒释放一次，初始CD为0，对单体目标造成param[1]%伤害，晕眩param[2]秒",
+      "params": [
+        6,
+        200,
+        3
+      ]
+    },
+    {
+      "id": "skill_bomb",
+      "nameCn": "弹性炸弹",
+      "limit": "minion",
+      "powerTag": "strong",
+      "codeStatus": "written",
+      "descriptionCn": "扔出一个炸弹，炸飞一片敌人",
+      "logicEffectCn": "params[0]=冷却，[1]=初冷却，[2]=爆炸半径，[3]=爆炸伤害系数%，[4]=击飞距离。随机选择一个目标，丢出一个红色的炸弹（大约半径15像素）炸弹命中目标后爆炸，爆炸半径内所有目标都被击飞击飞距离。",
+      "params": [
+        12,
+        3,
+        100,
+        35,
+        300
+      ]
+    },
+    {
+      "id": "skill_voidwalker",
+      "nameCn": "虚空行走",
+      "limit": "minion",
+      "powerTag": "medium",
+      "codeStatus": "written",
+      "descriptionCn": "无视碰撞突进远程单位",
+      "logicEffectCn": "params[0]为冷却，初始为0，params[1]为伤害。 寻找一个随机远程单位，以自身速度的两倍突进到目标身边并且造成一次伤害，突进的时候无视碰撞，突进后解除。",
+      "params": [
+        8,
+        200
+      ]
+    }
+  ]
+}
