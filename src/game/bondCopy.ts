@@ -5,28 +5,89 @@ import type { ArtifactKind } from './strategyTypes';
 import type { AllyClass } from './types';
 import { ALLY_DEFS } from './unitDefs';
 
-/** 与 battleBonds 中阈值一致：3 / 6 / 10 数值档，15 终极档，21 极巨化档（红） */
-export const BOND_TIER_THRESHOLDS = [3, 6, 10, 15, 21] as const;
-export type BondTierThreshold = (typeof BOND_TIER_THRESHOLDS)[number];
+/** 塔防进阶阈值：每召唤一次该职业 +1 阶，达到阈值解锁对应机制 */
+export const ADVANCE_TIER_THRESHOLDS = [3, 6, 10, 15, 21] as const;
+export type AdvanceTierThreshold = (typeof ADVANCE_TIER_THRESHOLDS)[number];
+
+/** @deprecated 使用 {@link ADVANCE_TIER_THRESHOLDS} */
+export const BOND_TIER_THRESHOLDS = ADVANCE_TIER_THRESHOLDS;
+export type BondTierThreshold = AdvanceTierThreshold;
 
 export function allyBondDisplayName(kind: AllyClass): string {
   return ALLY_DEFS[kind].name;
 }
 
+export function advanceTierActive(advanceLv: number, tier: AdvanceTierThreshold): boolean {
+  return advanceLv >= tier;
+}
+
+/** @deprecated 使用 {@link advanceTierActive} */
 export function bondTierActive(stackSum: number, tier: BondTierThreshold): boolean {
-  return stackSum >= tier;
+  return advanceTierActive(stackSum, tier);
 }
 
-/** 短标签，用于备战/战斗入口一排芯片 */
+/** 1–2 阶左侧等级/描边色 */
+export const ADVANCE_LOW_LEVEL_ACCENT = 0xffffff;
+
+/** 进阶等级展示色：1–2 阶白；≥3 阶按已激活最高档位 */
+export function advanceLevelDisplayColor(advanceLv: number): number {
+  if (advanceLv >= 1 && advanceLv <= 2) return ADVANCE_LOW_LEVEL_ACCENT;
+  const tier = highestAdvanceTierAtLevel(advanceLv);
+  return tier ? advanceTierAccentColor(tier) : ADVANCE_LOW_LEVEL_ACCENT;
+}
+
+/** 进阶档位描边/高亮色（3 绿 / 6 蓝 / 10 紫 / 15 橙 / 21 红） */
+export function advanceTierAccentColor(tier: AdvanceTierThreshold): number {
+  switch (tier) {
+    case 3:
+      return 0x22c55e;
+    case 6:
+      return 0x3b82f6;
+    case 10:
+      return 0xa855f7;
+    case 15:
+      return 0xf97316;
+    case 21:
+      return 0xef4444;
+    default:
+      return 0x94a3b8;
+  }
+}
+
+/** 当前进阶等级已激活的最高档位（无则 null） */
+export function highestAdvanceTierAtLevel(advanceLv: number): AdvanceTierThreshold | null {
+  let best: AdvanceTierThreshold | null = null;
+  for (const t of ADVANCE_TIER_THRESHOLDS) {
+    if (advanceLv >= t) best = t;
+  }
+  return best;
+}
+
+/** @deprecated 使用 {@link highestAdvanceTierAtLevel} */
+export function highestBondTierAtLevel(lv: number): BondTierThreshold | null {
+  return highestAdvanceTierAtLevel(lv);
+}
+
+/** @deprecated 使用 {@link advanceTierAccentColor} */
+export const bondTierAccentColor = advanceTierAccentColor;
+
+export function advanceTierChipLabel(tier: AdvanceTierThreshold): string {
+  return `${tier} 阶`;
+}
+
+/** @deprecated 使用 {@link advanceTierChipLabel} */
 export function bondTierChipLabel(tier: BondTierThreshold): string {
-  return `${tier}羁绊`;
+  return advanceTierChipLabel(tier);
 }
 
-/**
- * 与代码一致的中文说明（3/6/10 为数值羁绊，15 为职业终极）。
- */
-export function bondTierFullDesc(kind: AllyClass, tier: BondTierThreshold): string {
+/** 与代码一致的中文说明（来自 allyBondDescriptions.json） */
+export function advanceTierFullDesc(kind: AllyClass, tier: AdvanceTierThreshold): string {
   return BOND_FULL_DESC[kind][tier];
+}
+
+/** @deprecated 使用 {@link advanceTierFullDesc} */
+export function bondTierFullDesc(kind: AllyClass, tier: BondTierThreshold): string {
+  return advanceTierFullDesc(kind, tier);
 }
 
 type AllyBondDescriptionsDoc = {
@@ -58,11 +119,11 @@ function loadBondFullDescFromConfig(): Record<AllyClass, Record<BondTierThreshol
     if (!row) {
       throw new Error(`[bondCopy] allyBondDescriptions.json 缺少职业: ${kind}`);
     }
-    const tiers = {} as Record<BondTierThreshold, string>;
-    for (const t of BOND_TIER_THRESHOLDS) {
+    const tiers = {} as Record<AdvanceTierThreshold, string>;
+    for (const t of ADVANCE_TIER_THRESHOLDS) {
       const s = row[String(t)];
       if (!s) {
-        throw new Error(`[bondCopy] allyBondDescriptions.json 缺少 ${kind} 档位 ${t}`);
+        throw new Error(`[bondCopy] allyBondDescriptions.json 缺少 ${kind} 进阶 ${t}`);
       }
       tiers[t] = s;
     }
@@ -71,11 +132,12 @@ function loadBondFullDescFromConfig(): Record<AllyClass, Record<BondTierThreshol
   return out;
 }
 
-const BOND_FULL_DESC: Record<AllyClass, Record<BondTierThreshold, string>> = loadBondFullDescFromConfig();
+const BOND_FULL_DESC: Record<AllyClass, Record<AdvanceTierThreshold, string>> =
+  loadBondFullDescFromConfig();
 
 const ALLY_BASIC_SKILL_DESC: Record<AllyClass, string> = loadAllyBasicSkillFromConfig();
 
-/** 各职业基础战斗方式（招募「羁绊/规则」浮层羁绊列表与详情顶部展示；文案来自 allyBondDescriptions.json） */
+/** 各职业基础战斗方式（招募/规则浮层与战斗详情顶部；文案来自 allyBondDescriptions.json） */
 export function allyBasicSkillDesc(kind: AllyClass): string {
   return ALLY_BASIC_SKILL_DESC[kind];
 }

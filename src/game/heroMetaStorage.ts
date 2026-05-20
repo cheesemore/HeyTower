@@ -5,8 +5,12 @@ import { getTotalStarFilledCount, loadChapterProgress } from './chapterProgressS
 import type { HeroId } from './heroRegistry';
 import { HERO_REGISTRY, getHeroDef, HERO_IDS, HERO_STAR_COST, type HeroQuality } from './heroRegistry';
 import type { AllyClass } from './types';
-
-const STORAGE_KEY = 'heybro.heroMeta.v1';
+import {
+  LS_HERO_META,
+  LS_HERO_META_LEGACY,
+  readLocalStorageItem,
+  writeLocalStorageItem,
+} from './localStorageKeys';
 
 const LOTTERY_LOG_CAP = 200;
 
@@ -161,14 +165,14 @@ function parse(raw: string | null): HeroMetaFile {
 export function loadHeroMeta(): HeroMetaFile {
   const ls = safeLs();
   if (!ls) return defaultFirstRun();
-  return parse(ls.getItem(STORAGE_KEY));
+  return parse(readLocalStorageItem(LS_HERO_META, LS_HERO_META_LEGACY));
 }
 
 export function saveHeroMeta(data: HeroMetaFile): void {
   const ls = safeLs();
   if (!ls) return;
   try {
-    ls.setItem(STORAGE_KEY, JSON.stringify(data));
+    writeLocalStorageItem(LS_HERO_META, JSON.stringify(data));
   } catch {
     /* ignore */
   }
@@ -179,7 +183,8 @@ export function clearPersistedHeroMeta(): void {
   const ls = safeLs();
   if (!ls) return;
   try {
-    ls.removeItem(STORAGE_KEY);
+    ls.removeItem(LS_HERO_META);
+    ls.removeItem(LS_HERO_META_LEGACY);
   } catch {
     /* ignore */
   }

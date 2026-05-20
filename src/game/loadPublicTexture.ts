@@ -4,7 +4,7 @@ import { Assets, Texture } from 'pixi.js';
  * 将 `public/` 下资源的相对路径解析为绝对 URL。
  * 生产 `vite` 使用 `base: './'` 时，仅靠 `./assets/...` 在 Pixi `Assets.load` 内可能解析失败，故用 `URL(relative, location)` 固定到当前页面。
  *
- * @param rel 无首斜杠，如 `assets/title-cover.png`、`portraits/ally/warrior.png`
+ * @param rel 无首斜杠，如 `assets/title-cover.JPG`、`portraits/ally/warrior.png`
  */
 export function publicAssetUrl(rel: string): string {
   const normalized = rel.replace(/^\/+/, '');
@@ -58,7 +58,15 @@ function loadTextureViaHtmlImage(url: string): Promise<Texture> {
  * 加载 `public/` 纹理（`url` 须为 `publicAssetUrl` 等得到的绝对地址）。
  * 顺序与封面验证一致：`HTMLImageElement`（同普通网页）→ `fetch`+ImageBitmap → Pixi `Assets`（最后兜底）。
  */
-export async function loadPublicTexture(url: string): Promise<Texture> {
+export type LoadPublicTextureOptions = {
+  /** 预期可能缺图（预加载回退），开发环境不刷控制台 */
+  quiet?: boolean;
+};
+
+export async function loadPublicTexture(
+  url: string,
+  opts?: LoadPublicTextureOptions,
+): Promise<Texture> {
   try {
     return await loadTextureViaHtmlImage(url);
   } catch {
@@ -73,7 +81,7 @@ export async function loadPublicTexture(url: string): Promise<Texture> {
       try {
         return await Assets.load<Texture>(url);
       } catch (e) {
-        if (import.meta.env.DEV) {
+        if (import.meta.env.DEV && !opts?.quiet) {
           console.warn('[loadPublicTexture] Image / fetch / Assets 均失败', url, e);
         }
         throw e;

@@ -12,7 +12,12 @@ const CLASS_FRAGMENTS_PER_UPGRADE: number =
       )
     : 5;
 
-const STORAGE_KEY = 'heybro.classProgress.v1';
+import {
+  LS_CLASS_PROGRESS,
+  LS_CLASS_PROGRESS_LEGACY,
+  readLocalStorageItem,
+  writeLocalStorageItem,
+} from './localStorageKeys';
 
 /** 章节界面与养成页展示顺序 */
 export const CLASS_PROGRESS_DISPLAY_ORDER: readonly AllyClass[] = [
@@ -94,14 +99,14 @@ function parse(raw: string | null): ClassProgressFile {
 export function loadClassProgress(): ClassProgressFile {
   const ls = safeLs();
   if (!ls) return { version: 1, levels: defaultLevels(), fragments: defaultFragments() };
-  return parse(ls.getItem(STORAGE_KEY));
+  return parse(readLocalStorageItem(LS_CLASS_PROGRESS, LS_CLASS_PROGRESS_LEGACY));
 }
 
 export function saveClassProgress(data: ClassProgressFile): void {
   const ls = safeLs();
   if (!ls) return;
   try {
-    ls.setItem(STORAGE_KEY, JSON.stringify(data));
+    writeLocalStorageItem(LS_CLASS_PROGRESS, JSON.stringify(data));
   } catch {
     /* ignore */
   }
@@ -112,7 +117,8 @@ export function clearPersistedClassProgress(): void {
   const ls = safeLs();
   if (!ls) return;
   try {
-    ls.removeItem(STORAGE_KEY);
+    ls.removeItem(LS_CLASS_PROGRESS);
+    ls.removeItem(LS_CLASS_PROGRESS_LEGACY);
   } catch {
     /* ignore */
   }

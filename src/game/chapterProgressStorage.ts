@@ -2,8 +2,12 @@ import { BOOK_CHAPTER_COUNT } from './bookChapterConfig';
 import { roundsForBookChapter } from './roundConfig';
 import { TD_WALL_MAX_HP } from './td/tdBattleConfig';
 import { getWowBookDungeonById } from './wowBookRegistry';
-
-const STORAGE_KEY = 'heybro.chapterProgress.v1';
+import {
+  LS_CHAPTER_PROGRESS,
+  LS_CHAPTER_PROGRESS_LEGACY,
+  readLocalStorageItem,
+  writeLocalStorageItem,
+} from './localStorageKeys';
 
 export type ChapterProgressFileV1 = {
   version: 1;
@@ -97,7 +101,7 @@ function saveChapterProgress(data: ChapterProgressFileV2): void {
   const ls = safeLocalStorage();
   if (!ls) return;
   try {
-    ls.setItem(STORAGE_KEY, JSON.stringify(data));
+    writeLocalStorageItem(LS_CHAPTER_PROGRESS, JSON.stringify(data));
   } catch {
     /* 配额满或隐私模式 */
   }
@@ -107,7 +111,7 @@ function saveChapterProgress(data: ChapterProgressFileV2): void {
 export function loadChapterProgress(): ChapterProgressFileV2 {
   const ls = safeLocalStorage();
   if (!ls) return { ...EMPTY_V2, clearedChapterIds: [] };
-  return parseStored(ls.getItem(STORAGE_KEY));
+  return parseStored(readLocalStorageItem(LS_CHAPTER_PROGRESS, LS_CHAPTER_PROGRESS_LEGACY));
 }
 
 /** 删除本地章节进度存档；下次读取为空进度。 */
@@ -115,7 +119,8 @@ export function clearPersistedChapterProgress(): void {
   const ls = safeLocalStorage();
   if (!ls) return;
   try {
-    ls.removeItem(STORAGE_KEY);
+    ls.removeItem(LS_CHAPTER_PROGRESS);
+    ls.removeItem(LS_CHAPTER_PROGRESS_LEGACY);
   } catch {
     /* ignore */
   }

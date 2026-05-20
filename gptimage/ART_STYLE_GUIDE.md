@@ -1,4 +1,4 @@
-# HeyBro `gptimage` 画风指南
+# HeyTower `gptimage` 画风指南
 
 本文档从 `gptimage/` 下各 Python 脚本的提示词与注释中提炼，方便以后手绘或调用其他模型时保持同一视觉语言。
 

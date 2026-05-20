@@ -1,6 +1,6 @@
-# HeyBro
+# HeyTower
 
-竖版自走棋（Pixi + TypeScript + Vite）。
+竖版塔防（基于 HeyBro 代码库改造；Pixi + TypeScript + Vite）。装备、职业养成与英雄系统与 Meta 层共用，主战斗为拖拽召唤 + 波次守城。
 
 ## 本地开发
 

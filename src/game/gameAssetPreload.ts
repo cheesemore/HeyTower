@@ -2,7 +2,7 @@ import assetManifestDoc from './config/assetManifest.json';
 import { publicAssetUrl } from './loadPublicTexture';
 
 /** 与 manifest schemaVersion 同步；改结构时递增以丢弃旧 Cache */
-export const GAME_ASSET_CACHE_NAME = 'heybro-game-assets-v1';
+export const GAME_ASSET_CACHE_NAME = 'heytower-game-assets-v1';
 
 const MANIFEST_PATHS: readonly string[] = assetManifestDoc.paths;
 

@@ -2,7 +2,12 @@ import { computeGearGs } from './gearScore';
 import type { PlayerGearInstance } from './playerGearInstance';
 import { GEAR_EQUIPMENT_SLOTS, type GearSlotKind } from './gearSlots';
 
-const STORAGE_KEY = 'heybro.playerGear.v1';
+import {
+  LS_PLAYER_GEAR,
+  LS_PLAYER_GEAR_LEGACY,
+  readLocalStorageItem,
+  writeLocalStorageItem,
+} from './localStorageKeys';
 
 export type PlayerGearSaveFile = {
   version: 1;
@@ -89,7 +94,7 @@ let cache: PlayerGearSaveFile | null = null;
 
 function load(): PlayerGearSaveFile {
   if (cache) return cache;
-  cache = parse(safeLs()?.getItem(STORAGE_KEY) ?? null);
+  cache = parse(readLocalStorageItem(LS_PLAYER_GEAR, LS_PLAYER_GEAR_LEGACY));
   return cache;
 }
 
@@ -97,7 +102,7 @@ export function persistPlayerGear(): void {
   const ls = safeLs();
   if (!ls || !cache) return;
   try {
-    ls.setItem(STORAGE_KEY, JSON.stringify(cache));
+    writeLocalStorageItem(LS_PLAYER_GEAR, JSON.stringify(cache));
   } catch {
     /* ignore */
   }
@@ -132,7 +137,8 @@ export function clearPersistedPlayerGear(): void {
   const ls = safeLs();
   if (!ls) return;
   try {
-    ls.removeItem(STORAGE_KEY);
+    ls.removeItem(LS_PLAYER_GEAR);
+    ls.removeItem(LS_PLAYER_GEAR_LEGACY);
   } catch {
     /* ignore */
   }

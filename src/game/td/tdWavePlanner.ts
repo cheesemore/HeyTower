@@ -4,7 +4,8 @@ import { roundsForBookChapter } from '../roundConfig';
 import { mulberry32 } from '../seedRandom';
 import type { BossId, CombatEnemyWave, RoundMeta } from '../types';
 import { getWowMob, wowFinalBossNameCn, wowMobEnemyPaint } from '../wowBookData';
-import { TD_WAVE_COUNT, tdWaveMinionCount } from './tdBattleConfig';
+import { TD_WAVE_COUNT, TD_WAVE_SPAWN_SEC } from './tdBattleConfig';
+import { tdWaveMinionCountForChapter } from './tdChapterBattleConfig';
 
 function pickThreeMobIdsFromPool(pool: readonly string[], rnd: () => number): [string, string, string] {
   const n = pool.length;
@@ -139,7 +140,11 @@ export function planTdWave(bookChapterId: number, waveIndex: number): TdWavePlan
 
   const pool = effectiveMobPool(bookChapterId);
   const rnd = mulberry32(waveSeed(bookChapterId, waveIndex));
-  const enemies = normalWaveFromWowMobPool(tdWaveMinionCount(waveIndex), pool, rnd);
+  const enemies = normalWaveFromWowMobPool(
+    tdWaveMinionCountForChapter(bookChapterId, waveIndex, TD_WAVE_SPAWN_SEC),
+    pool,
+    rnd,
+  );
 
   return {
     waveIndex,

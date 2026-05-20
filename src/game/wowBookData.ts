@@ -30,6 +30,14 @@ export type WowMob = {
   skillIds?: string[];
 };
 
+/** 塔防波次参数（可选）；见 wowBookChapters.json 根 `tdBattleDefaults` 与各章 `tdBattle` */
+export type WowChapterTdBattle = {
+  spawnRateStart?: number;
+  spawnRateEnd?: number;
+  statMultStart?: number;
+  statMultEnd?: number;
+};
+
 export type WowChapter = {
   chapterIndex: number;
   dungeonId: string;
@@ -46,6 +54,8 @@ export type WowChapter = {
     creatureType: unknown;
     isFinalBoss: boolean;
   };
+  /** 塔防：刷怪速率与波次数值倍率（缺省见根 `tdBattleDefaults`） */
+  tdBattle?: WowChapterTdBattle;
 };
 
 const chapters = (chaptersDoc as { chapters: WowChapter[] }).chapters;

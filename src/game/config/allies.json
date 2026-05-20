@@ -7,7 +7,8 @@
     "attackSpeed": 0.55,
     "range": 10,
     "moveSpeed": 560,
-    "lifespanSec": 60
+    "lifespanSec": 60,
+    "deployRangeDesign": 400
   },
   "mage": {
     "hitRadius": 36,
@@ -17,7 +18,8 @@
     "attackSpeed": 0.9,
     "range": 330,
     "moveSpeed": 480,
-    "lifespanSec": 60
+    "lifespanSec": 60,
+    "deployRangeDesign": 300
   },
   "priest": {
     "hitRadius": 36,
@@ -27,7 +29,8 @@
     "attackSpeed": 1,
     "range": 260,
     "moveSpeed": 500,
-    "lifespanSec": 60
+    "lifespanSec": 60,
+    "deployRangeDesign": 300
   },
   "archer": {
     "hitRadius": 36,
@@ -37,7 +40,8 @@
     "attackSpeed": 0.75,
     "range": 390,
     "moveSpeed": 520,
-    "lifespanSec": 60
+    "lifespanSec": 60,
+    "deployRangeDesign": 300
   },
   "knight": {
     "hitRadius": 36,
@@ -47,7 +51,8 @@
     "attackSpeed": 0.7,
     "range": 10,
     "moveSpeed": 510,
-    "lifespanSec": 60
+    "lifespanSec": 60,
+    "deployRangeDesign": 300
   },
   "warlock": {
     "hitRadius": 36,
@@ -57,7 +62,8 @@
     "attackSpeed": 0.9,
     "range": 330,
     "moveSpeed": 480,
-    "lifespanSec": 60
+    "lifespanSec": 60,
+    "deployRangeDesign": 300
   },
   "shaman": {
     "hitRadius": 36,
@@ -67,7 +73,8 @@
     "attackSpeed": 0.8,
     "range": 260,
     "moveSpeed": 500,
-    "lifespanSec": 60
+    "lifespanSec": 60,
+    "deployRangeDesign": 300
   },
   "assassin": {
     "hitRadius": 36,
@@ -77,7 +84,8 @@
     "attackSpeed": 0.5,
     "range": 10,
     "moveSpeed": 520,
-    "lifespanSec": 60
+    "lifespanSec": 60,
+    "deployRangeDesign": 300
   },
   "druid": {
     "hitRadius": 36,
@@ -87,6 +95,7 @@
     "attackSpeed": 0.65,
     "range": 10,
     "moveSpeed": 560,
-    "lifespanSec": 60
+    "lifespanSec": 60,
+    "deployRangeDesign": 300
   }
 }

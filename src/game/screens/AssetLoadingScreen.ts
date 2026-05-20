@@ -29,7 +29,7 @@ export class AssetLoadingScreen extends Container {
     this.addChild(bg);
 
     const title = new Text({
-      text: 'HeyBro',
+      text: 'HeyTower',
       style: {
         fontFamily: 'system-ui, Segoe UI, Roboto, "PingFang SC", "Microsoft YaHei", sans-serif',
         fontSize: Math.round(56 * LAYOUT_SCALE),

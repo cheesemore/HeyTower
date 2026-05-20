@@ -5,15 +5,12 @@ import { startScreenMusic, stopScreenMusic } from '../gameAudio';
 import { attachScreenDebugLabel } from '../ui/screenDebugLabel';
 import { createStyledGameButton } from '../ui/gameButtons';
 
-/** 等比缩放铺满逻辑画布（类似 object-fit: cover），避免非等比拉伸。 */
-function layoutCoverSprite(sprite: Sprite, boxW: number, boxH: number): void {
-  const tw = sprite.texture.width;
-  const th = sprite.texture.height;
-  if (tw < 1 || th < 1) return;
-  const sc = Math.max(boxW / tw, boxH / th);
-  sprite.scale.set(sc);
-  sprite.anchor.set(0.5);
-  sprite.position.set(boxW * 0.5, boxH * 0.5);
+/** 与战斗底板一致：拉伸铺满逻辑画布 1080×1920（资源已烘焙为该尺寸）。 */
+function layoutStretchedBackground(sprite: Sprite): void {
+  sprite.anchor.set(0, 0);
+  sprite.position.set(0, 0);
+  sprite.width = GAME_WIDTH;
+  sprite.height = GAME_HEIGHT;
 }
 
 /**
@@ -43,7 +40,7 @@ export class TitleScreen extends Container {
     fallback.rect(0, 0, GAME_WIDTH, GAME_HEIGHT).fill(0x120a1e);
     coverRoot.addChild(fallback);
 
-    void loadPublicTexture(publicAssetUrl('assets/title-cover.png'))
+    void loadPublicTexture(publicAssetUrl('assets/title-cover.JPG'))
       .then((texture) => {
         if (coverRoot.destroyed) {
           texture.destroy(true);
@@ -51,7 +48,7 @@ export class TitleScreen extends Container {
         }
         const sprite = new Sprite(texture);
         sprite.eventMode = 'none';
-        layoutCoverSprite(sprite, GAME_WIDTH, GAME_HEIGHT);
+        layoutStretchedBackground(sprite);
         coverRoot.removeChild(fallback);
         fallback.destroy();
         coverRoot.addChildAt(sprite, 0);

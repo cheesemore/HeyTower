@@ -1,4 +1,9 @@
-const STORAGE_KEY = 'heybro.gearFarmStamina.v1';
+import {
+  LS_GEAR_FARM_STAMINA,
+  LS_GEAR_FARM_STAMINA_LEGACY,
+  readLocalStorageItem,
+  writeLocalStorageItem,
+} from './localStorageKeys';
 
 export const GEAR_FARM_STAMINA_MAX = 60;
 export const GEAR_FARM_STAMINA_INITIAL = 20;
@@ -44,7 +49,7 @@ function save(data: GearFarmStaminaFile): void {
   const ls = safeLs();
   if (!ls) return;
   try {
-    ls.setItem(STORAGE_KEY, JSON.stringify(data));
+    writeLocalStorageItem(LS_GEAR_FARM_STAMINA, JSON.stringify(data));
   } catch {
     /* 配额满或隐私模式 */
   }
@@ -66,7 +71,7 @@ function defaultFirstEntry(now: number): GearFarmStaminaFile {
  */
 export function syncGearFarmStamina(nowMs: number = Date.now()): number {
   const now = Math.floor(nowMs);
-  const parsed = parse(safeLs()?.getItem(STORAGE_KEY) ?? null);
+  const parsed = parse(readLocalStorageItem(LS_GEAR_FARM_STAMINA, LS_GEAR_FARM_STAMINA_LEGACY));
 
   if (!parsed?.initialized) {
     const first = defaultFirstEntry(now);
@@ -106,7 +111,7 @@ export function getGearFarmNextRecoveryCountdownMs(nowMs: number = Date.now()): 
   const stamina = syncGearFarmStamina(now);
   if (stamina >= GEAR_FARM_STAMINA_MAX) return 0;
 
-  const parsed = parse(safeLs()?.getItem(STORAGE_KEY) ?? null);
+  const parsed = parse(readLocalStorageItem(LS_GEAR_FARM_STAMINA, LS_GEAR_FARM_STAMINA_LEGACY));
   if (!parsed?.initialized) return GEAR_FARM_STAMINA_RECOVERY_MS;
 
   const elapsed = Math.max(0, now - parsed.lastRecoveryAtMs);
@@ -129,7 +134,7 @@ export function trySpendGearFarmStamina(amount = 1): boolean {
   const cur = syncGearFarmStamina(now);
   if (cur < cost) return false;
 
-  const parsed = parse(safeLs()?.getItem(STORAGE_KEY) ?? null);
+  const parsed = parse(readLocalStorageItem(LS_GEAR_FARM_STAMINA, LS_GEAR_FARM_STAMINA_LEGACY));
   const anchor = parsed?.lastRecoveryAtMs ?? now;
   save({
     version: 1,
@@ -145,7 +150,8 @@ export function cheatAddGearFarmStamina(amount: number): number {
   const add = Math.max(0, Math.floor(amount));
   const now = Date.now();
   const cur = syncGearFarmStamina(now);
-  const parsed = parse(safeLs()?.getItem(STORAGE_KEY) ?? null) ?? defaultFirstEntry(now);
+  const parsed =
+    parse(readLocalStorageItem(LS_GEAR_FARM_STAMINA, LS_GEAR_FARM_STAMINA_LEGACY)) ?? defaultFirstEntry(now);
   const next = Math.min(GEAR_FARM_STAMINA_MAX, cur + add);
   save({
     version: 1,
@@ -160,7 +166,8 @@ export function clearPersistedGearFarmStamina(): void {
   const ls = safeLs();
   if (!ls) return;
   try {
-    ls.removeItem(STORAGE_KEY);
+    ls.removeItem(LS_GEAR_FARM_STAMINA);
+    ls.removeItem(LS_GEAR_FARM_STAMINA_LEGACY);
   } catch {
     /* ignore */
   }

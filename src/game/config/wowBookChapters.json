@@ -2,7 +2,13 @@
   "schemaVersion": 1,
   "generator": "scripts/generate-wow-book-tables.mjs",
   "sourceReference": "docs/reference-classic-vanilla-wow-roguelike-level-design.json",
-  "editConvention": "章节顺序与关底 Boss 以本文件为准；若改某关可用怪组，改对应项的 monsterGroup（id 须存在于 wowBookMonsters.json）。",
+  "editConvention": "章节顺序与关底 Boss 以本文件为准；若改某关可用怪组，改对应项的 monsterGroup（id 须存在于 wowBookMonsters.json）。塔防：`tdBattleDefaults` 为全书默认；单章可在条目末尾加 `tdBattle` 覆盖 `spawnRateStart/End`（只/秒，第1波→末波小怪波线性）与 `statMultStart/End`（敌方 HP/ATK 波次倍率，叠在章节强度之后）。",
+  "tdBattleDefaults": {
+    "spawnRateStart": 1,
+    "spawnRateEnd": 3,
+    "statMultStart": 1,
+    "statMultEnd": 3
+  },
   "chapters": [
     {
       "chapterIndex": 1,

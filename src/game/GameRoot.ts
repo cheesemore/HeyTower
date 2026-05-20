@@ -156,15 +156,15 @@ export class GameRoot extends Container {
   }
 
   private startTdChapterBattle(): void {
-    this.clearLayer();
-    const battle = new TdBattleScreen(this.app, this.run, (outcome) =>
-      this.afterTdChapterBattle(outcome),
-    );
-    this.layer.addChild(battle);
     void (async () => {
       await preloadAllyPortraitTextures();
       await preloadEnemyTextures(this.run.bookChapterId);
       await preloadHeroPortraitTextures().catch(() => {});
+      this.clearLayer();
+      const battle = new TdBattleScreen(this.app, this.run, (outcome) =>
+        this.afterTdChapterBattle(outcome),
+      );
+      this.layer.addChild(battle);
     })();
   }
 

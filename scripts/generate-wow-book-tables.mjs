@@ -32,7 +32,7 @@ const DEFAULT_BOOK_BOSS_COMBAT = {
  * 原 `enemies.json` 十二兵种：id 与 `ENEMY_CLASSES` 一致，并入单表。
  */
 const LEGACY_ENEMY_ROWS = [
-  { id: 'grunt', nameCn: '兽人步兵', nameEn: 'Grunt', dungeonId: 'legacy', dungeonNameCn: '模板兵种', attackType: '近战', role: '输出', creatureType: '', traits: [], hitRadius: 36, baseMaxHp: 270, baseAtk: 11, attackSpeed: 0.62, range: 10, moveSpeed: 505 },
+  { id: 'grunt', nameCn: '兽人步兵', nameEn: 'Grunt', dungeonId: 'legacy', dungeonNameCn: '模板兵种', attackType: '近战', role: '输出', creatureType: '', traits: [], hitRadius: 36, baseMaxHp: 270, baseAtk: 11, attackSpeed: 0.62, range: 10, moveSpeed: 505, deployRangeDesign: 300 },
   { id: 'dread_warrior', nameCn: '亡灵勇士', nameEn: 'Dread Warrior', dungeonId: 'legacy', dungeonNameCn: '模板兵种', attackType: '近战', role: '输出', creatureType: '', traits: [], hitRadius: 36, baseMaxHp: 223, baseAtk: 11, attackSpeed: 0.64, range: 10, moveSpeed: 488 },
   { id: 'raider', nameCn: '狼骑兵', nameEn: 'Raider', dungeonId: 'legacy', dungeonNameCn: '模板兵种', attackType: '近战', role: '输出', creatureType: '', traits: [], hitRadius: 36, baseMaxHp: 202, baseAtk: 11, attackSpeed: 0.58, range: 10, moveSpeed: 590 },
   { id: 'beserker', nameCn: '狂战士', nameEn: 'Beserker', dungeonId: 'legacy', dungeonNameCn: '模板兵种', attackType: '近战', role: '输出', creatureType: '', traits: [], hitRadius: 36, baseMaxHp: 250, baseAtk: 9, attackSpeed: 0.54, range: 10, moveSpeed: 525 },
@@ -278,6 +278,7 @@ for (const dungeon of book) {
       attackSpeed: stats.attackInterval,
       range: stats.range,
       moveSpeed: stats.moveSpeed,
+      deployRangeDesign: 300,
     });
   }
 }
@@ -417,7 +418,16 @@ function mergeMonsterRowsFromPrevious(newRows) {
       /* ignore */
     }
   }
-  const keys = ['hitRadius', 'baseMaxHp', 'baseAtk', 'attackSpeed', 'range', 'moveSpeed', 'skillIds'];
+  const keys = [
+    'hitRadius',
+    'baseMaxHp',
+    'baseAtk',
+    'attackSpeed',
+    'range',
+    'moveSpeed',
+    'skillIds',
+    'deployRangeDesign',
+  ];
   for (const row of newRows) {
     const old = prev.get(row.id);
     if (!old) continue;

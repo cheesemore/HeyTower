@@ -23,6 +23,8 @@ export type AllyDef = {
   moveSpeed: number;
   /** 塔防战场存活时间（秒），到时与血量归零同样视为死亡 */
   lifespanSec: number;
+  /** 塔防拖拽部署深度（设计像素，自城墙向上；战吼作用范围可超出此带） */
+  deployRangeDesign: number;
 };
 
 export type EnemyDef = {
@@ -36,7 +38,20 @@ export type EnemyDef = {
   moveSpeed: number;
   /** 挂载的战斗技能 id，见 `config/skills.json` */
   skillIds: string[];
+  /** 塔防部署深度（设计像素，自城墙向上；敌方预留，默认 300） */
+  deployRangeDesign: number;
 };
+
+/** 塔防默认部署深度（设计像素） */
+export const TD_DEFAULT_DEPLOY_RANGE_DESIGN = 300;
+
+export function allyDeployRangeDesign(kind: AllyClass): number {
+  return ALLY_DEFS[kind].deployRangeDesign;
+}
+
+export function enemyDeployRangeDesign(kind: EnemyClass): number {
+  return ENEMY_DEFS[kind].deployRangeDesign;
+}
 
 function assertRecord<K extends string, V>(
   label: string,
@@ -66,7 +81,8 @@ function isAllyDef(v: unknown): v is AllyDef {
     typeof o.attackSpeed === 'number' &&
     typeof o.range === 'number' &&
     typeof o.moveSpeed === 'number' &&
-    typeof o.lifespanSec === 'number'
+    typeof o.lifespanSec === 'number' &&
+    typeof o.deployRangeDesign === 'number'
   );
 }
 
@@ -87,6 +103,7 @@ type WowMonsterRow = {
   range: number;
   moveSpeed: number;
   skillIds?: string[];
+  deployRangeDesign?: number;
 };
 
 function wowMonsterRowToEnemyDef(row: WowMonsterRow): EnemyDef {
@@ -99,6 +116,8 @@ function wowMonsterRowToEnemyDef(row: WowMonsterRow): EnemyDef {
     range: row.range,
     moveSpeed: row.moveSpeed,
     skillIds: Array.isArray(row.skillIds) ? [...row.skillIds] : [],
+    deployRangeDesign:
+      typeof row.deployRangeDesign === 'number' ? row.deployRangeDesign : TD_DEFAULT_DEPLOY_RANGE_DESIGN,
   };
 }
 

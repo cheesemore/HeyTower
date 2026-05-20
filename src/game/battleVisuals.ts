@@ -502,22 +502,56 @@ export function tickHolySanctionStrikes(list: HolySanctionStrikeFx[], dt: number
   }
 }
 
+type MeteorDebris = { x: number; y: number; vx: number; vy: number; life: number; maxLife: number };
+
 export type MeteorAnim = {
-  streak: Graphics;
+  body: Container;
+  rockG: Graphics;
+  fireG: Graphics;
   boom: Graphics;
+  emberG: Graphics;
+  debris: MeteorDebris[];
+  tx: number;
+  ty: number;
   t: number;
   max: number;
-  ty: number;
   br: number;
-  /** 竖直下落速度（逻辑像素/秒量级，每帧乘 dt） */
   vy: number;
+  rockSize: number;
   /** 流星群小颗：冷色、短尾、快结束 */
   swarm: boolean;
+  /** 已落在目标圆心 (tx, ty)，不再下落 */
+  landed: boolean;
+  landedT: number;
 };
 
 export type MeteorSpawnOpts = {
   swarm?: boolean;
 };
+
+function drawMeteorRock(g: Graphics, size: number): void {
+  g.clear();
+  const s = size;
+  g.moveTo(-s * 0.55, s * 0.15)
+    .lineTo(-s * 0.42, -s * 0.55)
+    .lineTo(-s * 0.08, -s * 0.72)
+    .lineTo(s * 0.38, -s * 0.48)
+    .lineTo(s * 0.62, s * 0.05)
+    .lineTo(s * 0.28, s * 0.42)
+    .closePath()
+    .fill({ color: 0x292524, alpha: 0.98 });
+  g.stroke({ width: Math.max(1.5, s * 0.06), color: 0x1c1917, alpha: 0.9 });
+  g.moveTo(-s * 0.2, -s * 0.35)
+    .lineTo(s * 0.15, -s * 0.1)
+    .lineTo(s * 0.05, s * 0.2)
+    .lineTo(-s * 0.25, s * 0.05)
+    .closePath()
+    .fill({ color: 0x57534e, alpha: 0.85 });
+  g.moveTo(s * 0.1, -s * 0.25).lineTo(s * 0.28, -s * 0.05);
+  g.stroke({ width: 2, color: 0xf97316, alpha: 0.75 });
+  g.moveTo(-s * 0.15, -s * 0.05).lineTo(s * 0.02, s * 0.12);
+  g.stroke({ width: 1.5, color: 0xfbbf24, alpha: 0.55 });
+}
 
 export function spawnMeteorAnim(
   layer: Container,
@@ -527,31 +561,47 @@ export function spawnMeteorAnim(
   opts?: MeteorSpawnOpts,
 ): MeteorAnim {
   const swarm = !!opts?.swarm;
-  const streak = new Graphics();
-  const startAbove = swarm ? 120 + Math.random() * 90 : 300;
-  streak.position.set(tx, ty - startAbove);
+  const body = new Container();
+  const startAbove = swarm ? 120 + Math.random() * 90 : 380 + Math.random() * 80;
+  body.position.set(tx, ty - startAbove);
+  const rockG = new Graphics();
+  const fireG = new Graphics();
+  const rockSize = swarm
+    ? 10 + Math.random() * 6
+    : Math.max(18, Math.round(22 * LAYOUT_SCALE + blastRadius * 0.08));
   if (swarm) {
     const sc = 0.5 + Math.random() * 0.45;
-    streak.scale.set(sc);
-    streak.moveTo(-3, 0).lineTo(5, 110).lineTo(-4, 110).closePath().fill({ color: 0x818cf8, alpha: 0.9 });
-    streak.circle(0, 2, 5).fill({ color: 0xe0e7ff, alpha: 0.94 });
+    body.scale.set(sc);
+    rockG.moveTo(-3, 0).lineTo(5, 110).lineTo(-4, 110).closePath().fill({ color: 0x818cf8, alpha: 0.9 });
+    rockG.circle(0, 2, 5).fill({ color: 0xe0e7ff, alpha: 0.94 });
   } else {
-    streak.moveTo(-12, 0).lineTo(14, 300).lineTo(-14, 300).closePath().fill({ color: 0xfb923c, alpha: 0.82 });
-    streak.circle(0, 4, 12).fill({ color: 0xfef08a, alpha: 0.95 });
+    drawMeteorRock(rockG, rockSize);
   }
-  layer.addChild(streak);
+  body.addChild(fireG, rockG);
+  layer.addChild(body);
   const boom = new Graphics();
   boom.position.set(tx, ty);
   layer.addChild(boom);
+  const emberG = new Graphics();
+  emberG.position.set(tx, ty);
+  layer.addChild(emberG);
   return {
-    streak,
+    body,
+    rockG,
+    fireG,
     boom,
-    t: 0,
-    max: swarm ? 0.32 + Math.random() * 0.1 : 0.78,
+    emberG,
+    debris: [],
+    tx,
     ty,
+    t: 0,
+    max: swarm ? 0.32 + Math.random() * 0.1 : 0.92,
     br: blastRadius,
-    vy: swarm ? 1100 + Math.random() * 280 : 980,
+    vy: swarm ? 1100 + Math.random() * 280 : 860 + Math.random() * 120,
+    rockSize,
     swarm,
+    landed: false,
+    landedT: 0,
   };
 }
 
@@ -560,31 +610,99 @@ export function tickMeteorAnims(anims: MeteorAnim[], dt: number): void {
     const m = anims[i]!;
     m.t += dt;
     const k = m.t / m.max;
-    m.streak.position.y += m.vy * dt;
-    const fadeY = m.swarm ? 22 : 40;
-    if (m.streak.position.y > m.ty - fadeY) m.streak.alpha *= 0.88;
+
+    if (!m.landed) {
+      m.body.position.y += m.vy * dt;
+      const hitY = m.ty - (m.swarm ? 6 : 0);
+      if (m.body.position.y >= hitY) {
+        m.landed = true;
+        m.landedT = 0;
+        m.body.position.set(m.tx, m.ty);
+        m.body.visible = false;
+      }
+    } else {
+      m.landedT += dt;
+    }
+
+    if (!m.swarm && !m.landed) {
+      m.fireG.clear();
+      const fallProg = Math.max(
+        0,
+        Math.min(1, (m.body.position.y - (m.ty - 420)) / Math.max(1, 420)),
+      );
+      const tailLen = m.rockSize * (4.5 + fallProg * 2);
+      for (let fi = 0; fi < 6; fi++) {
+        const fy = m.rockSize * 0.4 + fi * (tailLen / 6);
+        const fr = m.rockSize * (0.9 - fi * 0.08);
+        const alpha = 0.55 - fi * 0.07;
+        m.fireG.circle(0, fy, fr);
+        m.fireG.fill({ color: fi < 2 ? 0xfef08a : fi < 4 ? 0xf97316 : 0xdc2626, alpha });
+      }
+      m.fireG.circle(0, m.rockSize * 0.15, m.rockSize * 0.55);
+      m.fireG.fill({ color: 0xfbbf24, alpha: 0.35 });
+      const spin = m.t * 4.5;
+      m.rockG.rotation = Math.sin(spin) * 0.12;
+    }
+
     m.boom.clear();
-    if (m.t > 0.06) {
-      const boomDur = m.swarm ? 0.2 : 0.38;
-      const prog = Math.min(1, (m.t - 0.06) / boomDur);
+    m.emberG.clear();
+    const impact = m.landed;
+    if (impact || m.t > 0.08) {
+      const boomDur = m.swarm ? 0.2 : 0.48;
+      const prog = impact ? Math.min(1, m.landedT / boomDur) : 0;
       const rad = m.br * prog;
       if (m.swarm) {
         m.boom
           .circle(0, 0, rad)
           .stroke({ width: 2 + prog * 9, color: 0x6366f1, alpha: 0.88 * (1 - k * 0.7) });
         m.boom.circle(0, 0, rad * 0.52).fill({ color: 0xc4b5fd, alpha: 0.24 * (1 - k) });
-        m.boom.circle(0, 0, rad * 0.78).stroke({ width: 2, color: 0xe0e7ff, alpha: 0.32 * (1 - k) });
-      } else {
-        m.boom
-          .circle(0, 0, rad)
-          .stroke({ width: 8 + prog * 14, color: 0xea580c, alpha: 0.92 * (1 - k * 0.6) });
-        m.boom.circle(0, 0, rad * 0.42).fill({ color: 0xfbbf24, alpha: 0.28 * (1 - k) });
-        m.boom.circle(0, 0, rad * 0.72).stroke({ width: 3, color: 0xfef08a, alpha: 0.35 * (1 - k) });
+      } else if (prog > 0) {
+        m.boom.circle(0, 0, rad);
+        m.boom.fill({ color: 0x7f1d1d, alpha: 0.22 * (1 - prog * 0.7) });
+        m.boom.circle(0, 0, rad);
+        m.boom.stroke({
+          width: 10 + prog * 18,
+          color: 0xea580c,
+          alpha: 0.9 * (1 - k * 0.55),
+        });
+        m.boom.circle(0, 0, rad * 0.55);
+        m.boom.fill({ color: 0xfbbf24, alpha: 0.35 * (1 - prog) });
+        m.boom.circle(0, 0, rad * 0.85);
+        m.boom.stroke({ width: 4, color: 0xfef3c7, alpha: 0.4 * (1 - k) });
+        if (impact && m.debris.length < 18 && Math.random() < 0.45) {
+          const a = Math.random() * Math.PI * 2;
+          const sp = 80 + Math.random() * 160;
+          m.debris.push({
+            x: 0,
+            y: 0,
+            vx: Math.cos(a) * sp,
+            vy: Math.sin(a) * sp - 40,
+            life: 0,
+            maxLife: 0.35 + Math.random() * 0.25,
+          });
+        }
       }
     }
+
+    for (let di = m.debris.length - 1; di >= 0; di--) {
+      const d = m.debris[di]!;
+      d.life += dt;
+      d.x += d.vx * dt;
+      d.y += d.vy * dt;
+      d.vy += 420 * dt;
+      if (d.life >= d.maxLife) {
+        m.debris.splice(di, 1);
+        continue;
+      }
+      const dk = d.life / d.maxLife;
+      m.emberG.circle(d.x, d.y, 3 + (1 - dk) * 4);
+      m.emberG.fill({ color: 0xf97316, alpha: (1 - dk) * 0.85 });
+    }
+
     if (m.t >= m.max) {
-      m.streak.destroy();
+      m.body.destroy({ children: true });
       m.boom.destroy();
+      m.emberG.destroy();
       anims.splice(i, 1);
     }
   }

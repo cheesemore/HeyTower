@@ -25,7 +25,8 @@
       "monsterUid": "U000001",
       "skillIds": [
         "skill_abomination_cleave"
-      ]
+      ],
+      "deployRangeDesign": 300
     },
     {
       "id": "batrider",
@@ -47,7 +48,8 @@
       "monsterUid": "U000002",
       "skillIds": [
         "skill_batrider_leap"
-      ]
+      ],
+      "deployRangeDesign": 300
     },
     {
       "id": "beserker",
@@ -69,7 +71,8 @@
       "monsterUid": "U000003",
       "skillIds": [
         "skill_beserker_leap"
-      ]
+      ],
+      "deployRangeDesign": 300
     },
     {
       "id": "catapult",
@@ -91,7 +94,8 @@
       "monsterUid": "U000004",
       "skillIds": [
         "skill_catapult_burn_field"
-      ]
+      ],
+      "deployRangeDesign": 300
     },
     {
       "id": "darkspear",
@@ -110,7 +114,8 @@
       "range": 248,
       "moveSpeed": 498,
       "refKey": "legacy::darkspear",
-      "monsterUid": "U000005"
+      "monsterUid": "U000005",
+      "deployRangeDesign": 300
     },
     {
       "id": "dread_warrior",
@@ -132,7 +137,8 @@
       "monsterUid": "U000006",
       "skillIds": [
         "skill_dread_warrior_assault"
-      ]
+      ],
+      "deployRangeDesign": 300
     },
     {
       "id": "grunt",
@@ -151,7 +157,8 @@
       "range": 10,
       "moveSpeed": 505,
       "refKey": "legacy::grunt",
-      "monsterUid": "U000007"
+      "monsterUid": "U000007",
+      "deployRangeDesign": 300
     },
     {
       "id": "headhunter",
@@ -170,7 +177,8 @@
       "range": 235,
       "moveSpeed": 488,
       "refKey": "legacy::headhunter",
-      "monsterUid": "U000008"
+      "monsterUid": "U000008",
+      "deployRangeDesign": 300
     },
     {
       "id": "kodo",
@@ -189,7 +197,8 @@
       "range": 10,
       "moveSpeed": 285,
       "refKey": "legacy::kodo",
-      "monsterUid": "U000009"
+      "monsterUid": "U000009",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_abomination",
@@ -208,7 +217,8 @@
       "attackSpeed": 0.68,
       "range": 10,
       "moveSpeed": 522,
-      "monsterUid": "U000010"
+      "monsterUid": "U000010",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_anvilrage",
@@ -227,7 +237,8 @@
       "attackSpeed": 0.68,
       "range": 10,
       "moveSpeed": 515,
-      "monsterUid": "U000011"
+      "monsterUid": "U000011",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_arcane_handler",
@@ -246,7 +257,8 @@
       "attackSpeed": 1,
       "range": 223,
       "moveSpeed": 504,
-      "monsterUid": "U000012"
+      "monsterUid": "U000012",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_archaedas",
@@ -265,7 +277,8 @@
       "attackSpeed": 0.69,
       "range": 10,
       "moveSpeed": 489,
-      "monsterUid": "U000013"
+      "monsterUid": "U000013",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_atal_ai_wasp",
@@ -284,7 +297,8 @@
       "attackSpeed": 0.58,
       "range": 10,
       "moveSpeed": 489,
-      "monsterUid": "U000014"
+      "monsterUid": "U000014",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_avenger_of_the_march",
@@ -303,7 +317,8 @@
       "attackSpeed": 0.68,
       "range": 10,
       "moveSpeed": 486,
-      "monsterUid": "U000015"
+      "monsterUid": "U000015",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_baelog",
@@ -322,7 +337,8 @@
       "attackSpeed": 0.61,
       "range": 10,
       "moveSpeed": 504,
-      "monsterUid": "U000016"
+      "monsterUid": "U000016",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_blackfathom_patrol",
@@ -341,7 +357,8 @@
       "attackSpeed": 0.7,
       "range": 10,
       "moveSpeed": 519,
-      "monsterUid": "U000017"
+      "monsterUid": "U000017",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_blackrock_drakonid",
@@ -360,7 +377,8 @@
       "attackSpeed": 0.66,
       "range": 10,
       "moveSpeed": 513,
-      "monsterUid": "U000018"
+      "monsterUid": "U000018",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_blackrock_sorcerer",
@@ -379,7 +397,8 @@
       "attackSpeed": 0.76,
       "range": 230,
       "moveSpeed": 492,
-      "monsterUid": "U000019"
+      "monsterUid": "U000019",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_blackrock_warrior",
@@ -398,7 +417,8 @@
       "attackSpeed": 0.68,
       "range": 10,
       "moveSpeed": 505,
-      "monsterUid": "U000020"
+      "monsterUid": "U000020",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_bomber",
@@ -417,7 +437,8 @@
       "attackSpeed": 0.77,
       "range": 234,
       "moveSpeed": 488,
-      "monsterUid": "U000021"
+      "monsterUid": "U000021",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_bonesnapper",
@@ -436,7 +457,8 @@
       "attackSpeed": 0.7,
       "range": 10,
       "moveSpeed": 486,
-      "monsterUid": "U000022"
+      "monsterUid": "U000022",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_carrion_bird",
@@ -455,7 +477,8 @@
       "attackSpeed": 0.61,
       "range": 10,
       "moveSpeed": 500,
-      "monsterUid": "U000023"
+      "monsterUid": "U000023",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_cave_bat",
@@ -474,7 +497,8 @@
       "attackSpeed": 0.59,
       "range": 10,
       "moveSpeed": 498,
-      "monsterUid": "U000024"
+      "monsterUid": "U000024",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_cave_dweller",
@@ -493,7 +517,8 @@
       "attackSpeed": 0.59,
       "range": 10,
       "moveSpeed": 504,
-      "monsterUid": "U000025"
+      "monsterUid": "U000025",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_cavern_hydra",
@@ -512,7 +537,8 @@
       "attackSpeed": 0.61,
       "range": 10,
       "moveSpeed": 518,
-      "monsterUid": "U000026"
+      "monsterUid": "U000026",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_centaur_spirit",
@@ -531,7 +557,8 @@
       "attackSpeed": 0.6,
       "range": 10,
       "moveSpeed": 507,
-      "monsterUid": "U000027"
+      "monsterUid": "U000027",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_crimson_fanatic",
@@ -550,7 +577,8 @@
       "attackSpeed": 0.6,
       "range": 10,
       "moveSpeed": 505,
-      "monsterUid": "U000028"
+      "monsterUid": "U000028",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_crowd_pummeler_9_60",
@@ -569,7 +597,8 @@
       "attackSpeed": 0.68,
       "range": 10,
       "moveSpeed": 511,
-      "monsterUid": "U000029"
+      "monsterUid": "U000029",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_crystal_harvester",
@@ -588,7 +617,8 @@
       "attackSpeed": 0.7,
       "range": 10,
       "moveSpeed": 517,
-      "monsterUid": "U000030"
+      "monsterUid": "U000030",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_cult_of_the_damned",
@@ -607,7 +637,8 @@
       "attackSpeed": 0.97,
       "range": 223,
       "moveSpeed": 489,
-      "monsterUid": "U000031"
+      "monsterUid": "U000031",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_dark_iron_smiths",
@@ -626,7 +657,8 @@
       "attackSpeed": 0.59,
       "range": 10,
       "moveSpeed": 486,
-      "monsterUid": "U000032"
+      "monsterUid": "U000032",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_dark_iron_soldier",
@@ -645,7 +677,8 @@
       "attackSpeed": 0.7,
       "range": 10,
       "moveSpeed": 520,
-      "monsterUid": "U000033"
+      "monsterUid": "U000033",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_dark_iron_technician",
@@ -664,7 +697,8 @@
       "attackSpeed": 1.03,
       "range": 223,
       "moveSpeed": 500,
-      "monsterUid": "U000034"
+      "monsterUid": "U000034",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_dark_summoner",
@@ -683,7 +717,8 @@
       "attackSpeed": 1.01,
       "range": 223,
       "moveSpeed": 493,
-      "monsterUid": "U000035"
+      "monsterUid": "U000035",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_deadly_moss",
@@ -702,7 +737,8 @@
       "attackSpeed": 0.64,
       "range": 10,
       "moveSpeed": 512,
-      "monsterUid": "U000036"
+      "monsterUid": "U000036",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_deadmines_voidwalker_minion",
@@ -725,7 +761,8 @@
       "skillIds": [
         "skill_voidwalker",
         "skill_knight_weak"
-      ]
+      ],
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_death_s_head_priest",
@@ -744,7 +781,8 @@
       "attackSpeed": 0.95,
       "range": 223,
       "moveSpeed": 476,
-      "monsterUid": "U000038"
+      "monsterUid": "U000038",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_death_s_head_seer",
@@ -763,7 +801,8 @@
       "attackSpeed": 0.97,
       "range": 223,
       "moveSpeed": 484,
-      "monsterUid": "U000039"
+      "monsterUid": "U000039",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_defias_blackguard",
@@ -786,7 +825,8 @@
       "skillIds": [
         "skill_defias",
         "skill_raider_leap"
-      ]
+      ],
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_defias_enchanter",
@@ -809,7 +849,8 @@
       "skillIds": [
         "skill_defias",
         "skill_catapult_burn_field"
-      ]
+      ],
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_defias_miner",
@@ -832,7 +873,8 @@
       "skillIds": [
         "skill_defias",
         "skill_stun"
-      ]
+      ],
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_defias_overseer",
@@ -856,7 +898,8 @@
         "skill_defias",
         "skill_defias_fever",
         "skill_darkspear_slow_knockback"
-      ]
+      ],
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_defias_pirate",
@@ -878,7 +921,8 @@
       "monsterUid": "U000044",
       "skillIds": [
         "skill_defias"
-      ]
+      ],
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_defias_wizard",
@@ -901,7 +945,8 @@
       "skillIds": [
         "skill_defias",
         "skill_shadow_bot"
-      ]
+      ],
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_deviate_python",
@@ -920,7 +965,8 @@
       "attackSpeed": 0.61,
       "range": 10,
       "moveSpeed": 513,
-      "monsterUid": "U000046"
+      "monsterUid": "U000046",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_drakonid",
@@ -939,7 +985,8 @@
       "attackSpeed": 0.68,
       "range": 10,
       "moveSpeed": 499,
-      "monsterUid": "U000047"
+      "monsterUid": "U000047",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_dream_watcher",
@@ -958,7 +1005,8 @@
       "attackSpeed": 0.66,
       "range": 10,
       "moveSpeed": 502,
-      "monsterUid": "U000048"
+      "monsterUid": "U000048",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_druid_of_the_fang",
@@ -977,7 +1025,8 @@
       "attackSpeed": 1.01,
       "range": 223,
       "moveSpeed": 485,
-      "monsterUid": "U000049"
+      "monsterUid": "U000049",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_earthborer",
@@ -999,7 +1048,8 @@
       "monsterUid": "U000050",
       "skillIds": [
         "skill_batrider_leap"
-      ]
+      ],
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_earthen",
@@ -1018,7 +1068,8 @@
       "attackSpeed": 0.61,
       "range": 10,
       "moveSpeed": 523,
-      "monsterUid": "U000051"
+      "monsterUid": "U000051",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_earthenoulder",
@@ -1037,7 +1088,8 @@
       "attackSpeed": 0.66,
       "range": 10,
       "moveSpeed": 496,
-      "monsterUid": "U000052"
+      "monsterUid": "U000052",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_eric",
@@ -1056,7 +1108,8 @@
       "attackSpeed": 0.8,
       "range": 243,
       "moveSpeed": 502,
-      "monsterUid": "U000053"
+      "monsterUid": "U000053",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_fire_elemental",
@@ -1075,7 +1128,8 @@
       "attackSpeed": 0.57,
       "range": 10,
       "moveSpeed": 491,
-      "monsterUid": "U000054"
+      "monsterUid": "U000054",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_flamekin",
@@ -1094,7 +1148,8 @@
       "attackSpeed": 0.57,
       "range": 10,
       "moveSpeed": 492,
-      "monsterUid": "U000055"
+      "monsterUid": "U000055",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_frostbat",
@@ -1113,7 +1168,8 @@
       "attackSpeed": 0.6,
       "range": 10,
       "moveSpeed": 510,
-      "monsterUid": "U000056"
+      "monsterUid": "U000056",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_fungal_oracle",
@@ -1132,7 +1188,8 @@
       "attackSpeed": 1.03,
       "range": 223,
       "moveSpeed": 501,
-      "monsterUid": "U000057"
+      "monsterUid": "U000057",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_ghostly_highborne",
@@ -1151,7 +1208,8 @@
       "attackSpeed": 0.73,
       "range": 10,
       "moveSpeed": 486,
-      "monsterUid": "U000058"
+      "monsterUid": "U000058",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_ghostly_observer",
@@ -1170,7 +1228,8 @@
       "attackSpeed": 0.96,
       "range": 223,
       "moveSpeed": 507,
-      "monsterUid": "U000059"
+      "monsterUid": "U000059",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_ghostly_quillboar",
@@ -1189,7 +1248,8 @@
       "attackSpeed": 0.62,
       "range": 10,
       "moveSpeed": 510,
-      "monsterUid": "U000060"
+      "monsterUid": "U000060",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_ghoul",
@@ -1208,7 +1268,8 @@
       "attackSpeed": 0.59,
       "range": 10,
       "moveSpeed": 499,
-      "monsterUid": "U000061"
+      "monsterUid": "U000061",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_glutton",
@@ -1227,7 +1288,8 @@
       "attackSpeed": 0.65,
       "range": 10,
       "moveSpeed": 498,
-      "monsterUid": "U000062"
+      "monsterUid": "U000062",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_gnarlwood",
@@ -1246,7 +1308,8 @@
       "attackSpeed": 0.7,
       "range": 10,
       "moveSpeed": 491,
-      "monsterUid": "U000063"
+      "monsterUid": "U000063",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_gnomeregan_engineer",
@@ -1265,7 +1328,8 @@
       "attackSpeed": 0.96,
       "range": 223,
       "moveSpeed": 504,
-      "monsterUid": "U000064"
+      "monsterUid": "U000064",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_gnomeregan_guard",
@@ -1284,7 +1348,8 @@
       "attackSpeed": 0.76,
       "range": 207,
       "moveSpeed": 472,
-      "monsterUid": "U000065"
+      "monsterUid": "U000065",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_goblin_craftsman",
@@ -1306,7 +1371,8 @@
       "monsterUid": "U000066",
       "skillIds": [
         "skill_normal_crit"
-      ]
+      ],
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_goblin_engineer",
@@ -1328,7 +1394,8 @@
       "monsterUid": "U000067",
       "skillIds": [
         "skill_bomb"
-      ]
+      ],
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_gordok_ogre",
@@ -1347,7 +1414,8 @@
       "attackSpeed": 0.65,
       "range": 10,
       "moveSpeed": 493,
-      "monsterUid": "U000068"
+      "monsterUid": "U000068",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_hakkar",
@@ -1366,7 +1434,8 @@
       "attackSpeed": 0.58,
       "range": 10,
       "moveSpeed": 518,
-      "monsterUid": "U000069"
+      "monsterUid": "U000069",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_hazzali",
@@ -1385,7 +1454,8 @@
       "attackSpeed": 0.7,
       "range": 10,
       "moveSpeed": 508,
-      "monsterUid": "U000070"
+      "monsterUid": "U000070",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_hellfire_imp",
@@ -1404,7 +1474,8 @@
       "attackSpeed": 0.61,
       "range": 10,
       "moveSpeed": 518,
-      "monsterUid": "U000071"
+      "monsterUid": "U000071",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_herbalist",
@@ -1423,7 +1494,8 @@
       "attackSpeed": 0.99,
       "range": 223,
       "moveSpeed": 469,
-      "monsterUid": "U000072"
+      "monsterUid": "U000072",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_hydrospawn_minion",
@@ -1442,7 +1514,8 @@
       "attackSpeed": 0.61,
       "range": 10,
       "moveSpeed": 513,
-      "monsterUid": "U000073"
+      "monsterUid": "U000073",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_irradiated_insect",
@@ -1461,7 +1534,8 @@
       "attackSpeed": 0.6,
       "range": 10,
       "moveSpeed": 493,
-      "monsterUid": "U000074"
+      "monsterUid": "U000074",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_irradiated_leech",
@@ -1480,7 +1554,8 @@
       "attackSpeed": 0.58,
       "range": 10,
       "moveSpeed": 503,
-      "monsterUid": "U000075"
+      "monsterUid": "U000075",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_jammal_an_the_dead",
@@ -1499,7 +1574,8 @@
       "attackSpeed": 1,
       "range": 223,
       "moveSpeed": 484,
-      "monsterUid": "U000076"
+      "monsterUid": "U000076",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_karldra_nightthorn",
@@ -1518,7 +1594,8 @@
       "attackSpeed": 0.58,
       "range": 10,
       "moveSpeed": 501,
-      "monsterUid": "U000077"
+      "monsterUid": "U000077",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_lady_s_theno",
@@ -1537,7 +1614,8 @@
       "attackSpeed": 1,
       "range": 223,
       "moveSpeed": 504,
-      "monsterUid": "U000078"
+      "monsterUid": "U000078",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_lantern",
@@ -1556,7 +1634,8 @@
       "attackSpeed": 0.98,
       "range": 223,
       "moveSpeed": 481,
-      "monsterUid": "U000079"
+      "monsterUid": "U000079",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_leper_gnome",
@@ -1575,7 +1654,8 @@
       "attackSpeed": 0.6,
       "range": 10,
       "moveSpeed": 510,
-      "monsterUid": "U000080"
+      "monsterUid": "U000080",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_lieutenant_foresight",
@@ -1594,7 +1674,8 @@
       "attackSpeed": 0.68,
       "range": 10,
       "moveSpeed": 488,
-      "monsterUid": "U000081"
+      "monsterUid": "U000081",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_lower_blackrock_spire_dark_iron_technician",
@@ -1613,7 +1694,8 @@
       "attackSpeed": 0.97,
       "range": 223,
       "moveSpeed": 483,
-      "monsterUid": "U000082"
+      "monsterUid": "U000082",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_magmus",
@@ -1632,7 +1714,8 @@
       "attackSpeed": 0.7,
       "range": 10,
       "moveSpeed": 510,
-      "monsterUid": "U000083"
+      "monsterUid": "U000083",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_maraudon_centaur",
@@ -1651,7 +1734,8 @@
       "attackSpeed": 0.67,
       "range": 10,
       "moveSpeed": 517,
-      "monsterUid": "U000084"
+      "monsterUid": "U000084",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_master_woothes",
@@ -1670,7 +1754,8 @@
       "attackSpeed": 1.03,
       "range": 223,
       "moveSpeed": 487,
-      "monsterUid": "U000085"
+      "monsterUid": "U000085",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_mechanized_gnome",
@@ -1689,7 +1774,8 @@
       "attackSpeed": 0.74,
       "range": 248,
       "moveSpeed": 502,
-      "monsterUid": "U000086"
+      "monsterUid": "U000086",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_molten_destroyer",
@@ -1708,7 +1794,8 @@
       "attackSpeed": 0.7,
       "range": 10,
       "moveSpeed": 521,
-      "monsterUid": "U000087"
+      "monsterUid": "U000087",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_molten_elemental",
@@ -1731,7 +1818,8 @@
       "skillIds": [
         "skill_boom",
         "skill_mage_weak"
-      ]
+      ],
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_murloc_aberration",
@@ -1750,7 +1838,8 @@
       "attackSpeed": 0.6,
       "range": 10,
       "moveSpeed": 495,
-      "monsterUid": "U000089"
+      "monsterUid": "U000089",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_murloc_tyrant",
@@ -1769,7 +1858,8 @@
       "attackSpeed": 0.7,
       "range": 10,
       "moveSpeed": 490,
-      "monsterUid": "U000090"
+      "monsterUid": "U000090",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_naga_keeper",
@@ -1788,7 +1878,8 @@
       "attackSpeed": 0.58,
       "range": 10,
       "moveSpeed": 496,
-      "monsterUid": "U000091"
+      "monsterUid": "U000091",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_naga_sea_witch",
@@ -1807,7 +1898,8 @@
       "attackSpeed": 0.98,
       "range": 223,
       "moveSpeed": 481,
-      "monsterUid": "U000092"
+      "monsterUid": "U000092",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_narassu",
@@ -1826,7 +1918,8 @@
       "attackSpeed": 0.76,
       "range": 221,
       "moveSpeed": 494,
-      "monsterUid": "U000093"
+      "monsterUid": "U000093",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_nightmare_hawk",
@@ -1845,7 +1938,8 @@
       "attackSpeed": 0.79,
       "range": 235,
       "moveSpeed": 500,
-      "monsterUid": "U000094"
+      "monsterUid": "U000094",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_olaf",
@@ -1864,7 +1958,8 @@
       "attackSpeed": 0.68,
       "range": 10,
       "moveSpeed": 513,
-      "monsterUid": "U000095"
+      "monsterUid": "U000095",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_one_eye",
@@ -1883,7 +1978,8 @@
       "attackSpeed": 0.62,
       "range": 10,
       "moveSpeed": 523,
-      "monsterUid": "U000096"
+      "monsterUid": "U000096",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_phantom_partisan",
@@ -1902,7 +1998,8 @@
       "attackSpeed": 0.57,
       "range": 10,
       "moveSpeed": 488,
-      "monsterUid": "U000097"
+      "monsterUid": "U000097",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_phase_hunter",
@@ -1921,7 +2018,8 @@
       "attackSpeed": 0.78,
       "range": 219,
       "moveSpeed": 487,
-      "monsterUid": "U000098"
+      "monsterUid": "U000098",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_plague_spider",
@@ -1940,7 +2038,8 @@
       "attackSpeed": 0.58,
       "range": 10,
       "moveSpeed": 497,
-      "monsterUid": "U000099"
+      "monsterUid": "U000099",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_princes_of_the_sun",
@@ -1959,7 +2058,8 @@
       "attackSpeed": 0.71,
       "range": 10,
       "moveSpeed": 467,
-      "monsterUid": "U000100"
+      "monsterUid": "U000100",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_quillboar_shaman",
@@ -1978,7 +2078,8 @@
       "attackSpeed": 0.97,
       "range": 223,
       "moveSpeed": 503,
-      "monsterUid": "U000101"
+      "monsterUid": "U000101",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_quillboar_warrior",
@@ -1997,7 +2098,8 @@
       "attackSpeed": 0.67,
       "range": 10,
       "moveSpeed": 518,
-      "monsterUid": "U000102"
+      "monsterUid": "U000102",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_ragefire_shaman",
@@ -2019,7 +2121,8 @@
       "monsterUid": "U000103",
       "skillIds": [
         "skill_shaman_bloodlust"
-      ]
+      ],
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_ragefire_trogg",
@@ -2038,7 +2141,8 @@
       "attackSpeed": 0.7,
       "range": 10,
       "moveSpeed": 514,
-      "monsterUid": "U000104"
+      "monsterUid": "U000104",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_ragemaw",
@@ -2057,7 +2161,8 @@
       "attackSpeed": 0.62,
       "range": 10,
       "moveSpeed": 506,
-      "monsterUid": "U000105"
+      "monsterUid": "U000105",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_raptor",
@@ -2076,7 +2181,8 @@
       "attackSpeed": 0.62,
       "range": 10,
       "moveSpeed": 497,
-      "monsterUid": "U000106"
+      "monsterUid": "U000106",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_razorfen_bat",
@@ -2095,7 +2201,8 @@
       "attackSpeed": 0.59,
       "range": 10,
       "moveSpeed": 500,
-      "monsterUid": "U000107"
+      "monsterUid": "U000107",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_razorfen_briarbane",
@@ -2114,7 +2221,8 @@
       "attackSpeed": 0.57,
       "range": 10,
       "moveSpeed": 486,
-      "monsterUid": "U000108"
+      "monsterUid": "U000108",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_razorfen_earthbreaker",
@@ -2133,7 +2241,8 @@
       "attackSpeed": 0.7,
       "range": 10,
       "moveSpeed": 522,
-      "monsterUid": "U000109"
+      "monsterUid": "U000109",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_razorfen_geomancer",
@@ -2152,7 +2261,8 @@
       "attackSpeed": 0.99,
       "range": 223,
       "moveSpeed": 486,
-      "monsterUid": "U000110"
+      "monsterUid": "U000110",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_razorfen_kraul_skeletal_warrior",
@@ -2171,7 +2281,8 @@
       "attackSpeed": 0.57,
       "range": 10,
       "moveSpeed": 491,
-      "monsterUid": "U000111"
+      "monsterUid": "U000111",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_rock_elemental",
@@ -2190,7 +2301,8 @@
       "attackSpeed": 0.67,
       "range": 10,
       "moveSpeed": 501,
-      "monsterUid": "U000112"
+      "monsterUid": "U000112",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_sandfury_hunter",
@@ -2209,7 +2321,8 @@
       "attackSpeed": 0.82,
       "range": 211,
       "moveSpeed": 494,
-      "monsterUid": "U000113"
+      "monsterUid": "U000113",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_sandfury_troll",
@@ -2228,7 +2341,8 @@
       "attackSpeed": 0.67,
       "range": 10,
       "moveSpeed": 501,
-      "monsterUid": "U000114"
+      "monsterUid": "U000114",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_scarlet_champion",
@@ -2247,7 +2361,8 @@
       "attackSpeed": 0.67,
       "range": 10,
       "moveSpeed": 523,
-      "monsterUid": "U000115"
+      "monsterUid": "U000115",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_scarlet_hound",
@@ -2266,7 +2381,8 @@
       "attackSpeed": 0.6,
       "range": 10,
       "moveSpeed": 515,
-      "monsterUid": "U000116"
+      "monsterUid": "U000116",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_scarlet_knight",
@@ -2285,7 +2401,8 @@
       "attackSpeed": 0.57,
       "range": 10,
       "moveSpeed": 487,
-      "monsterUid": "U000117"
+      "monsterUid": "U000117",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_scarlet_priest",
@@ -2304,7 +2421,8 @@
       "attackSpeed": 0.95,
       "range": 223,
       "moveSpeed": 469,
-      "monsterUid": "U000118"
+      "monsterUid": "U000118",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_scarlet_soldier",
@@ -2323,7 +2441,8 @@
       "attackSpeed": 0.68,
       "range": 10,
       "moveSpeed": 515,
-      "monsterUid": "U000119"
+      "monsterUid": "U000119",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_scarlet_sorcerer",
@@ -2342,7 +2461,8 @@
       "attackSpeed": 0.79,
       "range": 247,
       "moveSpeed": 506,
-      "monsterUid": "U000120"
+      "monsterUid": "U000120",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_scarlet_zealot",
@@ -2361,7 +2481,8 @@
       "attackSpeed": 0.57,
       "range": 10,
       "moveSpeed": 505,
-      "monsterUid": "U000121"
+      "monsterUid": "U000121",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_scholomance_adept",
@@ -2380,7 +2501,8 @@
       "attackSpeed": 0.75,
       "range": 210,
       "moveSpeed": 469,
-      "monsterUid": "U000122"
+      "monsterUid": "U000122",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_scholomance_dark_adept",
@@ -2399,7 +2521,8 @@
       "attackSpeed": 0.58,
       "range": 10,
       "moveSpeed": 509,
-      "monsterUid": "U000123"
+      "monsterUid": "U000123",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_scholomance_handler",
@@ -2418,7 +2541,8 @@
       "attackSpeed": 0.7,
       "range": 10,
       "moveSpeed": 508,
-      "monsterUid": "U000124"
+      "monsterUid": "U000124",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_scholomance_necrolyte",
@@ -2437,7 +2561,8 @@
       "attackSpeed": 1.03,
       "range": 223,
       "moveSpeed": 503,
-      "monsterUid": "U000125"
+      "monsterUid": "U000125",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_scholomance_necromancer",
@@ -2456,7 +2581,8 @@
       "attackSpeed": 0.77,
       "range": 219,
       "moveSpeed": 507,
-      "monsterUid": "U000126"
+      "monsterUid": "U000126",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_scholomance_student",
@@ -2475,7 +2601,8 @@
       "attackSpeed": 0.76,
       "range": 228,
       "moveSpeed": 490,
-      "monsterUid": "U000127"
+      "monsterUid": "U000127",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_scholomance_wight",
@@ -2494,7 +2621,8 @@
       "attackSpeed": 0.69,
       "range": 10,
       "moveSpeed": 492,
-      "monsterUid": "U000128"
+      "monsterUid": "U000128",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_scholomance_wraith",
@@ -2513,7 +2641,8 @@
       "attackSpeed": 0.96,
       "range": 223,
       "moveSpeed": 497,
-      "monsterUid": "U000129"
+      "monsterUid": "U000129",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_searing_blade_cultist",
@@ -2535,7 +2664,8 @@
       "monsterUid": "U000130",
       "skillIds": [
         "skill_evil_strenth"
-      ]
+      ],
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_searing_blade_enforcer",
@@ -2557,7 +2687,8 @@
       "monsterUid": "U000131",
       "skillIds": [
         "skill_normal_crit"
-      ]
+      ],
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_searing_blade_warlock",
@@ -2579,7 +2710,8 @@
       "monsterUid": "U000132",
       "skillIds": [
         "skill_shadow_bot"
-      ]
+      ],
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_shade_of_eranikus",
@@ -2598,7 +2730,8 @@
       "attackSpeed": 1.02,
       "range": 223,
       "moveSpeed": 469,
-      "monsterUid": "U000133"
+      "monsterUid": "U000133",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_shade_of_twilight",
@@ -2617,7 +2750,8 @@
       "attackSpeed": 0.96,
       "range": 223,
       "moveSpeed": 471,
-      "monsterUid": "U000134"
+      "monsterUid": "U000134",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_shadow_hunter",
@@ -2636,7 +2770,8 @@
       "attackSpeed": 0.79,
       "range": 224,
       "moveSpeed": 502,
-      "monsterUid": "U000135"
+      "monsterUid": "U000135",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_shadow_shaman",
@@ -2655,7 +2790,8 @@
       "attackSpeed": 1.04,
       "range": 223,
       "moveSpeed": 473,
-      "monsterUid": "U000136"
+      "monsterUid": "U000136",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_shadow_weaver",
@@ -2674,7 +2810,8 @@
       "attackSpeed": 0.75,
       "range": 219,
       "moveSpeed": 474,
-      "monsterUid": "U000137"
+      "monsterUid": "U000137",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_shadowfang_wolfguard",
@@ -2693,7 +2830,8 @@
       "attackSpeed": 0.62,
       "range": 10,
       "moveSpeed": 507,
-      "monsterUid": "U000138"
+      "monsterUid": "U000138",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_skeletal_groundskeeper",
@@ -2712,7 +2850,8 @@
       "attackSpeed": 0.58,
       "range": 10,
       "moveSpeed": 494,
-      "monsterUid": "U000139"
+      "monsterUid": "U000139",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_skeletal_mage",
@@ -2731,7 +2870,8 @@
       "attackSpeed": 0.79,
       "range": 223,
       "moveSpeed": 478,
-      "monsterUid": "U000140"
+      "monsterUid": "U000140",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_skeletal_miner",
@@ -2750,7 +2890,8 @@
       "attackSpeed": 0.57,
       "range": 10,
       "moveSpeed": 495,
-      "monsterUid": "U000141"
+      "monsterUid": "U000141",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_skeletal_servant",
@@ -2769,7 +2910,8 @@
       "attackSpeed": 0.61,
       "range": 10,
       "moveSpeed": 514,
-      "monsterUid": "U000142"
+      "monsterUid": "U000142",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_skeletal_warrior",
@@ -2788,7 +2930,8 @@
       "attackSpeed": 0.7,
       "range": 10,
       "moveSpeed": 499,
-      "monsterUid": "U000143"
+      "monsterUid": "U000143",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_son_of_arugal",
@@ -2807,7 +2950,8 @@
       "attackSpeed": 0.8,
       "range": 239,
       "moveSpeed": 503,
-      "monsterUid": "U000144"
+      "monsterUid": "U000144",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_soulbringer",
@@ -2826,7 +2970,8 @@
       "attackSpeed": 0.62,
       "range": 10,
       "moveSpeed": 510,
-      "monsterUid": "U000145"
+      "monsterUid": "U000145",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_specter",
@@ -2845,7 +2990,8 @@
       "attackSpeed": 0.95,
       "range": 223,
       "moveSpeed": 471,
-      "monsterUid": "U000146"
+      "monsterUid": "U000146",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_stonespine",
@@ -2864,7 +3010,8 @@
       "attackSpeed": 0.7,
       "range": 10,
       "moveSpeed": 520,
-      "monsterUid": "U000147"
+      "monsterUid": "U000147",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_stratholme_skeletal_mage",
@@ -2883,7 +3030,8 @@
       "attackSpeed": 0.76,
       "range": 220,
       "moveSpeed": 480,
-      "monsterUid": "U000148"
+      "monsterUid": "U000148",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_stratholme_skeletal_warrior",
@@ -2902,7 +3050,8 @@
       "attackSpeed": 0.69,
       "range": 10,
       "moveSpeed": 516,
-      "monsterUid": "U000149"
+      "monsterUid": "U000149",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_sunken_temple_naga_sea_witch",
@@ -2921,7 +3070,8 @@
       "attackSpeed": 0.98,
       "range": 223,
       "moveSpeed": 482,
-      "monsterUid": "U000150"
+      "monsterUid": "U000150",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_terrordisc",
@@ -2940,7 +3090,8 @@
       "attackSpeed": 0.64,
       "range": 10,
       "moveSpeed": 519,
-      "monsterUid": "U000151"
+      "monsterUid": "U000151",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_theka_the_martyr",
@@ -2959,7 +3110,8 @@
       "attackSpeed": 0.98,
       "range": 223,
       "moveSpeed": 486,
-      "monsterUid": "U000152"
+      "monsterUid": "U000152",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_tide_lk_texter",
@@ -2978,7 +3130,8 @@
       "attackSpeed": 0.59,
       "range": 10,
       "moveSpeed": 512,
-      "monsterUid": "U000153"
+      "monsterUid": "U000153",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_twisted_alder",
@@ -2997,7 +3150,8 @@
       "attackSpeed": 0.65,
       "range": 10,
       "moveSpeed": 492,
-      "monsterUid": "U000154"
+      "monsterUid": "U000154",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_voidwalker_minion",
@@ -3016,7 +3170,8 @@
       "attackSpeed": 0.69,
       "range": 10,
       "moveSpeed": 524,
-      "monsterUid": "U000155"
+      "monsterUid": "U000155",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_war_golem",
@@ -3035,7 +3190,8 @@
       "attackSpeed": 0.64,
       "range": 10,
       "moveSpeed": 489,
-      "monsterUid": "U000156"
+      "monsterUid": "U000156",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_warbringer",
@@ -3054,7 +3210,8 @@
       "attackSpeed": 0.59,
       "range": 10,
       "moveSpeed": 525,
-      "monsterUid": "U000157"
+      "monsterUid": "U000157",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_warlord",
@@ -3073,7 +3230,8 @@
       "attackSpeed": 0.67,
       "range": 10,
       "moveSpeed": 519,
-      "monsterUid": "U000158"
+      "monsterUid": "U000158",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_warpwood_guardian",
@@ -3092,7 +3250,8 @@
       "attackSpeed": 0.64,
       "range": 10,
       "moveSpeed": 494,
-      "monsterUid": "U000159"
+      "monsterUid": "U000159",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_warpwood_tangler",
@@ -3111,7 +3270,8 @@
       "attackSpeed": 0.64,
       "range": 10,
       "moveSpeed": 522,
-      "monsterUid": "U000160"
+      "monsterUid": "U000160",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_water_elemental",
@@ -3130,7 +3290,8 @@
       "attackSpeed": 1.03,
       "range": 223,
       "moveSpeed": 501,
-      "monsterUid": "U000161"
+      "monsterUid": "U000161",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_wild_satyr",
@@ -3149,7 +3310,8 @@
       "attackSpeed": 0.62,
       "range": 10,
       "moveSpeed": 519,
-      "monsterUid": "U000162"
+      "monsterUid": "U000162",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_worgen",
@@ -3168,7 +3330,8 @@
       "attackSpeed": 0.57,
       "range": 10,
       "moveSpeed": 504,
-      "monsterUid": "U000163"
+      "monsterUid": "U000163",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_zaetar_s_progeny",
@@ -3187,7 +3350,8 @@
       "attackSpeed": 0.6,
       "range": 10,
       "moveSpeed": 497,
-      "monsterUid": "U000164"
+      "monsterUid": "U000164",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_zombie",
@@ -3206,7 +3370,8 @@
       "attackSpeed": 0.69,
       "range": 10,
       "moveSpeed": 518,
-      "monsterUid": "U000165"
+      "monsterUid": "U000165",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_zul_farrak_ghost",
@@ -3225,7 +3390,8 @@
       "attackSpeed": 0.61,
       "range": 10,
       "moveSpeed": 516,
-      "monsterUid": "U000166"
+      "monsterUid": "U000166",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_zul_farrak_priest",
@@ -3244,7 +3410,8 @@
       "attackSpeed": 1,
       "range": 223,
       "moveSpeed": 476,
-      "monsterUid": "U000167"
+      "monsterUid": "U000167",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_zul_farrak_shaman",
@@ -3263,7 +3430,8 @@
       "attackSpeed": 0.7,
       "range": 10,
       "moveSpeed": 481,
-      "monsterUid": "U000168"
+      "monsterUid": "U000168",
+      "deployRangeDesign": 300
     },
     {
       "id": "mob_zul_lor",
@@ -3282,7 +3450,8 @@
       "attackSpeed": 0.81,
       "range": 253,
       "moveSpeed": 501,
-      "monsterUid": "U000169"
+      "monsterUid": "U000169",
+      "deployRangeDesign": 300
     },
     {
       "id": "raider",
@@ -3304,7 +3473,8 @@
       "monsterUid": "U000170",
       "skillIds": [
         "skill_raider_leap"
-      ]
+      ],
+      "deployRangeDesign": 300
     },
     {
       "id": "shaman",
@@ -3326,7 +3496,8 @@
       "monsterUid": "U000171",
       "skillIds": [
         "skill_shaman_bloodlust"
-      ]
+      ],
+      "deployRangeDesign": 300
     },
     {
       "id": "ultralisk",
@@ -3348,7 +3519,8 @@
       "monsterUid": "U000172",
       "skillIds": [
         "skill_ultralisk_mage_fragile"
-      ]
+      ],
+      "deployRangeDesign": 300
     }
   ]
 }

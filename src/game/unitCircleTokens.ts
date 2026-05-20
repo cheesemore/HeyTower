@@ -98,12 +98,47 @@ export type BattleTokenParts = {
   ringShield: Graphics;
   /** 圆内脸：纯色盘+字，或已加载时的立绘 Sprite + 描边 */
   disk: Container;
+  /** 部署引导：圆盘内黄色扇形倒计时（仅我方召唤单位） */
+  deployChannel?: Graphics;
   letter: Text;
   ringR: number;
   thick: number;
   cx: number;
   cy: number;
 };
+
+/** 部署读条：黄圈 + 扇形填充，`remainRatio` 1→0 时扇形角度由满圆缩至 0 */
+export function redrawTokenDeployChannel(
+  parts: BattleTokenParts,
+  innerRadiusPx: number,
+  remainRatio: number,
+): void {
+  const g = parts.deployChannel;
+  if (!g) return;
+  g.clear();
+  const ratio = Math.max(0, Math.min(1, remainRatio));
+  if (ratio <= 0.001) return;
+
+  const { cx, cy } = parts;
+  const rFill = battleTokenDiskFillRadiusPx(innerRadiusPx);
+  const sw = Math.max(2, Math.round(2.5 * LAYOUT_SCALE));
+  const span = ratio * Math.PI * 2;
+  const start = -Math.PI / 2;
+
+  g.circle(cx, cy, rFill);
+  g.stroke({ width: sw, color: 0xfbbf24, alpha: 0.95 });
+
+  if (span >= 0.04) {
+    g.moveTo(cx, cy);
+    g.arc(cx, cy, rFill, start, start + span);
+    g.closePath();
+    g.fill({ color: 0xfacc15, alpha: 0.42 });
+  }
+}
+
+export function clearTokenDeployChannel(parts: BattleTokenParts): void {
+  parts.deployChannel?.clear();
+}
 
 export function diskOutlineWidth(innerR: number): number {
   return Math.max(1.5, Math.round(Math.min(2.5, innerR * 0.06)));
@@ -452,6 +487,9 @@ export function createBattleAllyToken(
   const ringShield = new Graphics();
   const ringCur = new Graphics();
   const { disk, letter } = buildAllyDiskAndLetter(innerR, kind, portraitVariant);
+  const deployChannel = new Graphics();
+  deployChannel.eventMode = 'none';
+  disk.addChild(deployChannel);
 
   root.addChild(ringLost);
   root.addChild(ringCur);
@@ -460,34 +498,40 @@ export function createBattleAllyToken(
   root.addChild(letter);
 
   redrawHpRingWithShield(ringCur, ringLost, ringShield, cx, cy, ringR, thick, 1, 0, BATTLE_ALLY_HP_RING_COLOR);
-  return { root, ringCur, ringLost, ringShield, disk, letter, ringR, thick, cx, cy };
+  return { root, ringCur, ringLost, ringShield, disk, deployChannel, letter, ringR, thick, cx, cy };
 }
 
 /** 战斗中将英雄代币换为熊形态立绘（德鲁伊英雄专用；缺图时 build 内已回退人形态） */
 export function swapHeroTokenPortrait(
-  parts: Pick<BattleTokenParts, 'disk' | 'letter'>,
+  parts: Pick<BattleTokenParts, 'disk' | 'letter' | 'deployChannel'>,
   innerR: number,
   heroId: HeroId,
   allyKind: AllyClass,
   bearForm: boolean,
 ): void {
+  const channel = parts.deployChannel;
+  channel?.clear();
   parts.disk.removeChildren();
   const { disk: inner, letter } = buildHeroDiskAndLetter(innerR, heroId, allyKind, false, bearForm);
   for (const ch of inner.children) parts.disk.addChild(ch);
+  if (channel) parts.disk.addChild(channel);
   parts.letter.visible = letter.visible;
   parts.letter.text = letter.text;
 }
 
 /** 战斗中将盟友代币圆盘换为另一立绘变体（如德鲁伊变熊） */
 export function swapAllyTokenPortrait(
-  parts: Pick<BattleTokenParts, 'disk' | 'letter'>,
+  parts: Pick<BattleTokenParts, 'disk' | 'letter' | 'deployChannel'>,
   innerR: number,
   kind: AllyClass,
   portraitVariant?: AllyPortraitVariantId,
 ): void {
+  const channel = parts.deployChannel;
+  channel?.clear();
   parts.disk.removeChildren();
   const { disk: inner, letter } = buildAllyDiskAndLetter(innerR, kind, portraitVariant);
   for (const ch of inner.children) parts.disk.addChild(ch);
+  if (channel) parts.disk.addChild(channel);
   parts.letter.visible = letter.visible;
   parts.letter.text = letter.text;
 }
@@ -509,6 +553,9 @@ export function createBattleHeroToken(
   const ringShield = new Graphics();
   const ringCur = new Graphics();
   const { disk, letter } = buildHeroDiskAndLetter(innerR, heroId, allyKind, false);
+  const deployChannel = new Graphics();
+  deployChannel.eventMode = 'none';
+  disk.addChild(deployChannel);
   const def = getHeroDef(heroId);
   const ringColor = heroQualityAccent(def?.quality ?? 1);
   const qualityRing = buildHeroQualityRingOutsideHp(cx, cy, ringR, thick, ringColor);
@@ -537,7 +584,7 @@ export function createBattleHeroToken(
 
   /** 血环与杂兵一致为绿；品质色仅外圈 `qualityRing`；紫盾叠在绿条缺口/外溢弧 */
   redrawHpRingWithShield(ringCur, ringLost, ringShield, cx, cy, ringR, thick, 1, 0, BATTLE_ALLY_HP_RING_COLOR);
-  return { root, ringCur, ringLost, ringShield, disk, letter, ringR, thick, cx, cy };
+  return { root, ringCur, ringLost, ringShield, disk, deployChannel, letter, ringR, thick, cx, cy };
 }
 
 export type BattleEnemyTokenOptions = {
